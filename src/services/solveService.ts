@@ -75,6 +75,18 @@ export const solveService = {
       }
     }
 
+    // Unit conversions for beam reactions
+    if (['by_moment_a', 'ay_vertical', 'ax_horizontal'].includes(step.formulaId)) {
+      if (normalizedUserUnit === 'n') {
+        actual = actual / 1000;
+      }
+      if (step.formulaId === 'ax_horizontal') {
+        if (Math.abs(actual) <= 0.05) {
+          return { isCorrect: true };
+        }
+      }
+    }
+
     const diffPct = Math.abs((actual - expected) / expected) * 100;
 
     if (diffPct <= step.tolerancePct) {
@@ -164,6 +176,41 @@ export const solveService = {
           isCorrect: false,
           mistakeLabel: step.mistakes[1]?.label || 'Did not convert length L to mm',
           explanation: step.mistakes[1]?.explanation || 'Ensure length L is converted to millimeters (2.4 m = 2400 mm).',
+        };
+      }
+    }
+
+    // Check Beam Reactions Step 1 mistakes (By)
+    if (step.formulaId === 'by_moment_a') {
+      const p = template.parameters?.P?.value || 12;
+      const l = template.parameters?.L?.value || 6;
+      const d = template.parameters?.d?.value || 2;
+      const wrongD = l - d;
+      const mistakeVal1 = (p * wrongD) / l;
+      if (Math.abs(actual - mistakeVal1) < 0.2 && step.mistakes[0]) {
+        return {
+          isCorrect: false,
+          mistakeLabel: step.mistakes[0].label,
+          explanation: step.mistakes[0].explanation,
+        };
+      }
+      if (Math.abs(actual - (p * l)) < 0.5 && step.mistakes[1]) {
+        return {
+          isCorrect: false,
+          mistakeLabel: step.mistakes[1].label,
+          explanation: step.mistakes[1].explanation,
+        };
+      }
+    }
+
+    // Check Beam Reactions Step 2 mistakes (Ay)
+    if (step.formulaId === 'ay_vertical') {
+      const p = template.parameters?.P?.value || 12;
+      if (Math.abs(actual - (p / 2)) < 0.2 && step.mistakes[0]) {
+        return {
+          isCorrect: false,
+          mistakeLabel: step.mistakes[0].label,
+          explanation: step.mistakes[0].explanation,
         };
       }
     }

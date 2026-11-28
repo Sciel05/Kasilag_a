@@ -145,7 +145,8 @@ export interface Template {
   parameters: Record<string, { value?: number; min?: number; max?: number; step?: number; unit: string }>;
   constraints?: string[];
   steps: TemplateStep[];
-  diagramType?: 'hollow_shaft' | 'beam_cantilever' | 'pressure_vessel';
+  diagramType?: 'hollow_shaft' | 'beam_cantilever' | 'pressure_vessel' | 'beam_simply_supported';
+  workedSolution?: string;
 }
 
 export interface StepAttempt {

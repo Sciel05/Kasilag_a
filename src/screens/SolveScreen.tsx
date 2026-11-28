@@ -23,6 +23,7 @@ import {
   AwardIcon,
   RefreshIcon,
 } from '../components/Icons';
+import { BeamDiagram } from '../components/BeamDiagram';
 import { parseNumericInput, formatSecondsToTimer } from '../utils/math';
 
 export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, navigation }) => {
@@ -228,92 +229,103 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
                 'A hollow steel shaft 2.4 m long transmits 250 kW at 4 Hz. Outer diameter 120 mm, inner 80 mm. G = 83 GPa. Find (a) the max shear stress and (b) the angle of twist.'}
             </Text>
 
-            {/* Diagram SVG (Hollow shaft) */}
+            {/* Diagram SVG (Beam or Hollow shaft) */}
             <View style={styles.diagramWrap}>
-              <Svg viewBox="0 0 340 92" width="100%" height={92}>
-                <Rect
-                  x="40"
-                  y="26"
-                  width="230"
-                  height="40"
-                  rx="3"
-                  fill={colors.pinkTrack}
-                  stroke={colors.roseText}
-                  strokeWidth="1.5"
+              {template?.diagramType === 'beam_simply_supported' || templateId.startsWith('beam_') ? (
+                <BeamDiagram
+                  distance={template?.parameters?.d?.value ?? 2}
+                  load={template?.parameters?.P?.value ?? 12}
+                  reactions={isCompleted}
+                  showBy={completedSteps.some((s) => s.step.formulaId === 'by_moment_a')}
+                  showAy={completedSteps.some((s) => s.step.formulaId === 'ay_vertical')}
+                  showAx={completedSteps.some((s) => s.step.formulaId === 'ax_horizontal')}
                 />
-                <Rect
-                  x="40"
-                  y="36"
-                  width="230"
-                  height="20"
-                  fill="#FFFFFF"
-                  stroke={colors.roseText}
-                  strokeWidth="1"
-                  strokeDasharray="4 3"
-                />
-                <Ellipse
-                  cx="270"
-                  cy="46"
-                  rx="9"
-                  ry="20"
-                  fill={colors.pinkSoft}
-                  stroke={colors.roseText}
-                  strokeWidth="1.5"
-                />
-                <Ellipse
-                  cx="270"
-                  cy="46"
-                  rx="4.5"
-                  ry="10"
-                  fill="#FFFFFF"
-                  stroke={colors.roseText}
-                  strokeWidth="1"
-                />
-                <Path
-                  d="M296 30 A 18 18 0 0 1 296 62"
-                  fill="none"
-                  stroke={colors.blue}
-                  strokeWidth="2"
-                />
-                <Path d="M290 60 L297 64 L299 56 Z" fill={colors.blue} />
-                <SvgText
-                  x="304"
-                  y="50"
-                  fontSize="12"
-                  fill={colors.blue}
-                  fontFamily={typography.fontFamily.monoMedium}
-                >
-                  T
-                </SvgText>
-                <Line x1="40" y1="80" x2="270" y2="80" stroke={colors.muted} strokeWidth="1" />
-                <SvgText
-                  x="132"
-                  y="78"
-                  fontSize="11"
-                  fill={colors.muted}
-                  fontFamily={typography.fontFamily.monoRegular}
-                >
-                  2.4 m
-                </SvgText>
-                <SvgText
-                  x="4"
-                  y="30"
-                  fontSize="10"
-                  fill={colors.muted}
-                  fontFamily={typography.fontFamily.monoRegular}
-                >
-                  D 120
-                </SvgText>
-                <SvgText
-                  x="4"
-                  y="50"
-                  fontSize="10"
-                  fill={colors.muted}
-                  fontFamily={typography.fontFamily.monoRegular}
-                >
-                  d 80
-                </SvgText>
-              </Svg>
+              ) : (
+                <Svg viewBox="0 0 340 92" width="100%" height={92}>
+                  <Rect
+                    x="40"
+                    y="26"
+                    width="230"
+                    height="40"
+                    rx="3"
+                    fill={colors.pinkTrack}
+                    stroke={colors.roseText}
+                    strokeWidth="1.5"
+                  />
+                  <Rect
+                    x="40"
+                    y="36"
+                    width="230"
+                    height="20"
+                    fill="#FFFFFF"
+                    stroke={colors.roseText}
+                    strokeWidth="1"
+                    strokeDasharray="4 3"
+                  />
+                  <Ellipse
+                    cx="270"
+                    cy="46"
+                    rx="9"
+                    ry="20"
+                    fill={colors.pinkSoft}
+                    stroke={colors.roseText}
+                    strokeWidth="1.5"
+                  />
+                  <Ellipse
+                    cx="270"
+                    cy="46"
+                    rx="4.5"
+                    ry="10"
+                    fill="#FFFFFF"
+                    stroke={colors.roseText}
+                    strokeWidth="1"
+                  />
+                  <Path
+                    d="M296 30 A 18 18 0 0 1 296 62"
+                    fill="none"
+                    stroke={colors.blue}
+                    strokeWidth="2"
+                  />
+                  <Path d="M290 60 L297 64 L299 56 Z" fill={colors.blue} />
+                  <SvgText
+                    x="304"
+                    y="50"
+                    fontSize="12"
+                    fill={colors.blue}
+                    fontFamily={typography.fontFamily.monoMedium}
+                  >
+                    T
+                  </SvgText>
+                  <Line x1="40" y1="80" x2="270" y2="80" stroke={colors.muted} strokeWidth="1" />
+                  <SvgText
+                    x="132"
+                    y="78"
+                    fontSize="11"
+                    fill={colors.muted}
+                    fontFamily={typography.fontFamily.monoRegular}
+                  >
+                    2.4 m
+                  </SvgText>
+                  <SvgText
+                    x="4"
+                    y="30"
+                    fontSize="10"
+                    fill={colors.muted}
+                    fontFamily={typography.fontFamily.monoRegular}
+                  >
+                    D 120
+                  </SvgText>
+                  <SvgText
+                    x="4"
+                    y="50"
+                    fontSize="10"
+                    fill={colors.muted}
+                    fontFamily={typography.fontFamily.monoRegular}
+                  >
+                    d 80
+                  </SvgText>
+                </Svg>
+              )}
             </View>
           </View>
 
@@ -476,7 +488,55 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
                   </TouchableOpacity>
 
                   {/* Common Mistakes */}
-                  {currentStep.order === 1 && (
+                  {currentStep.formulaId === 'by_moment_a' && (
+                    <>
+                      <TouchableOpacity
+                        style={styles.testChip}
+                        activeOpacity={0.7}
+                        onPress={() => handleApplyPreset(String(currentStep.calculatedValue), 'kN')}
+                      >
+                        <Text style={styles.testChipText}>Correct ({currentStep.calculatedValue} kN)</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={styles.testChip}
+                        activeOpacity={0.7}
+                        onPress={() => handleApplyPreset('8', 'kN')}
+                      >
+                        <Text style={styles.testChipText}>Test: Wrong dist (8 kN)</Text>
+                      </TouchableOpacity>
+                    </>
+                  )}
+
+                  {currentStep.formulaId === 'ay_vertical' && (
+                    <>
+                      <TouchableOpacity
+                        style={styles.testChip}
+                        activeOpacity={0.7}
+                        onPress={() => handleApplyPreset(String(currentStep.calculatedValue), 'kN')}
+                      >
+                        <Text style={styles.testChipText}>Correct ({currentStep.calculatedValue} kN)</Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={styles.testChip}
+                        activeOpacity={0.7}
+                        onPress={() => handleApplyPreset('6', 'kN')}
+                      >
+                        <Text style={styles.testChipText}>Test: Assumed equal (6 kN)</Text>
+                      </TouchableOpacity>
+                    </>
+                  )}
+
+                  {currentStep.formulaId === 'ax_horizontal' && (
+                    <TouchableOpacity
+                      style={styles.testChip}
+                      activeOpacity={0.7}
+                      onPress={() => handleApplyPreset('0', 'kN')}
+                    >
+                      <Text style={styles.testChipText}>Correct (0 kN)</Text>
+                    </TouchableOpacity>
+                  )}
+
+                  {currentStep.order === 1 && currentStep.formulaId === 'torque_power' && (
                     <>
                       <TouchableOpacity
                         style={styles.testChip}
@@ -585,6 +645,13 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
                   <Text style={styles.statVal}>{totalHintsUsed}</Text>
                 </View>
               </View>
+
+              {template?.workedSolution && (
+                <View style={styles.workedSolutionCard}>
+                  <Text style={styles.workedSolutionTitle}>Full Worked Solution</Text>
+                  <Text style={styles.workedSolutionBody}>{template.workedSolution}</Text>
+                </View>
+              )}
 
               <View style={styles.completionActions}>
                 <TouchableOpacity
@@ -1145,6 +1212,26 @@ const styles = StyleSheet.create({
     color: colors.surface,
     fontFamily: typography.fontFamily.bold,
     fontSize: 14,
+  },
+  workedSolutionCard: {
+    backgroundColor: colors.pinkSoft,
+    borderRadius: radii.cardSmall,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    gap: 8,
+    marginVertical: 12,
+  },
+  workedSolutionTitle: {
+    fontSize: 14,
+    fontFamily: typography.fontFamily.bold,
+    color: colors.roseText,
+  },
+  workedSolutionBody: {
+    fontSize: 13,
+    fontFamily: typography.fontFamily.monoRegular,
+    color: colors.ink,
+    lineHeight: 20,
   },
   bottomBar: {
     position: 'absolute',

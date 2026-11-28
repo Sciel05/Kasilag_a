@@ -109,6 +109,37 @@ export const mockFlashcards: MockFlashcard[] = [
 
 export const mockPrimers: Primer[] = [
   {
+    id: 'primer-beam-reactions',
+    courseId: 'structural',
+    title: 'Beam Support Reactions',
+    readMinutes: 3,
+    summary: 'Pins, rollers, and moments: determine reactions Ay, By, and Ax using equilibrium equations.',
+    body: `# Beam Support Reactions
+
+## 1. Overview
+In statics, simply supported beams rest on support constraints that prevent rigid body movement:
+- **Pin Support at A:** Prevents translation in both x and y directions. Generates two reactive forces: $A_x$ and $A_y$. Rotation is permitted.
+- **Roller Support at B:** Prevents translation perpendicular to the supporting plane (vertical). Generates one reactive force: $B_y$. Free to roll horizontally.
+
+## 2. Equations of Static Equilibrium
+For coplanar force systems, a body in static equilibrium satisfies:
+1. $\\Sigma M = 0$: Net moment about any point is zero.
+2. $\\Sigma F_y = 0$: Net vertical force is zero.
+3. $\\Sigma F_x = 0$: Net horizontal force is zero.
+
+## 3. Worked Example Walkthrough
+Given a $6\\text{ m}$ span with a $12\\text{ kN}$ load acting at $2\\text{ m}$ from pin A:
+- **Moment about A:**
+  $$\\Sigma M_A = 0 \\implies (B_y \\times 6\\text{ m}) - (12\\text{ kN} \\times 2\\text{ m}) = 0$$
+  $$6 B_y = 24 \\implies B_y = 4.0\\text{ kN} \\text{ (upward)}$$
+- **Vertical equilibrium:**
+  $$\\Sigma F_y = 0 \\implies A_y + B_y - 12\\text{ kN} = 0$$
+  $$A_y = 12 - 4 = 8.0\\text{ kN} \\text{ (upward)}$$
+- **Horizontal equilibrium:**
+  $$\\Sigma F_x = 0 \\implies A_x = 0\\text{ kN}$$
+`,
+  },
+  {
     id: 'primer-1',
     courseId: 'deformable',
     title: 'Mohr’s Circle & Stress Transformation',
@@ -309,6 +340,21 @@ export const mockFormulas: Formula[] = [
 ];
 
 export const mockRecentSources: Source[] = [
+  {
+    id: 'src-str-pinned-beam',
+    courseId: 'structural',
+    chapterId: 'ch-str-1',
+    kind: 'file',
+    fileExt: 'PDF',
+    title: 'Beam Support Reactions Interactive Guide.pdf',
+    createdAt: 'Just now',
+    pinned: true,
+    order: 1,
+    companions: {
+      flashcardCount: 4,
+      hasSummary: true,
+    },
+  },
   {
     id: 'src-def-pinned-1',
     courseId: 'deformable',
@@ -519,20 +565,20 @@ export const mockChapters: Record<string, Chapter[]> = {
     {
       id: 'ch-str-1',
       courseId: 'structural',
-      name: 'Chapter 1 · Truss Analysis & Determinacy',
+      name: 'Chapter 1 · Beam Support Reactions',
       order: 1,
       sourcesCount: 3,
       mastered: true,
       statusText: '3 of 3',
       sources: [
         {
-          id: 'src-str-1-1',
+          id: 'src-str-pinned-beam',
           courseId: 'structural',
           chapterId: 'ch-str-1',
           kind: 'file',
           fileExt: 'PDF',
-          title: 'Ch1 Truss Method of Joints.pdf',
-          createdAt: '3 days ago',
+          title: 'Beam Support Reactions Interactive Guide.pdf',
+          createdAt: 'Just now',
           pinned: true,
           order: 1,
         },
@@ -542,7 +588,7 @@ export const mockChapters: Record<string, Chapter[]> = {
           chapterId: 'ch-str-1',
           kind: 'file',
           fileExt: 'PPTX',
-          title: 'Ch1 Worksheet.pptx',
+          title: 'Ch1 Reactions & Equilibrium Worksheet.pptx',
           createdAt: '3 days ago',
           pinned: false,
           order: 2,
@@ -552,16 +598,16 @@ export const mockChapters: Record<string, Chapter[]> = {
           courseId: 'structural',
           chapterId: 'ch-str-1',
           kind: 'note',
-          title: 'Ch1 Notes',
-          noteBody: 'Static determinacy criterion for planar trusses: m + r = 2j. If m + r > 2j, truss is statically indeterminate.',
+          title: 'Ch1 Beam Support Reactions Notes',
+          noteBody: 'Pin at A provides Ax and Ay. Roller at B provides By. Moment about A eliminates both Ax and Ay. Equilibrium: ΣMA = 0, ΣFy = 0, ΣFx = 0.',
           createdAt: '3 days ago',
           pinned: false,
           order: 3,
         },
       ],
-      keyFormulas: ['m + r = 2j', 'ΣFx = 0', 'ΣFy = 0'],
-      workedExamplesCount: 5,
-      conceptQuestionsCount: 6,
+      keyFormulas: ['Σ M_A = 0', 'Σ F_y = 0', 'Σ F_x = 0'],
+      workedExamplesCount: 3,
+      conceptQuestionsCount: 4,
     },
     {
       id: 'ch-str-2',

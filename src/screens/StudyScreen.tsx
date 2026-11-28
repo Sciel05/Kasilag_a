@@ -31,6 +31,7 @@ import { useCourses } from '../hooks/useCourses';
 import { progressService } from '../services/progressService';
 import { Course, Primer, Source, Cluster, SourceKind } from '../types';
 import { PrimerReaderModal } from '../components/PrimerReaderModal';
+import { BeamSupportReactionsModal } from '../components/BeamSupportReactionsModal';
 import { StudyAddSheetModal } from '../components/StudyAddSheetModal';
 import { NewCourseModal } from '../components/NewCourseModal';
 import { CourseChaptersModal } from '../components/CourseChaptersModal';
@@ -73,6 +74,7 @@ export const StudyScreen: React.FC<TabScreenProps<'Study'>> = ({ navigation }) =
   const [showNewCourseModal, setShowNewCourseModal] = useState(false);
   const [showAllPrimersModal, setShowAllPrimersModal] = useState(false);
   const [activePinnedFilePreview, setActivePinnedFilePreview] = useState<Source | null>(null);
+  const [showBeamModal, setShowBeamModal] = useState(false);
 
   // Available clusters: only clusters used by at least one subject, plus 'All'
   const availableClusters = useMemo(() => {
@@ -383,7 +385,13 @@ export const StudyScreen: React.FC<TabScreenProps<'Study'>> = ({ navigation }) =
                     key={primer.id}
                     style={styles.primerCard}
                     activeOpacity={0.8}
-                    onPress={() => setActivePrimer(primer)}
+                    onPress={() => {
+                      if (primer.id === 'primer-beam-reactions' || primer.title.includes('Beam Support Reactions')) {
+                        setShowBeamModal(true);
+                      } else {
+                        setActivePrimer(primer);
+                      }
+                    }}
                   >
                     <View style={styles.primerCardHeader}>
                       {primerCluster && (
@@ -432,7 +440,13 @@ export const StudyScreen: React.FC<TabScreenProps<'Study'>> = ({ navigation }) =
                     key={source.id}
                     style={styles.pinnedFileChip}
                     activeOpacity={0.8}
-                    onPress={() => setActivePinnedFilePreview(source)}
+                    onPress={() => {
+                      if (source.title.includes('Beam Support Reactions')) {
+                        setShowBeamModal(true);
+                      } else {
+                        setActivePinnedFilePreview(source);
+                      }
+                    }}
                   >
                     <View style={styles.pinnedFileIconWrap}>
                       {renderSourceIcon(source.kind, source.fileExt)}
@@ -617,7 +631,11 @@ export const StudyScreen: React.FC<TabScreenProps<'Study'>> = ({ navigation }) =
                     style={styles.allPrimersItem}
                     onPress={() => {
                       setShowAllPrimersModal(false);
-                      setActivePrimer(p);
+                      if (p.id === 'primer-beam-reactions' || p.title.includes('Beam Support Reactions')) {
+                        setShowBeamModal(true);
+                      } else {
+                        setActivePrimer(p);
+                      }
                     }}
                   >
                     <View style={{ flex: 1 }}>
@@ -779,6 +797,15 @@ export const StudyScreen: React.FC<TabScreenProps<'Study'>> = ({ navigation }) =
           </View>
         </Modal>
       )}
+
+      {/* Beam Support Reactions Interactive Guide Modal */}
+      <BeamSupportReactionsModal
+        visible={showBeamModal}
+        onClose={() => setShowBeamModal(false)}
+        onNavigateToSolve={() => {
+          navigation.navigate('Solve', { templateId: 'beam_reactions_guided' });
+        }}
+      />
     </View>
   );
 };

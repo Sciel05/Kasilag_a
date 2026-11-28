@@ -6,6 +6,8 @@ import {
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
+  Modal,
+  Platform,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { TabScreenProps } from '../navigation/types';
@@ -19,6 +21,7 @@ import {
   ChevronRightIcon,
   PlusIcon,
   PracticeIcon,
+  CloseIcon,
 } from '../components/Icons';
 import { usePractice } from '../hooks/usePractice';
 import { ClusterTopic, Cluster, TemplateDifficulty } from '../types';
@@ -53,6 +56,7 @@ export const PracticeScreen: React.FC<TabScreenProps<'Practice'>> = ({ navigatio
   const [showErrorLog, setShowErrorLog] = useState(false);
   const [showCustomSet, setShowCustomSet] = useState(false);
   const [showGoalEdit, setShowGoalEdit] = useState(false);
+  const [showBeamLevelPicker, setShowBeamLevelPicker] = useState(false);
 
   // Collapsible cluster states (by default all open)
   const [collapsedClusters, setCollapsedClusters] = useState<Record<string, boolean>>({});
@@ -280,12 +284,16 @@ export const PracticeScreen: React.FC<TabScreenProps<'Practice'>> = ({ navigatio
                             <TouchableOpacity
                               style={styles.solveBtn}
                               activeOpacity={0.8}
-                              onPress={() =>
-                                navigation.navigate('Solve', {
-                                  templateId: top.templateId!,
-                                  title: top.name,
-                                })
-                              }
+                              onPress={() => {
+                                if (top.name === 'Beam Support Reactions') {
+                                  setShowBeamLevelPicker(true);
+                                } else {
+                                  navigation.navigate('Solve', {
+                                    templateId: top.templateId!,
+                                    title: top.name,
+                                  });
+                                }
+                              }}
                             >
                               <Text style={styles.solveBtnText}>Solve</Text>
                             </TouchableOpacity>
@@ -375,11 +383,211 @@ export const PracticeScreen: React.FC<TabScreenProps<'Practice'>> = ({ navigatio
         onClose={() => setShowGoalEdit(false)}
         onSaveGoal={updateDailyGoal}
       />
+
+      {/* Beam Reactions Problem Level Picker Modal */}
+      <Modal
+        visible={showBeamLevelPicker}
+        transparent
+        animationType="slide"
+        onRequestClose={() => setShowBeamLevelPicker(false)}
+      >
+        <View style={styles.levelOverlay}>
+          <TouchableOpacity
+            style={styles.levelBackdrop}
+            activeOpacity={1}
+            onPress={() => setShowBeamLevelPicker(false)}
+          />
+          <View style={styles.levelSheetContainer}>
+            <View style={styles.levelGrabHandle} />
+            <View style={styles.levelHeader}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.levelSheetTitle}>Beam Support Reactions</Text>
+                <Text style={styles.levelSheetSubtitle}>Select practice progression level</Text>
+              </View>
+              <TouchableOpacity
+                style={styles.levelCloseBtn}
+                onPress={() => setShowBeamLevelPicker(false)}
+              >
+                <CloseIcon color={colors.muted} size={18} strokeWidth={2.5} />
+              </TouchableOpacity>
+            </View>
+
+            <View style={styles.levelCardsList}>
+              {/* Level 1 */}
+              <TouchableOpacity
+                style={styles.levelCard}
+                activeOpacity={0.8}
+                onPress={() => {
+                  setShowBeamLevelPicker(false);
+                  navigation.navigate('Solve', {
+                    templateId: 'beam_reactions_guided',
+                    title: 'Beam Reactions: Solve with guidance',
+                  });
+                }}
+              >
+                <View style={styles.levelNumberBadge}>
+                  <Text style={styles.levelNumberText}>1</Text>
+                </View>
+                <View style={styles.levelCardContent}>
+                  <Text style={styles.levelCardTitle}>Solve with guidance</Text>
+                  <Text style={styles.levelCardDesc}>
+                    Step-by-step checkpoints for By, Ay, and Ax with moment equilibrium hints. (12 kN load at 2 m).
+                  </Text>
+                </View>
+                <ChevronRightIcon color={colors.muted} size={16} />
+              </TouchableOpacity>
+
+              {/* Level 2 */}
+              <TouchableOpacity
+                style={styles.levelCard}
+                activeOpacity={0.8}
+                onPress={() => {
+                  setShowBeamLevelPicker(false);
+                  navigation.navigate('Solve', {
+                    templateId: 'beam_reactions_intermediate',
+                    title: 'Beam Reactions: Set up a new beam',
+                  });
+                }}
+              >
+                <View style={styles.levelNumberBadge}>
+                  <Text style={styles.levelNumberText}>2</Text>
+                </View>
+                <View style={styles.levelCardContent}>
+                  <Text style={styles.levelCardTitle}>Set up a new beam</Text>
+                  <Text style={styles.levelCardDesc}>
+                    Fewer prompts: direct reaction calculations for a mid-span 18 kN load at 3 m.
+                  </Text>
+                </View>
+                <ChevronRightIcon color={colors.muted} size={16} />
+              </TouchableOpacity>
+
+              {/* Level 3 */}
+              <TouchableOpacity
+                style={styles.levelCard}
+                activeOpacity={0.8}
+                onPress={() => {
+                  setShowBeamLevelPicker(false);
+                  navigation.navigate('Solve', {
+                    templateId: 'beam_reactions_independent',
+                    title: 'Beam Reactions: Predict and solve',
+                  });
+                }}
+              >
+                <View style={[styles.levelNumberBadge, { backgroundColor: colors.pinkSoft }]}>
+                  <Text style={[styles.levelNumberText, { color: colors.roseText }]}>3</Text>
+                </View>
+                <View style={styles.levelCardContent}>
+                  <Text style={styles.levelCardTitle}>Predict and solve</Text>
+                  <Text style={styles.levelCardDesc}>
+                    Independent problem (18 kN load at 4 m). Full worked solution revealed upon completion.
+                  </Text>
+                </View>
+                <ChevronRightIcon color={colors.muted} size={16} />
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  levelOverlay: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    backgroundColor: 'rgba(58, 37, 48, 0.45)',
+  },
+  levelBackdrop: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  levelSheetContainer: {
+    backgroundColor: colors.surface,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    maxHeight: '85%',
+    paddingTop: 10,
+    paddingHorizontal: 20,
+    paddingBottom: Platform.OS === 'ios' ? 36 : 24,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+  },
+  levelGrabHandle: {
+    width: 36,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: colors.pinkLine,
+    alignSelf: 'center',
+    marginBottom: 12,
+  },
+  levelHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 14,
+  },
+  levelSheetTitle: {
+    fontSize: 17,
+    fontFamily: typography.fontFamily.bold,
+    color: colors.ink,
+  },
+  levelSheetSubtitle: {
+    fontSize: 12,
+    fontFamily: typography.fontFamily.regular,
+    color: colors.muted,
+    marginTop: 2,
+  },
+  levelCloseBtn: {
+    padding: 6,
+    borderRadius: 8,
+    backgroundColor: colors.bg,
+  },
+  levelCardsList: {
+    gap: 10,
+    paddingBottom: 12,
+  },
+  levelCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    borderRadius: radii.cardSmall,
+    backgroundColor: colors.bg,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    gap: 12,
+  },
+  levelNumberBadge: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    backgroundColor: colors.rose,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  levelNumberText: {
+    fontSize: 14,
+    fontFamily: typography.fontFamily.bold,
+    color: '#FFFFFF',
+  },
+  levelCardContent: {
+    flex: 1,
+    gap: 2,
+  },
+  levelCardTitle: {
+    fontSize: 14,
+    fontFamily: typography.fontFamily.bold,
+    color: colors.ink,
+  },
+  levelCardDesc: {
+    fontSize: 12,
+    fontFamily: typography.fontFamily.regular,
+    color: colors.muted,
+    lineHeight: 16,
+  },
   container: {
     flex: 1,
     backgroundColor: colors.bg,

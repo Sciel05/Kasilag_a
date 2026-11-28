@@ -10,6 +10,14 @@ import {
 export const mockClusterTopics: ClusterTopic[] = [
   // PSAD
   {
+    id: 'psad-beam-reactions',
+    name: 'Beam Support Reactions',
+    cluster: 'PSAD',
+    templateId: 'beam_reactions_guided',
+    unassistedAccuracyPct: 92,
+    attemptsCount: 14,
+  },
+  {
     id: 'psad-shear-moment',
     name: 'Shear & Moment Diagrams',
     cluster: 'PSAD',
@@ -84,6 +92,58 @@ export const mockClusterTopics: ClusterTopic[] = [
 ];
 
 export const mockFlashcardsData: Flashcard[] = [
+  {
+    id: 'fc-beam-1',
+    courseId: 'structural',
+    cluster: 'PSAD',
+    cardType: 'concept',
+    prompt: 'What reactions can a pin at A provide?',
+    answer: 'Horizontal and vertical forces (Ax and Ay). A pin prevents translation but allows rotation.',
+    latexFormula: '\\Sigma F_x = 0 \\implies A_x, \\quad \\Sigma F_y = 0 \\implies A_y',
+    ease: 2.5,
+    interval: 1,
+    dueDate: '2026-10-28',
+    dueToday: true,
+  },
+  {
+    id: 'fc-beam-2',
+    courseId: 'structural',
+    cluster: 'PSAD',
+    cardType: 'concept',
+    prompt: 'What reaction does the roller on a horizontal surface provide?',
+    answer: 'A single vertical force (By), perpendicular to the supporting horizontal plane.',
+    latexFormula: 'B_y \\perp \\text{surface}',
+    ease: 2.5,
+    interval: 1,
+    dueDate: '2026-10-28',
+    dueToday: true,
+  },
+  {
+    id: 'fc-beam-3',
+    courseId: 'structural',
+    cluster: 'PSAD',
+    cardType: 'concept',
+    prompt: 'When taking moments about A for a 12 kN load at 2 m on a 6 m beam, which distance goes with the load?',
+    answer: 'The 2 m horizontal distance from A to the vertical line of action of the 12 kN force.',
+    latexFormula: 'M_A = 12\\text{ kN} \\times 2\\text{ m} = 24\\text{ kN}\\cdot\\text{m}',
+    ease: 2.6,
+    interval: 2,
+    dueDate: '2026-10-28',
+    dueToday: true,
+  },
+  {
+    id: 'fc-beam-4',
+    courseId: 'structural',
+    cluster: 'PSAD',
+    cardType: 'concept',
+    prompt: 'The free-body diagram is complete. Where could you take moments to eliminate both pin reactions?',
+    answer: 'Take moments about A. Both Ax and Ay pass through A, giving them zero moment arm about that point.',
+    latexFormula: '\\Sigma M_A = 0',
+    ease: 2.7,
+    interval: 3,
+    dueDate: '2026-10-28',
+    dueToday: true,
+  },
   {
     id: 'fc-1',
     courseId: 'deformable',
@@ -165,6 +225,59 @@ export const mockFlashcardsData: Flashcard[] = [
 ];
 
 export const mockSituationsData: Situation[] = [
+  {
+    id: 'sit-beam-reactions',
+    cluster: 'PSAD',
+    topic: 'Beam Support Reactions',
+    given:
+      'A 6 m simply supported beam has a pin support at A and a roller support at B. A downward concentrated load P = 12 kN acts at 2 m from A. Neglect the beam self-weight.',
+    diagram: 'beam_simply_supported',
+    relatedSourceId: 'src-str-pinned-beam',
+    questions: [
+      {
+        id: 'sit-beam-q1',
+        order: 1,
+        prompt: '1. What is the vertical reaction By at the roller support B?',
+        options: [
+          { label: 'A', text: '4.00 kN' },
+          { label: 'B', text: '8.00 kN' },
+          { label: 'C', text: '6.00 kN' },
+          { label: 'D', text: '12.00 kN' },
+        ],
+        correctLabel: 'A',
+        equationUsed: '\\Sigma M_A = 0 \\implies 6 B_y - (12)(2) = 0',
+        substitution: 'B_y = \\frac{24}{6} = 4.00\\text{ kN}',
+        finalAnswer: '4.00\\text{ kN (upward)}',
+        solutionSteps: [
+          'Choose pivot at pin support A to eliminate Ax and Ay: Σ M_A = 0.',
+          'Counterclockwise moment: (By × 6 m) − (12 kN × 2 m) = 0.',
+          'Solve for By: By = 24 / 6 = 4.00 kN upward.',
+        ],
+        relatedSourceId: 'src-str-pinned-beam',
+      },
+      {
+        id: 'sit-beam-q2',
+        order: 2,
+        prompt: '2. Determine the vertical reaction Ay at the pin support A.',
+        options: [
+          { label: 'A', text: '8.00 kN' },
+          { label: 'B', text: '4.00 kN' },
+          { label: 'C', text: '6.00 kN' },
+          { label: 'D', text: '10.00 kN' },
+        ],
+        correctLabel: 'A',
+        equationUsed: '\\Sigma F_y = 0 \\implies A_y + B_y - P = 0',
+        substitution: 'A_y = 12 - 4 = 8.00\\text{ kN}',
+        finalAnswer: '8.00\\text{ kN (upward)}',
+        solutionSteps: [
+          'Sum vertical forces: Σ F_y = 0.',
+          'Ay + By − 12 kN = 0.',
+          'Substitute By = 4 kN: Ay = 12 − 4 = 8.00 kN upward.',
+        ],
+        relatedSourceId: 'src-str-pinned-beam',
+      },
+    ],
+  },
   {
     id: 'sit-torsion-hollow',
     cluster: 'PSAD',

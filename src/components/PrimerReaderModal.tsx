@@ -11,6 +11,7 @@ import {
 import { colors, typography, radii, spacing } from '../theme';
 import { Primer } from '../types';
 import { CloseIcon, BookOpenIcon, ClockIcon } from './Icons';
+import { exportStudyHtml, exportStudyPdf } from '../utils/exportStudy';
 
 interface PrimerReaderModalProps {
   visible: boolean;
@@ -114,6 +115,35 @@ export const PrimerReaderModal: React.FC<PrimerReaderModalProps> = ({
           {courseName && <Text style={styles.courseSubtitle}>{courseName}</Text>}
           <Text style={styles.primerTitle}>{primer.title}</Text>
 
+          <View style={styles.exportRow}>
+            <TouchableOpacity
+              style={styles.exportBtn}
+              onPress={() =>
+                exportStudyPdf({
+                  title: primer.title,
+                  courseName: courseName || cluster || 'Kasilag',
+                  subtitle: primer.summary,
+                  bodyText: primer.body,
+                })
+              }
+            >
+              <Text style={styles.exportBtnText}>Export PDF</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.exportBtn}
+              onPress={() =>
+                exportStudyHtml({
+                  title: primer.title,
+                  courseName: courseName || cluster || 'Kasilag',
+                  subtitle: primer.summary,
+                  bodyText: primer.body,
+                })
+              }
+            >
+              <Text style={styles.exportBtnText}>Export HTML</Text>
+            </TouchableOpacity>
+          </View>
+
           {/* Quick Summary Card */}
           <View style={styles.summaryCard}>
             <View style={styles.summaryHeader}>
@@ -170,7 +200,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   clusterBadgeText: {
-    fontSize: 11,
+    fontSize: 13,
     fontFamily: typography.fontFamily.bold,
     color: colors.roseText,
   },
@@ -186,17 +216,20 @@ const styles = StyleSheet.create({
     borderColor: colors.pinkLine,
   },
   readTimeText: {
-    fontSize: 11,
+    fontSize: 13,
     fontFamily: typography.fontFamily.medium,
     color: colors.muted,
   },
   scrollContent: {
+    width: '100%',
+    maxWidth: 1120,
+    alignSelf: 'center',
     paddingHorizontal: spacing.screenPaddingHorizontal,
     paddingVertical: 20,
     gap: 14,
   },
   courseSubtitle: {
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: typography.fontFamily.bold,
     color: colors.roseText,
     letterSpacing: 0.8,
@@ -222,7 +255,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   summaryLabel: {
-    fontSize: 11,
+    fontSize: 13,
     fontFamily: typography.fontFamily.bold,
     color: colors.roseText,
     letterSpacing: 0.8,
@@ -231,7 +264,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: typography.fontFamily.medium,
     color: colors.ink,
-    lineHeight: 18,
+    lineHeight: 22,
   },
   bodyWrap: {
     gap: 10,
@@ -289,6 +322,23 @@ const styles = StyleSheet.create({
   formulaCalloutText: {
     fontSize: 15,
     fontFamily: typography.fontFamily.monoMedium,
+    color: colors.roseText,
+  },
+  exportRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  exportBtn: {
+    backgroundColor: colors.pinkSoft,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: radii.chip,
+  },
+  exportBtnText: {
+    fontSize: 12,
+    fontFamily: typography.fontFamily.bold,
     color: colors.roseText,
   },
 });

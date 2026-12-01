@@ -1,0 +1,1077 @@
+{
+  "id": "CE03L",
+  "title": "Fundamentals of Surveying (Laboratory)",
+  "kind": "laboratory",
+  "references": [
+    {
+      "title": "USACE Topographic Surveying",
+      "url": "https://www.novaregion.org/DocumentView.asp?DID=756"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ce03l-01",
+      "title": "Field notes and pacing",
+      "whatItIs": "Record date, station, raw measurements and conditions. Calibrate over a measured baseline with repeated walks.",
+      "whatItSolves": "Record repeatable distance observations and compute a personal pace factor.",
+      "formulas": [
+        {
+          "expression": "pace factor=known distance/mean pace count"
+        },
+        {
+          "expression": "L≈paces×factor"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A 50 m line takes 64, 62 and 64 paces. Find mean and factor.",
+        "steps": [
+          "Read the problem — A 50 m line takes 64, 62 and 64 paces. Find mean and factor.",
+          "Choose the model — Record date, station, raw measurements and conditions. Calibrate over a measured baseline with repeated walks.",
+          "Choose the relationship — pace factor=known distance/mean pace count; L≈paces×factor",
+          "Calculate — Mean=63.333 paces",
+          "Calculate — divide known length by mean.",
+          "Report the result — .7895 m/pace"
+        ],
+        "answer": ".7895 m/pace",
+        "image": {
+          "path": "images/ce03l-01.png",
+          "alt": "A 50 m line takes 64, 62 and 64 paces. Find mean and factor.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A 50 m line takes 64, 62 and 64 paces. Find mean and factor."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Record date, station, raw measurements and conditions. Calibrate over a measured baseline with repeated walks."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "pace factor=known distance/mean pace count; L≈paces×factor"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Mean=63.333 paces"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "divide known length by mean."
+          },
+          {
+            "title": "Report the result",
+            "explanation": ".7895 m/pace"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce03l-01-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Field notes and pacing” help with?",
+          "back": "Record repeatable distance observations and compute a personal pace factor."
+        },
+        {
+          "id": "ce03l-01-c02",
+          "kind": "procedure",
+          "front": "A 50 m line takes 64, 62 and 64 paces. Find mean and factor. Before calculating, recall the setup.",
+          "back": "Mean=63.333 paces; divide known length by mean."
+        },
+        {
+          "id": "ce03l-01-c03",
+          "kind": "application",
+          "front": "Why save all trial counts?",
+          "back": "The individual values let you compare repeatability and identify questionable readings. Answer: To check variability, transcription and possible anomalous observations."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce03l-01-set",
+        "title": "Field notes and pacing Practice",
+        "questions": [
+          {
+            "id": "ce03l-01-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A 50 m line takes 64, 62 and 64 paces. Find mean and factor. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce03l-01.png",
+              "alt": "A 50 m line takes 64, 62 and 64 paces. Find mean and factor.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A 50 m line takes 64, 62 and 64 paces. Find mean and factor."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Record date, station, raw measurements and conditions. Calibrate over a measured baseline with repeated walks. pace factor=known distance/mean pace count; L≈paces×factor"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Record date, station, raw measurements and conditions. Calibrate over a measured baseline with repeated walks.",
+              "pace factor=known distance/mean pace count; L≈paces×factor"
+            ],
+            "answer": "Record date, station, raw measurements and conditions. Calibrate over a measured baseline with repeated walks. pace factor=known distance/mean pace count; L≈paces×factor"
+          },
+          {
+            "id": "ce03l-01-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A 50 m line takes 64, 62 and 64 paces. Find mean and factor.",
+            "image": {
+              "path": "images/ce03l-01.png",
+              "alt": "A 50 m line takes 64, 62 and 64 paces. Find mean and factor.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "pace factor=known distance/mean pace count; L≈paces×factor",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A 50 m line takes 64, 62 and 64 paces. Find mean and factor."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Record date, station, raw measurements and conditions. Calibrate over a measured baseline with repeated walks."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "pace factor=known distance/mean pace count; L≈paces×factor"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Mean=63.333 paces"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "divide known length by mean."
+              },
+              {
+                "title": "Report the result",
+                "explanation": ".7895 m/pace"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A 50 m line takes 64, 62 and 64 paces. Find mean and factor.",
+              "Choose the model — Record date, station, raw measurements and conditions. Calibrate over a measured baseline with repeated walks.",
+              "Choose the relationship — pace factor=known distance/mean pace count; L≈paces×factor",
+              "Calculate — Mean=63.333 paces",
+              "Calculate — divide known length by mean.",
+              "Report the result — .7895 m/pace"
+            ],
+            "answer": ".7895 m/pace"
+          },
+          {
+            "id": "ce03l-01-q01",
+            "mode": "guided",
+            "prompt": "A 60 m reference takes an average of 80 paces. Estimate distance for 100 paces.",
+            "hint": "pace factor=known distance/mean pace count; L≈paces×factor",
+            "solutionSteps": [
+              "60/80=.75 m/pace. Multiply by 100 paces."
+            ],
+            "answer": "75 m",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A 60 m reference takes an average of 80 paces. Estimate distance for 100 paces."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "60/80=.75 m/pace. Multiply by 100 paces."
+              },
+              {
+                "title": "Answer",
+                "explanation": "75 m"
+              }
+            ]
+          },
+          {
+            "id": "ce03l-01-q02",
+            "mode": "independent",
+            "prompt": "Why save all trial counts?",
+            "solutionSteps": [
+              "The individual values let you compare repeatability and identify questionable readings."
+            ],
+            "answer": "To check variability, transcription and possible anomalous observations.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Why save all trial counts?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "The individual values let you compare repeatability and identify questionable readings."
+              },
+              {
+                "title": "Answer",
+                "explanation": "To check variability, transcription and possible anomalous observations."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      },
+      "worksheet": {
+        "columns": [
+          "trial",
+          "baseline_m",
+          "pace_count",
+          "distance_estimate_m",
+          "notes"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "ce03l-02",
+      "title": "Level loop field book",
+      "whatItIs": "Use stable turning points, record each backsight and foresight in its own column, and balance sight distances where feasible.",
+      "whatItSolves": "Reduce readings and verify closure before reporting elevations.",
+      "formulas": [
+        {
+          "expression": "HI=RL+BS"
+        },
+        {
+          "expression": "RL_next=HI−FS"
+        },
+        {
+          "expression": "e=RL_computed end−RL_known end"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark.",
+        "steps": [
+          "Read the problem — Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark.",
+          "Choose the model — Use stable turning points, record each backsight and foresight in its own column, and balance sight distances where feasible.",
+          "Choose the relationship — HI=RL+BS; RL_next=HI−FS; e=RL_computed end−RL_known end",
+          "Calculate — Net ΔRL=(1.210−1.440)+(1.125−.900)=−.005 m.",
+          "Report the result — Computed 49.995 m; closure −.005 m."
+        ],
+        "answer": "Computed 49.995 m; closure −.005 m.",
+        "image": {
+          "path": "images/ce03l-02.png",
+          "alt": "Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Use stable turning points, record each backsight and foresight in its own column, and balance sight distances where feasible."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "HI=RL+BS; RL_next=HI−FS; e=RL_computed end−RL_known end"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Net ΔRL=(1.210−1.440)+(1.125−.900)=−.005 m."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "Computed 49.995 m; closure −.005 m."
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce03l-02-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Level loop field book” help with?",
+          "back": "Reduce readings and verify closure before reporting elevations."
+        },
+        {
+          "id": "ce03l-02-c02",
+          "kind": "procedure",
+          "front": "Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark. Before calculating, recall the setup.",
+          "back": "Net ΔRL=(1.210−1.440)+(1.125−.900)=−.005 m."
+        },
+        {
+          "id": "ce03l-02-c03",
+          "kind": "application",
+          "front": "What should match ΣBS−ΣFS before adjustment?",
+          "back": "This arithmetic check compares the calculated elevation difference with the sums of readings. Answer: Computed final elevation minus initial elevation."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce03l-02-set",
+        "title": "Level loop field book Practice",
+        "questions": [
+          {
+            "id": "ce03l-02-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce03l-02.png",
+              "alt": "Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Use stable turning points, record each backsight and foresight in its own column, and balance sight distances where feasible. HI=RL+BS; RL_next=HI−FS; e=RL_computed end−RL_known end"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Use stable turning points, record each backsight and foresight in its own column, and balance sight distances where feasible.",
+              "HI=RL+BS; RL_next=HI−FS; e=RL_computed end−RL_known end"
+            ],
+            "answer": "Use stable turning points, record each backsight and foresight in its own column, and balance sight distances where feasible. HI=RL+BS; RL_next=HI−FS; e=RL_computed end−RL_known end"
+          },
+          {
+            "id": "ce03l-02-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark.",
+            "image": {
+              "path": "images/ce03l-02.png",
+              "alt": "Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "HI=RL+BS; RL_next=HI−FS; e=RL_computed end−RL_known end",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Use stable turning points, record each backsight and foresight in its own column, and balance sight distances where feasible."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "HI=RL+BS; RL_next=HI−FS; e=RL_computed end−RL_known end"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Net ΔRL=(1.210−1.440)+(1.125−.900)=−.005 m."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "Computed 49.995 m; closure −.005 m."
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Start RL=50 m and record two BS/FS pairs 1.210/1.440 and 1.125/.900 m. Close on original benchmark.",
+              "Choose the model — Use stable turning points, record each backsight and foresight in its own column, and balance sight distances where feasible.",
+              "Choose the relationship — HI=RL+BS; RL_next=HI−FS; e=RL_computed end−RL_known end",
+              "Calculate — Net ΔRL=(1.210−1.440)+(1.125−.900)=−.005 m.",
+              "Report the result — Computed 49.995 m; closure −.005 m."
+            ],
+            "answer": "Computed 49.995 m; closure −.005 m."
+          },
+          {
+            "id": "ce03l-02-q01",
+            "mode": "guided",
+            "prompt": "Start 80 m, ΣBS=3.905, ΣFS=3.900 m, return to benchmark. Find closure.",
+            "hint": "HI=RL+BS; RL_next=HI−FS; e=RL_computed end−RL_known end",
+            "solutionSteps": [
+              "Net change=3.905−3.900=+.005 m. The benchmark difference is zero."
+            ],
+            "answer": "+.005 m",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Start 80 m, ΣBS=3.905, ΣFS=3.900 m, return to benchmark. Find closure."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Net change=3.905−3.900=+.005 m. The benchmark difference is zero."
+              },
+              {
+                "title": "Answer",
+                "explanation": "+.005 m"
+              }
+            ]
+          },
+          {
+            "id": "ce03l-02-q02",
+            "mode": "independent",
+            "prompt": "What should match ΣBS−ΣFS before adjustment?",
+            "solutionSteps": [
+              "This arithmetic check compares the calculated elevation difference with the sums of readings."
+            ],
+            "answer": "Computed final elevation minus initial elevation.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "What should match ΣBS−ΣFS before adjustment?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "This arithmetic check compares the calculated elevation difference with the sums of readings."
+              },
+              {
+                "title": "Answer",
+                "explanation": "Computed final elevation minus initial elevation."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      },
+      "worksheet": {
+        "columns": [
+          "station",
+          "backsight_m",
+          "height_of_instrument_m",
+          "foresight_m",
+          "elevation_m",
+          "remarks"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "ce03l-03",
+      "title": "Level instrument check",
+      "whatItIs": "Use the instructor’s two-peg procedure. A midpoint setup approximates the true difference because equal sight distances cancel the common collimation effect.",
+      "whatItSolves": "Recognize possible collimation error before a leveling exercise.",
+      "formulas": [
+        {
+          "expression": "ΔRL_B−A=reading_A−reading_B"
+        },
+        {
+          "expression": "discrepancy=unequal-sight difference−midpoint difference"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy.",
+        "steps": [
+          "Read the problem — Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy.",
+          "Choose the model — Use the instructor’s two-peg procedure. A midpoint setup approximates the true difference because equal sight distances cancel the common collimation effect.",
+          "Choose the relationship — ΔRL_B−A=reading_A−reading_B; discrepancy=unequal-sight difference−midpoint difference",
+          "Calculate — Compare .330 m with midpoint difference .300 m.",
+          "Report the result — +.030 m"
+        ],
+        "answer": "+.030 m",
+        "image": {
+          "path": "images/ce03l-03.png",
+          "alt": "Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Use the instructor’s two-peg procedure. A midpoint setup approximates the true difference because equal sight distances cancel the common collimation effect."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "ΔRL_B−A=reading_A−reading_B; discrepancy=unequal-sight difference−midpoint difference"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Compare .330 m with midpoint difference .300 m."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "+.030 m"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce03l-03-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Level instrument check” help with?",
+          "back": "Recognize possible collimation error before a leveling exercise."
+        },
+        {
+          "id": "ce03l-03-c02",
+          "kind": "procedure",
+          "front": "Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy. Before calculating, recall the setup.",
+          "back": "Compare .330 m with midpoint difference .300 m."
+        },
+        {
+          "id": "ce03l-03-c03",
+          "kind": "application",
+          "front": "Which reading setup provides the reference difference?",
+          "back": "At roughly equal sight distances, the collimation effect is nearly equal on both readings. Answer: The midpoint setup with equal sight distances."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce03l-03-set",
+        "title": "Level instrument check Practice",
+        "questions": [
+          {
+            "id": "ce03l-03-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce03l-03.png",
+              "alt": "Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Use the instructor’s two-peg procedure. A midpoint setup approximates the true difference because equal sight distances cancel the common collimation effect. ΔRL_B−A=reading_A−reading_B; discrepancy=unequal-sight difference−midpoint difference"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Use the instructor’s two-peg procedure. A midpoint setup approximates the true difference because equal sight distances cancel the common collimation effect.",
+              "ΔRL_B−A=reading_A−reading_B; discrepancy=unequal-sight difference−midpoint difference"
+            ],
+            "answer": "Use the instructor’s two-peg procedure. A midpoint setup approximates the true difference because equal sight distances cancel the common collimation effect. ΔRL_B−A=reading_A−reading_B; discrepancy=unequal-sight difference−midpoint difference"
+          },
+          {
+            "id": "ce03l-03-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy.",
+            "image": {
+              "path": "images/ce03l-03.png",
+              "alt": "Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "ΔRL_B−A=reading_A−reading_B; discrepancy=unequal-sight difference−midpoint difference",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Use the instructor’s two-peg procedure. A midpoint setup approximates the true difference because equal sight distances cancel the common collimation effect."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "ΔRL_B−A=reading_A−reading_B; discrepancy=unequal-sight difference−midpoint difference"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Compare .330 m with midpoint difference .300 m."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "+.030 m"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Midpoint readings at A/B are 1.40/1.10 m and unequal-sight readings are 1.50/1.17 m. Find discrepancy.",
+              "Choose the model — Use the instructor’s two-peg procedure. A midpoint setup approximates the true difference because equal sight distances cancel the common collimation effect.",
+              "Choose the relationship — ΔRL_B−A=reading_A−reading_B; discrepancy=unequal-sight difference−midpoint difference",
+              "Calculate — Compare .330 m with midpoint difference .300 m.",
+              "Report the result — +.030 m"
+            ],
+            "answer": "+.030 m"
+          },
+          {
+            "id": "ce03l-03-q01",
+            "mode": "guided",
+            "prompt": "Midpoint difference .210 m; unequal-sight difference .205 m. Find discrepancy.",
+            "hint": "ΔRL_B−A=reading_A−reading_B; discrepancy=unequal-sight difference−midpoint difference",
+            "solutionSteps": [
+              ".205−.210=−.005 m."
+            ],
+            "answer": "−.005 m",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Midpoint difference .210 m; unequal-sight difference .205 m. Find discrepancy."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": ".205−.210=−.005 m."
+              },
+              {
+                "title": "Answer",
+                "explanation": "−.005 m"
+              }
+            ]
+          },
+          {
+            "id": "ce03l-03-q02",
+            "mode": "independent",
+            "prompt": "Which reading setup provides the reference difference?",
+            "solutionSteps": [
+              "At roughly equal sight distances, the collimation effect is nearly equal on both readings."
+            ],
+            "answer": "The midpoint setup with equal sight distances.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Which reading setup provides the reference difference?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "At roughly equal sight distances, the collimation effect is nearly equal on both readings."
+              },
+              {
+                "title": "Answer",
+                "explanation": "The midpoint setup with equal sight distances."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      },
+      "worksheet": {
+        "columns": [
+          "setup",
+          "reading_A_m",
+          "reading_B_m",
+          "difference_m",
+          "remarks"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "ce03l-04",
+      "title": "Angle observations and total station records",
+      "whatItIs": "Record station, backsight, target, instrument and prism heights, angles and units. Use instructor procedures for face observations and instrument setup.",
+      "whatItSolves": "Observe bearings and distances with traceable instrument records.",
+      "formulas": [
+        {
+          "expression": "for a horizontal direction: ΔN=H cos Az"
+        },
+        {
+          "expression": "ΔE=H sin Az"
+        }
+      ],
+      "workedExample": {
+        "prompt": "After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot.",
+        "steps": [
+          "Read the problem — After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot.",
+          "Choose the model — Record station, backsight, target, instrument and prism heights, angles and units. Use instructor procedures for face observations and instrument setup.",
+          "Choose the relationship — for a horizontal direction: ΔN=H cos Az; ΔE=H sin Az",
+          "Calculate — Azimuth 90° is due east, so northing is unchanged.",
+          "Report the result — ΔE=+25 m; ΔN=0 m"
+        ],
+        "answer": "ΔE=+25 m; ΔN=0 m",
+        "image": {
+          "path": "images/ce03l-04.png",
+          "alt": "After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Record station, backsight, target, instrument and prism heights, angles and units. Use instructor procedures for face observations and instrument setup."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "for a horizontal direction: ΔN=H cos Az; ΔE=H sin Az"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Azimuth 90° is due east, so northing is unchanged."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "ΔE=+25 m; ΔN=0 m"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce03l-04-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Angle observations and total station records” help with?",
+          "back": "Observe bearings and distances with traceable instrument records."
+        },
+        {
+          "id": "ce03l-04-c02",
+          "kind": "procedure",
+          "front": "After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot. Before calculating, recall the setup.",
+          "back": "Azimuth 90° is due east, so northing is unchanged."
+        },
+        {
+          "id": "ce03l-04-c03",
+          "kind": "application",
+          "front": "Why record prism and instrument heights?",
+          "back": "The heights link the observed instrument and reflector line to the ground points. Answer: They are needed when reducing elevation observations."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce03l-04-set",
+        "title": "Angle observations and total station records Practice",
+        "questions": [
+          {
+            "id": "ce03l-04-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce03l-04.png",
+              "alt": "After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Record station, backsight, target, instrument and prism heights, angles and units. Use instructor procedures for face observations and instrument setup. for a horizontal direction: ΔN=H cos Az; ΔE=H sin Az"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Record station, backsight, target, instrument and prism heights, angles and units. Use instructor procedures for face observations and instrument setup.",
+              "for a horizontal direction: ΔN=H cos Az; ΔE=H sin Az"
+            ],
+            "answer": "Record station, backsight, target, instrument and prism heights, angles and units. Use instructor procedures for face observations and instrument setup. for a horizontal direction: ΔN=H cos Az; ΔE=H sin Az"
+          },
+          {
+            "id": "ce03l-04-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot.",
+            "image": {
+              "path": "images/ce03l-04.png",
+              "alt": "After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "for a horizontal direction: ΔN=H cos Az; ΔE=H sin Az",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Record station, backsight, target, instrument and prism heights, angles and units. Use instructor procedures for face observations and instrument setup."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "for a horizontal direction: ΔN=H cos Az; ΔE=H sin Az"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Azimuth 90° is due east, so northing is unchanged."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "ΔE=+25 m; ΔN=0 m"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — After orienting north, observe target azimuth 90° and horizontal distance 25 m. Reduce the shot.",
+              "Choose the model — Record station, backsight, target, instrument and prism heights, angles and units. Use instructor procedures for face observations and instrument setup.",
+              "Choose the relationship — for a horizontal direction: ΔN=H cos Az; ΔE=H sin Az",
+              "Calculate — Azimuth 90° is due east, so northing is unchanged.",
+              "Report the result — ΔE=+25 m; ΔN=0 m"
+            ],
+            "answer": "ΔE=+25 m; ΔN=0 m"
+          },
+          {
+            "id": "ce03l-04-q01",
+            "mode": "guided",
+            "prompt": "Start E=500 m, N=200 m. Observe azimuth 180° and H=45 m. Find target coordinates.",
+            "hint": "for a horizontal direction: ΔN=H cos Az; ΔE=H sin Az",
+            "solutionSteps": [
+              "ΔE=0 and ΔN=−45 m. Apply to the starting coordinates."
+            ],
+            "answer": "E=500 m, N=155 m",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Start E=500 m, N=200 m. Observe azimuth 180° and H=45 m. Find target coordinates."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "ΔE=0 and ΔN=−45 m. Apply to the starting coordinates."
+              },
+              {
+                "title": "Answer",
+                "explanation": "E=500 m, N=155 m"
+              }
+            ]
+          },
+          {
+            "id": "ce03l-04-q02",
+            "mode": "independent",
+            "prompt": "Why record prism and instrument heights?",
+            "solutionSteps": [
+              "The heights link the observed instrument and reflector line to the ground points."
+            ],
+            "answer": "They are needed when reducing elevation observations.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Why record prism and instrument heights?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "The heights link the observed instrument and reflector line to the ground points."
+              },
+              {
+                "title": "Answer",
+                "explanation": "They are needed when reducing elevation observations."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      },
+      "worksheet": {
+        "columns": [
+          "station",
+          "backsight",
+          "target",
+          "azimuth_deg",
+          "horizontal_distance_m",
+          "instrument_height_m",
+          "prism_height_m",
+          "remarks"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "ce03l-05",
+      "title": "Traverse and topographic field exercise",
+      "whatItIs": "Plan control points, close on known control, flag questionable shots, and check both angular and coordinate closure before final plots.",
+      "whatItSolves": "Collect closed traverse data and reduce spot elevations for mapping.",
+      "formulas": [
+        {
+          "expression": "interior angle sum=(n−2)180° for a simple polygon"
+        },
+        {
+          "expression": "e=√(eN²+eE²)"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Four interior angles add to 360°02′. Find misclosure and equal-weight corrections.",
+        "steps": [
+          "Read the problem — Four interior angles add to 360°02′. Find misclosure and equal-weight corrections.",
+          "Choose the model — Plan control points, close on known control, flag questionable shots, and check both angular and coordinate closure before final plots.",
+          "Choose the relationship — interior angle sum=(n−2)180° for a simple polygon; e=√(eN²+eE²)",
+          "Calculate — Subtract 360°",
+          "Calculate — distribute the opposite error evenly over four angles.",
+          "Report the result — +2′; correction −30″ per angle"
+        ],
+        "answer": "+2′; correction −30″ per angle",
+        "image": {
+          "path": "images/ce03l-05.png",
+          "alt": "Four interior angles add to 360°02′. Find misclosure and equal-weight corrections.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Four interior angles add to 360°02′. Find misclosure and equal-weight corrections."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Plan control points, close on known control, flag questionable shots, and check both angular and coordinate closure before final plots."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "interior angle sum=(n−2)180° for a simple polygon; e=√(eN²+eE²)"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Subtract 360°"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "distribute the opposite error evenly over four angles."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "+2′; correction −30″ per angle"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce03l-05-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Traverse and topographic field exercise” help with?",
+          "back": "Collect closed traverse data and reduce spot elevations for mapping."
+        },
+        {
+          "id": "ce03l-05-c02",
+          "kind": "procedure",
+          "front": "Four interior angles add to 360°02′. Find misclosure and equal-weight corrections. Before calculating, recall the setup.",
+          "back": "Subtract 360°; distribute the opposite error evenly over four angles."
+        },
+        {
+          "id": "ce03l-05-c03",
+          "kind": "application",
+          "front": "If eN=.06 m and eE=.08 m, find linear misclosure.",
+          "back": "Calculate √(.06²+.08²). Answer: .10 m"
+        }
+      ],
+      "practiceSet": {
+        "id": "ce03l-05-set",
+        "title": "Traverse and topographic field exercise Practice",
+        "questions": [
+          {
+            "id": "ce03l-05-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Four interior angles add to 360°02′. Find misclosure and equal-weight corrections. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce03l-05.png",
+              "alt": "Four interior angles add to 360°02′. Find misclosure and equal-weight corrections.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Four interior angles add to 360°02′. Find misclosure and equal-weight corrections."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Plan control points, close on known control, flag questionable shots, and check both angular and coordinate closure before final plots. interior angle sum=(n−2)180° for a simple polygon; e=√(eN²+eE²)"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Plan control points, close on known control, flag questionable shots, and check both angular and coordinate closure before final plots.",
+              "interior angle sum=(n−2)180° for a simple polygon; e=√(eN²+eE²)"
+            ],
+            "answer": "Plan control points, close on known control, flag questionable shots, and check both angular and coordinate closure before final plots. interior angle sum=(n−2)180° for a simple polygon; e=√(eN²+eE²)"
+          },
+          {
+            "id": "ce03l-05-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Four interior angles add to 360°02′. Find misclosure and equal-weight corrections.",
+            "image": {
+              "path": "images/ce03l-05.png",
+              "alt": "Four interior angles add to 360°02′. Find misclosure and equal-weight corrections.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "interior angle sum=(n−2)180° for a simple polygon; e=√(eN²+eE²)",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Four interior angles add to 360°02′. Find misclosure and equal-weight corrections."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Plan control points, close on known control, flag questionable shots, and check both angular and coordinate closure before final plots."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "interior angle sum=(n−2)180° for a simple polygon; e=√(eN²+eE²)"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Subtract 360°"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "distribute the opposite error evenly over four angles."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "+2′; correction −30″ per angle"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Four interior angles add to 360°02′. Find misclosure and equal-weight corrections.",
+              "Choose the model — Plan control points, close on known control, flag questionable shots, and check both angular and coordinate closure before final plots.",
+              "Choose the relationship — interior angle sum=(n−2)180° for a simple polygon; e=√(eN²+eE²)",
+              "Calculate — Subtract 360°",
+              "Calculate — distribute the opposite error evenly over four angles.",
+              "Report the result — +2′; correction −30″ per angle"
+            ],
+            "answer": "+2′; correction −30″ per angle"
+          },
+          {
+            "id": "ce03l-05-q01",
+            "mode": "guided",
+            "prompt": "Five interior angles sum to 539°59′. Find misclosure.",
+            "hint": "interior angle sum=(n−2)180° for a simple polygon; e=√(eN²+eE²)",
+            "solutionSteps": [
+              "Expected sum=(5−2)×180°=540°; subtract it from the observed sum."
+            ],
+            "answer": "−1′",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Five interior angles sum to 539°59′. Find misclosure."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Expected sum=(5−2)×180°=540°; subtract it from the observed sum."
+              },
+              {
+                "title": "Answer",
+                "explanation": "−1′"
+              }
+            ]
+          },
+          {
+            "id": "ce03l-05-q02",
+            "mode": "independent",
+            "prompt": "If eN=.06 m and eE=.08 m, find linear misclosure.",
+            "solutionSteps": [
+              "Calculate √(.06²+.08²)."
+            ],
+            "answer": ".10 m",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "If eN=.06 m and eE=.08 m, find linear misclosure."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Calculate √(.06²+.08²)."
+              },
+              {
+                "title": "Answer",
+                "explanation": ".10 m"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      },
+      "worksheet": {
+        "columns": [
+          "station",
+          "target",
+          "angle_deg",
+          "distance_m",
+          "delta_north_m",
+          "delta_east_m",
+          "remarks"
+        ],
+        "rows": []
+      }
+    }
+  ]
+}

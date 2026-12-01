@@ -9,6 +9,7 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
+  Image,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Rect, Ellipse, Path, Line, Text as SvgText } from 'react-native-svg';
@@ -21,10 +22,32 @@ import {
   LightbulbIcon,
   AlertCircleIcon,
   AwardIcon,
+  PlayIcon,
   RefreshIcon,
 } from '../components/Icons';
 import { BeamDiagram } from '../components/BeamDiagram';
+import { ZoomableDiagram } from '../components/ZoomableDiagram';
+import { YouTubePlayerModal } from '../components/YouTubePlayerModal';
+import {
+  PracticeTimerBar,
+  PracticeTimerExpiredModal,
+  PracticeTimerPreStartModal,
+} from '../components/PracticeTimerUI';
+import { practiceTimerService, PracticeTimerSnapshot } from '../services/practiceTimerService';
+import { videoService } from '../services/videoService';
+import { imageAssets } from '../content/imageAssets';
+import { ReworkReasonCategory, VideoExplanation } from '../types';
 import { parseNumericInput, formatSecondsToTimer } from '../utils/math';
+
+const ERROR_REASON_OPTIONS: ReworkReasonCategory[] = [
+  'Concept misunderstanding',
+  'Wrong equation or assumption',
+  'Diagram interpretation',
+  'Signs or directions',
+  'Units',
+  'Algebra or arithmetic',
+  'Other or unsure',
+];
 
 export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, navigation }) => {
   const insets = useSafeAreaInsets();
@@ -36,10 +59,28 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
     currentStepOrder,
     totalSteps,
     completedSteps,
+    draftTextByStep,
+    draftUnitByStep,
+    setStepDraft,
+    prePromptAnswers,
+    setPrePromptAnswer,
+    elapsedSeconds,
+    setElapsedSeconds,
+    assistanceUnlocked,
+    unlockAssistance,
+    videoAssistedSteps,
+    markVideoAssisted,
     hintsRevealedCount,
     activeHints,
     revealNextHint,
+    isStepSolutionRevealed,
+    revealCurrentStepSolution,
+    continueAfterStepReveal,
+    showFullSolution,
+    toggleFullSolution,
+    submitSelfCheckStep,
     checkAnswer,
+    reportErrorReason,
     feedback,
     clearFeedback,
     isCompleted,
@@ -49,30 +90,83 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
     restart,
   } = useSolve(templateId);
 
-  // Local state
-  const [inputValue, setInputValue] = useState('');
-  const [selectedUnit, setSelectedUnit] = useState<string>('kN·m');
   const [inputError, setInputError] = useState<string | null>(null);
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [selectedReason, setSelectedReason] = useState<ReworkReasonCategory | null>(null);
+  const [activeVideoModal, setActiveVideoModal] = useState<{
+    video: VideoExplanation;
+    startSeconds: number;
+  } | null>(null);
+  const timerKey = `solve_${templateId}`;
+  const [showTimerPrompt, setShowTimerPrompt] = useState(false);
+  const [timerSnap, setTimerSnap] = useState<PracticeTimerSnapshot | null>(null);
 
-  // Sync unit and clear input on step change
+  useEffect(() => {
+    if (!loading && template && !isCompleted) {
+      const existing = practiceTimerService.getSnapshot(timerKey);
+      if (existing && !existing.finished) {
+        setTimerSnap(existing);
+        setShowTimerPrompt(false);
+      } else if (!existing) {
+        setShowTimerPrompt(true);
+      }
+    }
+  }, [loading, template?.id, isCompleted, timerKey]);
+
+  useEffect(() => {
+    if (isCompleted) {
+      const fin = practiceTimerService.finishTimer(timerKey);
+      if (fin) setTimerSnap(fin);
+    }
+  }, [isCompleted, timerKey]);
+
+  const inputValue = currentStep ? draftTextByStep[currentStep.order] ?? '' : '';
+  const selectedUnit = currentStep
+    ? draftUnitByStep[currentStep.order] ?? currentStep.answerUnit
+    : 'kN';
+
+  // Reset inline error / feedback cleanly when switching step
   useEffect(() => {
     if (currentStep) {
-      setSelectedUnit(currentStep.answerUnit);
-      setInputValue('');
       setInputError(null);
+      setSelectedReason(null);
       clearFeedback();
     }
-  }, [currentStep?.order, currentStep?.answerUnit, clearFeedback]);
+  }, [currentStep?.order, clearFeedback]);
 
-  // Elapsed timer
+  // Timestamp-backed Practice timer + active solving seconds sync
   useEffect(() => {
-    if (isCompleted || loading) return;
+    if (isCompleted || loading || Boolean(activeVideoModal) || showTimerPrompt) return;
+    const snapNow = practiceTimerService.getSnapshot(timerKey);
+    if (snapNow) setTimerSnap(snapNow);
     const interval = setInterval(() => {
-      setElapsedSeconds((prev) => prev + 1);
+      const s = practiceTimerService.getSnapshot(timerKey);
+      if (s) {
+        setTimerSnap(s);
+        setElapsedSeconds(s.activeTimeSpentSeconds);
+      } else {
+        setElapsedSeconds((prev) => prev + 1);
+      }
     }, 1000);
     return () => clearInterval(interval);
-  }, [isCompleted, loading]);
+  }, [isCompleted, loading, activeVideoModal, showTimerPrompt, timerKey, setElapsedSeconds]);
+
+  const linkedVideoMatch = useMemo(() => {
+    if (!template || !currentStep) return null;
+    if (currentStep.linkedVideoId) {
+      const explicit = videoService.getVideoById(currentStep.linkedVideoId);
+      if (explicit) {
+        return {
+          video: explicit,
+          startSeconds: currentStep.linkedVideoTimestamp ?? explicit.timestamps[0]?.seconds ?? 0,
+        };
+      }
+    }
+    return videoService.getVideoForProblemStep(
+      template.id,
+      currentStep.order,
+      template.topic
+    );
+  }, [template, currentStep]);
 
   const formattedTime = formatSecondsToTimer(elapsedSeconds);
 
@@ -85,20 +179,30 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
   }, [currentStep]);
 
   const handleCycleUnit = () => {
-    if (availableUnits.length <= 1) return;
+    if (!currentStep || availableUnits.length <= 1) return;
     const idx = availableUnits.indexOf(selectedUnit);
     const nextIdx = (idx + 1) % availableUnits.length;
-    setSelectedUnit(availableUnits[nextIdx]);
+    setStepDraft(currentStep.order, undefined, availableUnits[nextIdx]);
     clearFeedback();
   };
 
   const handleCheck = async () => {
+    if (!currentStep) return;
+    if (currentStep.responseType === 'self-check') {
+      if (!inputValue.trim()) {
+        setInputError('Write your brief setup or reasoning first, then reveal to self-check.');
+        return;
+      }
+      setInputError(null);
+      revealCurrentStepSolution();
+      return;
+    }
     if (!inputValue.trim()) {
       setInputError('Please enter a numeric answer');
       return;
     }
     const parsed = parseNumericInput(inputValue);
-    if (isNaN(parsed)) {
+    if (!Number.isFinite(parsed)) {
       setInputError('Could not parse number. Example: 9.95 or 16.34 or 3.27e7');
       return;
     }
@@ -108,17 +212,11 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
 
   const handleRestart = () => {
     setElapsedSeconds(0);
-    setInputValue('');
     setInputError(null);
+    practiceTimerService.clearTimer(timerKey);
+    setTimerSnap(null);
+    setShowTimerPrompt(true);
     restart();
-  };
-
-  // Quick preset tester helper for device testing
-  const handleApplyPreset = (valStr: string, unitStr?: string) => {
-    setInputValue(valStr);
-    if (unitStr) setSelectedUnit(unitStr);
-    setInputError(null);
-    clearFeedback();
   };
 
   // Total hints used across completed steps
@@ -178,10 +276,33 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
                   }`}
             </Text>
           </View>
-          <View style={styles.timerBadge}>
-            <Text style={styles.timerText}>{formattedTime}</Text>
-          </View>
+          <TouchableOpacity
+            style={styles.timerBadge}
+            onPress={() => setShowTimerPrompt(true)}
+            accessibilityLabel="Change practice timer"
+          >
+            <Text style={styles.timerText}>
+              {timerSnap && !timerSnap.isUntimed
+                ? practiceTimerService.formatDuration(timerSnap.remainingSeconds)
+                : formattedTime}
+            </Text>
+          </TouchableOpacity>
         </View>
+
+        {!isCompleted && (
+          <PracticeTimerBar
+            snapshot={timerSnap}
+            allowPauseResume
+            onPauseToggle={() => {
+              if (!timerSnap) return;
+              setTimerSnap(
+                timerSnap.isPaused
+                  ? practiceTimerService.resumeTimer(timerKey)
+                  : practiceTimerService.pauseTimer(timerKey)
+              );
+            }}
+          />
+        )}
 
         {/* Step Progress Segments */}
         <View style={styles.segmentsRow}>
@@ -218,114 +339,148 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
           <View style={styles.situationCard}>
             <View style={styles.situationHeaderRow}>
               <Text style={styles.situationHeading}>SITUATION</Text>
-              {template?.boardSubject && (
-                <View style={styles.subjectTag}>
-                  <Text style={styles.subjectTagText}>{template.boardSubject}</Text>
-                </View>
-              )}
+              <View style={{ flexDirection: 'row', gap: 6, alignItems: 'center' }}>
+                {template?.boardSubject && (
+                  <View style={styles.subjectTag}>
+                    <Text style={styles.subjectTagText}>{template.boardSubject}</Text>
+                  </View>
+                )}
+              </View>
             </View>
+            {!!template?.sourceRef && (
+              <Text style={styles.sourceRefText}>Source: {template.sourceRef}</Text>
+            )}
             <Text style={styles.situationText}>
               {template?.scenario ||
                 'A hollow steel shaft 2.4 m long transmits 250 kW at 4 Hz. Outer diameter 120 mm, inner 80 mm. G = 83 GPa. Find (a) the max shear stress and (b) the angle of twist.'}
             </Text>
 
-            {/* Diagram SVG (Beam or Hollow shaft) */}
+            {(template?.givenText || template?.findText) && (
+              <View style={styles.givenFindBox}>
+                {template?.givenText ? (
+                  <Text style={styles.givenFindLine}>
+                    <Text style={styles.givenFindLabel}>Given: </Text>
+                    {template.givenText}
+                  </Text>
+                ) : null}
+                {template?.findText ? (
+                  <Text style={styles.givenFindLine}>
+                    <Text style={styles.givenFindLabel}>Find: </Text>
+                    {template.findText}
+                  </Text>
+                ) : null}
+              </View>
+            )}
+
+            {/* Zoomable Diagram (Beam, Image Asset, or Hollow Shaft) */}
             <View style={styles.diagramWrap}>
-              {template?.diagramType === 'beam_simply_supported' || templateId.startsWith('beam_') ? (
-                <BeamDiagram
-                  distance={template?.parameters?.d?.value ?? 2}
-                  load={template?.parameters?.P?.value ?? 12}
-                  reactions={isCompleted}
-                  showBy={completedSteps.some((s) => s.step.formulaId === 'by_moment_a')}
-                  showAy={completedSteps.some((s) => s.step.formulaId === 'ay_vertical')}
-                  showAx={completedSteps.some((s) => s.step.formulaId === 'ax_horizontal')}
-                />
-              ) : (
-                <Svg viewBox="0 0 340 92" width="100%" height={92}>
-                  <Rect
-                    x="40"
-                    y="26"
-                    width="230"
-                    height="40"
-                    rx="3"
-                    fill={colors.pinkTrack}
-                    stroke={colors.roseText}
-                    strokeWidth="1.5"
+              <ZoomableDiagram
+                title={template?.title || 'Problem Diagram'}
+                caption={template?.givenText}
+              >
+                {template?.diagramType === 'beam_simply_supported' || templateId.startsWith('beam_') ? (
+                  <BeamDiagram
+                    distance={template?.parameters?.d?.value ?? 2}
+                    load={template?.parameters?.P?.value ?? 12}
+                    reactions={isCompleted}
+                    showBy={completedSteps.some((s) => s.step.formulaId === 'by_moment_a')}
+                    showAy={completedSteps.some((s) => s.step.formulaId === 'ay_vertical')}
+                    showAx={completedSteps.some((s) => s.step.formulaId === 'ax_horizontal')}
                   />
-                  <Rect
-                    x="40"
-                    y="36"
-                    width="230"
-                    height="20"
-                    fill="#FFFFFF"
-                    stroke={colors.roseText}
-                    strokeWidth="1"
-                    strokeDasharray="4 3"
+                ) : template?.imageKey && imageAssets[template.imageKey as keyof typeof imageAssets] ? (
+                  <Image
+                    source={imageAssets[template.imageKey as keyof typeof imageAssets]}
+                    resizeMode="contain"
+                    style={styles.lessonDiagramImg}
+                    accessibilityLabel={template.scenario}
                   />
-                  <Ellipse
-                    cx="270"
-                    cy="46"
-                    rx="9"
-                    ry="20"
-                    fill={colors.pinkSoft}
-                    stroke={colors.roseText}
-                    strokeWidth="1.5"
-                  />
-                  <Ellipse
-                    cx="270"
-                    cy="46"
-                    rx="4.5"
-                    ry="10"
-                    fill="#FFFFFF"
-                    stroke={colors.roseText}
-                    strokeWidth="1"
-                  />
-                  <Path
-                    d="M296 30 A 18 18 0 0 1 296 62"
-                    fill="none"
-                    stroke={colors.blue}
-                    strokeWidth="2"
-                  />
-                  <Path d="M290 60 L297 64 L299 56 Z" fill={colors.blue} />
-                  <SvgText
-                    x="304"
-                    y="50"
-                    fontSize="12"
-                    fill={colors.blue}
-                    fontFamily={typography.fontFamily.monoMedium}
-                  >
-                    T
-                  </SvgText>
-                  <Line x1="40" y1="80" x2="270" y2="80" stroke={colors.muted} strokeWidth="1" />
-                  <SvgText
-                    x="132"
-                    y="78"
-                    fontSize="11"
-                    fill={colors.muted}
-                    fontFamily={typography.fontFamily.monoRegular}
-                  >
-                    2.4 m
-                  </SvgText>
-                  <SvgText
-                    x="4"
-                    y="30"
-                    fontSize="10"
-                    fill={colors.muted}
-                    fontFamily={typography.fontFamily.monoRegular}
-                  >
-                    D 120
-                  </SvgText>
-                  <SvgText
-                    x="4"
-                    y="50"
-                    fontSize="10"
-                    fill={colors.muted}
-                    fontFamily={typography.fontFamily.monoRegular}
-                  >
-                    d 80
-                  </SvgText>
-                </Svg>
-              )}
+                ) : (
+                  <Svg viewBox="0 0 340 92" width="100%" height={92}>
+                    <Rect
+                      x="40"
+                      y="26"
+                      width="230"
+                      height="40"
+                      rx="3"
+                      fill={colors.pinkTrack}
+                      stroke={colors.roseText}
+                      strokeWidth="1.5"
+                    />
+                    <Rect
+                      x="40"
+                      y="36"
+                      width="230"
+                      height="20"
+                      fill="#FFFFFF"
+                      stroke={colors.roseText}
+                      strokeWidth="1"
+                      strokeDasharray="4 3"
+                    />
+                    <Ellipse
+                      cx="270"
+                      cy="46"
+                      rx="9"
+                      ry="20"
+                      fill={colors.pinkSoft}
+                      stroke={colors.roseText}
+                      strokeWidth="1.5"
+                    />
+                    <Ellipse
+                      cx="270"
+                      cy="46"
+                      rx="4.5"
+                      ry="10"
+                      fill="#FFFFFF"
+                      stroke={colors.roseText}
+                      strokeWidth="1"
+                    />
+                    <Path
+                      d="M296 30 A 18 18 0 0 1 296 62"
+                      fill="none"
+                      stroke={colors.blue}
+                      strokeWidth="2"
+                    />
+                    <Path d="M290 60 L297 64 L299 56 Z" fill={colors.blue} />
+                    <SvgText
+                      x="304"
+                      y="50"
+                      fontSize="12"
+                      fill={colors.blue}
+                      fontFamily={typography.fontFamily.monoMedium}
+                    >
+                      T
+                    </SvgText>
+                    <Line x1="40" y1="80" x2="270" y2="80" stroke={colors.muted} strokeWidth="1" />
+                    <SvgText
+                      x="132"
+                      y="78"
+                      fontSize="11"
+                      fill={colors.muted}
+                      fontFamily={typography.fontFamily.monoRegular}
+                    >
+                      2.4 m
+                    </SvgText>
+                    <SvgText
+                      x="4"
+                      y="30"
+                      fontSize="10"
+                      fill={colors.muted}
+                      fontFamily={typography.fontFamily.monoRegular}
+                    >
+                      D 120
+                    </SvgText>
+                    <SvgText
+                      x="4"
+                      y="50"
+                      fontSize="10"
+                      fill={colors.muted}
+                      fontFamily={typography.fontFamily.monoRegular}
+                    >
+                      d 80
+                    </SvgText>
+                  </Svg>
+                )}
+              </ZoomableDiagram>
             </View>
           </View>
 
@@ -359,11 +514,11 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
           {/* Active Step Card (When not completed) */}
           {!isCompleted && currentStep && (
             <View style={styles.activeStepCard}>
-              {/* Header */}
               <View style={styles.activeStepHeader}>
                 <View style={styles.stepBadge}>
                   <Text style={styles.stepBadgeText}>
                     STEP {currentStep.order} OF {totalSteps}
+                    {currentStep.responseType === 'self-check' ? ' · SELF-CHECK' : ' · NUMERIC CHECK'}
                   </Text>
                 </View>
                 {currentStep.skill && (
@@ -374,47 +529,226 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
               </View>
 
               <Text style={styles.activeStepTitle}>{currentStep.prompt}</Text>
+              {currentStep.whyStep ? (
+                <Text style={styles.whyText}>Purpose: {currentStep.whyStep}</Text>
+              ) : null}
 
-              {/* Input Row with Numeric Input and Unit Selector */}
-              <View style={styles.inputRow}>
-                <TextInput
-                  style={[
-                    styles.numericInput,
-                    inputError ? styles.numericInputError : undefined,
-                  ]}
-                  value={inputValue}
-                  onChangeText={(val) => {
-                    setInputValue(val);
-                    if (inputError) setInputError(null);
-                  }}
-                  keyboardType="numeric"
-                  placeholder={
-                    currentStep.formulaId === 'j_hollow'
-                      ? 'e.g. 16.34 or 3.27 × 10⁷'
-                      : 'Enter calculated value'
-                  }
-                  placeholderTextColor={colors.muted}
-                  returnKeyType="done"
-                  onSubmitEditing={handleCheck}
-                />
-                <TouchableOpacity
-                  style={styles.unitSelector}
-                  activeOpacity={availableUnits.length > 1 ? 0.7 : 1}
-                  onPress={handleCycleUnit}
-                  accessibilityLabel="Change unit"
-                >
-                  <Text style={styles.unitSelectorText}>{selectedUnit}</Text>
-                  {availableUnits.length > 1 && (
-                    <Text style={styles.unitCycleHint}>⇄</Text>
-                  )}
-                </TouchableOpacity>
-              </View>
+              {/* Pre-Calculation Conceptual & Diagram Prompts */}
+              {currentStep.prePrompts && currentStep.prePrompts.length > 0 && (
+                <View style={styles.prePromptsCard}>
+                  <Text style={styles.prePromptsHeading}>
+                    PLAN BEFORE CALCULATING
+                  </Text>
+                  {currentStep.prePrompts.map((pp) => {
+                    const key = `${currentStep.order}-${pp.id}`;
+                    return (
+                      <View key={pp.id} style={styles.prePromptRow}>
+                        <Text style={styles.prePromptQ}>{pp.question}</Text>
+                        <TextInput
+                          style={styles.prePromptInput}
+                          value={prePromptAnswers[key] ?? ''}
+                          onChangeText={(txt) =>
+                            setPrePromptAnswer(currentStep.order, pp.id, txt)
+                          }
+                          placeholder={pp.placeholder}
+                          placeholderTextColor={colors.muted}
+                        />
+                        {(isStepSolutionRevealed || hintsRevealedCount > 0) && (
+                          <Text style={styles.prePromptCheck}>
+                            Key check: {pp.expectedPoint}
+                          </Text>
+                        )}
+                      </View>
+                    );
+                  })}
+                </View>
+              )}
+
+              {currentStep.responseType === 'self-check' ? (
+                <View style={{ gap: 8 }}>
+                  <TextInput
+                    style={[
+                      styles.selfCheckInput,
+                      inputError ? styles.numericInputError : undefined,
+                    ]}
+                    multiline
+                    value={inputValue}
+                    onChangeText={(val) => {
+                      setStepDraft(currentStep.order, val);
+                      if (inputError) setInputError(null);
+                    }}
+                    placeholder="Write your setup, reactions, equations, or check (saved automatically)..."
+                    placeholderTextColor={colors.muted}
+                  />
+                </View>
+              ) : (
+                <View style={styles.inputRow}>
+                  <TextInput
+                    style={[
+                      styles.numericInput,
+                      inputError ? styles.numericInputError : undefined,
+                    ]}
+                    value={inputValue}
+                    onChangeText={(val) => {
+                      setStepDraft(currentStep.order, val);
+                      if (inputError) setInputError(null);
+                    }}
+                    keyboardType="numeric"
+                    placeholder={
+                      currentStep.formulaId === 'j_hollow'
+                        ? 'e.g. 16.34 or 1.63e7'
+                        : 'Enter calculated value'
+                    }
+                    placeholderTextColor={colors.muted}
+                    returnKeyType="done"
+                    onSubmitEditing={handleCheck}
+                  />
+                  <TouchableOpacity
+                    style={styles.unitSelector}
+                    activeOpacity={availableUnits.length > 1 ? 0.7 : 1}
+                    onPress={handleCycleUnit}
+                    accessibilityLabel="Change unit"
+                  >
+                    <Text style={styles.unitSelectorText}>{selectedUnit}</Text>
+                    {availableUnits.length > 1 && (
+                      <Text style={styles.unitCycleHint}>⇄</Text>
+                    )}
+                  </TouchableOpacity>
+                </View>
+              )}
 
               {/* Input Validation Error */}
               {inputError && (
                 <View style={styles.inlineWarning}>
                   <AlertCircleIcon size={14} color={colors.roseText} />
                   <Text style={styles.inlineWarningText}>{inputError}</Text>
+                </View>
+              )}
+
+              {/* Distinct Secondary Step Controls: Hidden on Independent problems until requested */}
+              {template?.learningStage === 'independent' && !assistanceUnlocked ? (
+                <TouchableOpacity
+                  style={styles.requestAssistBtn}
+                  onPress={unlockAssistance}
+                >
+                  <LightbulbIcon size={14} color={colors.roseText} />
+                  <Text style={styles.requestAssistText}>
+                    Independent mode · Tap here only if you want hints or help tools
+                  </Text>
+                </TouchableOpacity>
+              ) : (
+                <View style={styles.stepUtilityRow}>
+                  <TouchableOpacity
+                    style={styles.stepUtilityBtn}
+                    onPress={revealCurrentStepSolution}
+                    disabled={isStepSolutionRevealed}
+                  >
+                    <Text style={styles.stepUtilityBtnText}>
+                      {isStepSolutionRevealed ? 'Step revealed' : 'Reveal this step'}
+                    </Text>
+                  </TouchableOpacity>
+                  {linkedVideoMatch && (
+                    <TouchableOpacity
+                      style={[styles.stepUtilityBtn, styles.videoUtilityBtn]}
+                      onPress={() => {
+                        markVideoAssisted(currentStep.order);
+                        setActiveVideoModal(linkedVideoMatch);
+                      }}
+                    >
+                      <PlayIcon size={13} color={colors.roseText} />
+                      <Text style={styles.stepUtilityBtnText}>
+                        {videoAssistedSteps[currentStep.order]
+                          ? 'Rewatch step explained'
+                          : 'Watch this step explained'}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                  <TouchableOpacity style={styles.stepUtilityBtn} onPress={toggleFullSolution}>
+                    <Text style={styles.stepUtilityBtnText}>
+                      {showFullSolution ? 'Hide full solution' : 'Show full solution'}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+
+              {/* Revealed Step Explanation Box */}
+              {isStepSolutionRevealed && (
+                <View style={styles.revealedStepBox}>
+                  <Text style={styles.hintsHeading}>REVEALED STEP SOLUTION</Text>
+                  {currentStep.reasoning ? (
+                    <Text selectable style={styles.hintBodyText}>
+                      Reasoning: {currentStep.reasoning}
+                    </Text>
+                  ) : null}
+                  <Text selectable style={styles.stepFormulaLine}>
+                    Equation: {currentStep.formula}
+                  </Text>
+                  {currentStep.substitution ? (
+                    <Text selectable style={styles.hintBodyText}>
+                      Substitution: {currentStep.substitution}
+                    </Text>
+                  ) : null}
+                  {currentStep.calculation ? (
+                    <Text selectable style={styles.hintBodyText}>
+                      Calculation: {currentStep.calculation}
+                    </Text>
+                  ) : null}
+                  {currentStep.expectedExplanation ? (
+                    <Text selectable style={styles.hintBodyText}>
+                      {currentStep.expectedExplanation}
+                    </Text>
+                  ) : null}
+                  <Text selectable style={styles.hintBodyText}>
+                    Units: {currentStep.answerUnit}
+                  </Text>
+                  {currentStep.checkText ? (
+                    <Text selectable style={styles.stepCheckText}>
+                      Check: {currentStep.checkText}
+                    </Text>
+                  ) : null}
+
+                  {currentStep.responseType === 'self-check' ? (
+                    <View style={styles.selfCheckRow}>
+                      <TouchableOpacity
+                        style={[styles.selfCheckActionBtn, { backgroundColor: '#DCFCE7', borderColor: '#86EFAC' }]}
+                        onPress={() => submitSelfCheckStep(true)}
+                      >
+                        <Text style={[styles.selfCheckActionText, { color: '#15803D' }]}>
+                          Got it right
+                        </Text>
+                      </TouchableOpacity>
+                      <TouchableOpacity
+                        style={[styles.selfCheckActionBtn, { backgroundColor: colors.pinkSoft, borderColor: colors.pinkAccent }]}
+                        onPress={() => submitSelfCheckStep(false)}
+                      >
+                        <Text style={[styles.selfCheckActionText, { color: colors.roseText }]}>
+                          Needs review
+                        </Text>
+                      </TouchableOpacity>
+                    </View>
+                  ) : (
+                    <TouchableOpacity
+                      style={[styles.checkButton, { minHeight: 42 }]}
+                      onPress={continueAfterStepReveal}
+                    >
+                      <Text style={styles.checkButtonText}>Continue to next step</Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
+              )}
+
+              {/* Full Worked Solution Drawer (separate action) */}
+              {showFullSolution && template?.workedSolution && (
+                <View style={styles.workedSolutionCard}>
+                  <Text style={styles.workedSolutionTitle}>Full Worked Solution</Text>
+                  <Text selectable style={styles.workedSolutionBody}>
+                    {template.workedSolution}
+                  </Text>
+                  {template.equilibriumCheck ? (
+                    <Text selectable style={styles.stepCheckText}>
+                      {template.equilibriumCheck}
+                    </Text>
+                  ) : null}
                 </View>
               )}
 
@@ -438,181 +772,48 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
                 </View>
               )}
 
-              {/* Mistake Diagnostic Feedback Card */}
+              {/* Mistake Feedback + Self-Reported Reason Selector */}
               {feedback && !feedback.isCorrect && (
                 <View style={styles.feedbackCard}>
                   <View style={styles.feedbackHeaderRow}>
                     <AlertCircleIcon size={16} color={colors.roseText} />
                     <Text style={styles.feedbackMistakeLabel}>
-                      {feedback.mistakeLabel || 'Almost there!'}
+                      Auto-detected check: {feedback.mistakeLabel || 'Check parameters or arithmetic'}
                     </Text>
                   </View>
                   <Text style={styles.feedbackText}>{feedback.explanation}</Text>
+
+                  <View style={styles.reasonWrap}>
+                    <Text style={styles.reasonPromptLabel}>
+                      WHY DID THIS MISS? (SAVED TO REWORK SEPARATELY)
+                    </Text>
+                    <View style={styles.reasonChips}>
+                      {ERROR_REASON_OPTIONS.map((reason) => {
+                        const active = selectedReason === reason;
+                        return (
+                          <TouchableOpacity
+                            key={reason}
+                            style={[styles.reasonChip, active && styles.reasonChipActive]}
+                            onPress={() => {
+                              setSelectedReason(reason);
+                              reportErrorReason(reason);
+                            }}
+                          >
+                            <Text
+                              style={[
+                                styles.reasonChipText,
+                                active && styles.reasonChipTextActive,
+                              ]}
+                            >
+                              {reason}
+                            </Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
+                  </View>
                 </View>
               )}
-
-              {/* Quick Testing Bar (For live testing on device) */}
-              <View style={styles.testBenchSection}>
-                <Text style={styles.testBenchLabel}>QUICK TEST ON DEVICE</Text>
-                <View style={styles.testChipsRow}>
-                  {/* Fill Correct */}
-                  <TouchableOpacity
-                    style={[styles.testChip, styles.testChipCorrect]}
-                    activeOpacity={0.7}
-                    onPress={() =>
-                      handleApplyPreset(
-                        String(currentStep.calculatedValue),
-                        currentStep.answerUnit
-                      )
-                    }
-                  >
-                    <Text style={styles.testChipCorrectText}>
-                      ✓ Correct: {currentStep.calculatedValue}
-                    </Text>
-                  </TouchableOpacity>
-
-                  {/* Number parser test chips */}
-                  <TouchableOpacity
-                    style={styles.testChip}
-                    activeOpacity={0.7}
-                    onPress={() => handleApplyPreset('1,250')}
-                  >
-                    <Text style={styles.testChipText}>Test: 1,250</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    style={styles.testChip}
-                    activeOpacity={0.7}
-                    onPress={() => handleApplyPreset('2 x 10')}
-                  >
-                    <Text style={styles.testChipText}>Test: 2 x 10</Text>
-                  </TouchableOpacity>
-
-                  {/* Common Mistakes */}
-                  {currentStep.formulaId === 'by_moment_a' && (
-                    <>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset(String(currentStep.calculatedValue), 'kN')}
-                      >
-                        <Text style={styles.testChipText}>Correct ({currentStep.calculatedValue} kN)</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset('8', 'kN')}
-                      >
-                        <Text style={styles.testChipText}>Test: Wrong dist (8 kN)</Text>
-                      </TouchableOpacity>
-                    </>
-                  )}
-
-                  {currentStep.formulaId === 'ay_vertical' && (
-                    <>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset(String(currentStep.calculatedValue), 'kN')}
-                      >
-                        <Text style={styles.testChipText}>Correct ({currentStep.calculatedValue} kN)</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset('6', 'kN')}
-                      >
-                        <Text style={styles.testChipText}>Test: Assumed equal (6 kN)</Text>
-                      </TouchableOpacity>
-                    </>
-                  )}
-
-                  {currentStep.formulaId === 'ax_horizontal' && (
-                    <TouchableOpacity
-                      style={styles.testChip}
-                      activeOpacity={0.7}
-                      onPress={() => handleApplyPreset('0', 'kN')}
-                    >
-                      <Text style={styles.testChipText}>Correct (0 kN)</Text>
-                    </TouchableOpacity>
-                  )}
-
-                  {currentStep.order === 1 && currentStep.formulaId === 'torque_power' && (
-                    <>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset('62.5', 'kN·m')}
-                      >
-                        <Text style={styles.testChipText}>Test: Left out 2π (62.5)</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset('0.165', 'kN·m')}
-                      >
-                        <Text style={styles.testChipText}>Test: rpm error (0.165)</Text>
-                      </TouchableOpacity>
-                    </>
-                  )}
-
-                  {currentStep.order === 2 && (
-                    <>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset('3.27 × 10⁷', 'mm⁴')}
-                      >
-                        <Text style={styles.testChipText}>Test: π/16 error (3.27 × 10⁷)</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset('0.25', 'mm⁴')}
-                      >
-                        <Text style={styles.testChipText}>Test: (D-d)⁴ error (0.25)</Text>
-                      </TouchableOpacity>
-                    </>
-                  )}
-
-                  {currentStep.order === 3 && (
-                    <>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset('24.3', 'MPa')}
-                      >
-                        <Text style={styles.testChipText}>Test: Inner radius (24.3)</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset('73.1', 'MPa')}
-                      >
-                        <Text style={styles.testChipText}>Test: Diameter error (73.1)</Text>
-                      </TouchableOpacity>
-                    </>
-                  )}
-
-                  {currentStep.order === 4 && (
-                    <>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset('0.0176', 'deg')}
-                      >
-                        <Text style={styles.testChipText}>Test: Radians in deg (0.0176)</Text>
-                      </TouchableOpacity>
-                      <TouchableOpacity
-                        style={styles.testChip}
-                        activeOpacity={0.7}
-                        onPress={() => handleApplyPreset('0.00101', 'deg')}
-                      >
-                        <Text style={styles.testChipText}>Test: Length in m (0.00101)</Text>
-                      </TouchableOpacity>
-                    </>
-                  )}
-                </View>
-              </View>
             </View>
           )}
 
@@ -677,35 +878,37 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
         {/* Pinned Bottom Actions */}
         {!isCompleted && currentStep && (
           <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, 16) }]}>
-            <TouchableOpacity
-              style={[
-                styles.hintButton,
-                hintsRevealedCount >= currentStep.hints.length && styles.hintButtonDisabled,
-              ]}
-              activeOpacity={0.8}
-              onPress={revealNextHint}
-              disabled={hintsRevealedCount >= currentStep.hints.length}
-            >
-              <LightbulbIcon
-                size={18}
-                color={
-                  hintsRevealedCount >= currentStep.hints.length
-                    ? colors.muted
-                    : colors.roseText
-                }
-              />
-              <Text
+            {!(template?.learningStage === 'independent' && !assistanceUnlocked) && (
+              <TouchableOpacity
                 style={[
-                  styles.hintButtonText,
-                  hintsRevealedCount >= currentStep.hints.length &&
-                    styles.hintButtonTextDisabled,
+                  styles.hintButton,
+                  hintsRevealedCount >= currentStep.hints.length && styles.hintButtonDisabled,
                 ]}
+                activeOpacity={0.8}
+                onPress={revealNextHint}
+                disabled={hintsRevealedCount >= currentStep.hints.length}
               >
-                {hintsRevealedCount >= currentStep.hints.length
-                  ? `All hints (${hintsRevealedCount}/${currentStep.hints.length})`
-                  : `Hint (${hintsRevealedCount}/${currentStep.hints.length})`}
-              </Text>
-            </TouchableOpacity>
+                <LightbulbIcon
+                  size={18}
+                  color={
+                    hintsRevealedCount >= currentStep.hints.length
+                      ? colors.muted
+                      : colors.roseText
+                  }
+                />
+                <Text
+                  style={[
+                    styles.hintButtonText,
+                    hintsRevealedCount >= currentStep.hints.length &&
+                      styles.hintButtonTextDisabled,
+                  ]}
+                >
+                  {hintsRevealedCount >= currentStep.hints.length
+                    ? `All hints (${hintsRevealedCount}/${currentStep.hints.length})`
+                    : `Show hint (${hintsRevealedCount}/${currentStep.hints.length})`}
+                </Text>
+              </TouchableOpacity>
+            )}
 
             <TouchableOpacity
               style={[styles.checkButton, checking && styles.checkButtonLoading]}
@@ -717,12 +920,59 @@ export const SolveScreen: React.FC<RootStackScreenProps<'Solve'>> = ({ route, na
                 <ActivityIndicator color="#FFFFFF" size="small" />
               ) : (
                 <Text style={styles.checkButtonText}>
-                  {feedback && !feedback.isCorrect ? 'Check again' : 'Check answer'}
+                  {currentStep.responseType === 'self-check'
+                    ? isStepSolutionRevealed
+                      ? 'Self-check above'
+                      : 'Check & Reveal Step'
+                    : feedback && !feedback.isCorrect
+                    ? 'Check again'
+                    : 'Check answer'}
                 </Text>
               )}
             </TouchableOpacity>
           </View>
         )}
+
+        <YouTubePlayerModal
+          visible={Boolean(activeVideoModal)}
+          video={activeVideoModal?.video || null}
+          initialStartSeconds={activeVideoModal?.startSeconds || 0}
+          linkedProblemId={template?.id}
+          linkedStepOrder={currentStep?.order}
+          returnActionLabel="Return to problem"
+          onClose={() => setActiveVideoModal(null)}
+          onTryItYourself={() => setActiveVideoModal(null)}
+        />
+
+        <PracticeTimerPreStartModal
+          visible={showTimerPrompt && !loading && Boolean(template)}
+          setTitle={template?.title || 'Practice Set'}
+          subtitle={`${totalSteps} steps · Timer applies to entire problem set`}
+          onCancel={() => {
+            setShowTimerPrompt(false);
+            if (!timerSnap) {
+              practiceTimerService.startTimer(timerKey, null);
+              setTimerSnap(practiceTimerService.getSnapshot(timerKey));
+            }
+          }}
+          onStart={(mins) => {
+            practiceTimerService.startTimer(timerKey, mins);
+            setTimerSnap(practiceTimerService.getSnapshot(timerKey));
+            setShowTimerPrompt(false);
+          }}
+        />
+
+        <PracticeTimerExpiredModal
+          visible={Boolean(!isCompleted && timerSnap?.isExpired)}
+          setTitle={template?.title || 'Problem Set'}
+          activeTimeSpentSeconds={timerSnap?.activeTimeSpentSeconds || 0}
+          onContinueUntimed={() => setTimerSnap(practiceTimerService.continueUntimed(timerKey))}
+          onAddTime={(mins) => setTimerSnap(practiceTimerService.addExtraTime(timerKey, mins))}
+          onFinishAndReview={() => {
+            setTimerSnap(practiceTimerService.finishTimer(timerKey));
+            toggleFullSolution();
+          }}
+        />
       </View>
     </KeyboardAvoidingView>
   );
@@ -774,6 +1024,9 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   topBar: {
+    width: '100%',
+    maxWidth: 1120,
+    alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
@@ -829,6 +1082,9 @@ const styles = StyleSheet.create({
     borderRadius: 3,
   },
   scrollContent: {
+    width: '100%',
+    maxWidth: 1120,
+    alignSelf: 'center',
     paddingHorizontal: spacing.screenPaddingHorizontal,
     gap: 12,
     paddingTop: 8,
@@ -847,7 +1103,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   situationHeading: {
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: typography.fontFamily.bold,
     letterSpacing: 0.8,
     color: colors.roseText,
@@ -860,7 +1116,7 @@ const styles = StyleSheet.create({
   },
   subjectTagText: {
     fontFamily: typography.fontFamily.monoMedium,
-    fontSize: 10,
+    fontSize: 12,
     color: colors.roseText,
   },
   situationText: {
@@ -869,7 +1125,111 @@ const styles = StyleSheet.create({
     color: colors.ink,
     fontFamily: typography.fontFamily.regular,
   },
+  sourceRefText: {
+    fontSize: 12,
+    fontFamily: typography.fontFamily.medium,
+    color: colors.roseText,
+  },
+  givenFindBox: {
+    backgroundColor: colors.bg,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    padding: 10,
+    gap: 4,
+  },
+  givenFindLine: {
+    fontSize: 12.5,
+    lineHeight: 18,
+    color: colors.ink,
+    fontFamily: typography.fontFamily.regular,
+  },
+  givenFindLabel: {
+    fontFamily: typography.fontFamily.bold,
+    color: colors.roseText,
+  },
+  lessonDiagramImg: {
+    width: '100%',
+    height: 190,
+  },
+  whyText: {
+    fontSize: 12.5,
+    lineHeight: 18,
+    color: colors.muted,
+    fontFamily: typography.fontFamily.regular,
+  },
+  selfCheckInput: {
+    minHeight: 84,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderWidth: 1.5,
+    borderColor: colors.pinkLine,
+    borderRadius: 14,
+    fontSize: 14,
+    color: colors.ink,
+    backgroundColor: colors.bg,
+    fontFamily: typography.fontFamily.regular,
+    textAlignVertical: 'top',
+  },
+  stepUtilityRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  stepUtilityBtn: {
+    flex: 1,
+    minHeight: 40,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    backgroundColor: colors.bg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+  },
+  stepUtilityBtnText: {
+    fontSize: 12.5,
+    fontFamily: typography.fontFamily.bold,
+    color: colors.roseText,
+  },
+  revealedStepBox: {
+    backgroundColor: '#F8FAFF',
+    borderWidth: 1,
+    borderColor: '#C7D7F6',
+    borderRadius: 14,
+    padding: 12,
+    gap: 8,
+  },
+  stepFormulaLine: {
+    fontSize: 13.5,
+    fontFamily: typography.fontFamily.monoMedium,
+    color: colors.blue,
+  },
+  stepCheckText: {
+    fontSize: 12.5,
+    lineHeight: 18,
+    fontFamily: typography.fontFamily.medium,
+    color: '#15803D',
+  },
+  selfCheckRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 4,
+  },
+  selfCheckActionBtn: {
+    flex: 1,
+    minHeight: 42,
+    borderRadius: 12,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  selfCheckActionText: {
+    fontSize: 13,
+    fontFamily: typography.fontFamily.bold,
+  },
   diagramWrap: {
+    minHeight: 240,
+    justifyContent: 'center',
     backgroundColor: colors.bg,
     borderRadius: radii.chip,
     paddingVertical: 4,
@@ -914,7 +1274,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.chip,
   },
   completedStepTag: {
-    fontSize: 11,
+    fontSize: 13,
     color: colors.blue,
     fontFamily: typography.fontFamily.medium,
   },
@@ -939,13 +1299,13 @@ const styles = StyleSheet.create({
   },
   stepBadgeText: {
     fontFamily: typography.fontFamily.bold,
-    fontSize: 10,
+    fontSize: 12,
     letterSpacing: 0.8,
     color: colors.roseText,
   },
   stepSkillText: {
     fontFamily: typography.fontFamily.regular,
-    fontSize: 12,
+    fontSize: 14,
     color: colors.muted,
   },
   activeStepTitle: {
@@ -1003,7 +1363,7 @@ const styles = StyleSheet.create({
   },
   inlineWarningText: {
     fontFamily: typography.fontFamily.medium,
-    fontSize: 12,
+    fontSize: 14,
     color: colors.roseText,
   },
   hintsContainer: {
@@ -1021,7 +1381,7 @@ const styles = StyleSheet.create({
   },
   hintsHeading: {
     fontFamily: typography.fontFamily.bold,
-    fontSize: 12,
+    fontSize: 14,
     color: colors.roseText,
     letterSpacing: 0.5,
   },
@@ -1042,13 +1402,13 @@ const styles = StyleSheet.create({
   },
   hintIndexText: {
     color: colors.surface,
-    fontSize: 10,
+    fontSize: 12,
     fontFamily: typography.fontFamily.bold,
   },
   hintBodyText: {
     flex: 1,
     fontSize: 13,
-    lineHeight: 18,
+    lineHeight: 22,
     color: colors.ink,
     fontFamily: typography.fontFamily.regular,
   },
@@ -1075,45 +1435,6 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     color: '#4A2534',
     fontFamily: typography.fontFamily.regular,
-  },
-  testBenchSection: {
-    borderTopWidth: 1,
-    borderTopColor: colors.pinkTrack,
-    paddingTop: 10,
-    gap: 6,
-  },
-  testBenchLabel: {
-    fontSize: 10,
-    fontFamily: typography.fontFamily.bold,
-    color: colors.muted,
-    letterSpacing: 0.6,
-  },
-  testChipsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
-  },
-  testChip: {
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
-    borderRadius: radii.chip,
-    paddingHorizontal: 9,
-    paddingVertical: 5,
-  },
-  testChipText: {
-    fontSize: 11,
-    fontFamily: typography.fontFamily.monoRegular,
-    color: colors.muted,
-  },
-  testChipCorrect: {
-    backgroundColor: colors.blueSoft,
-    borderColor: colors.blue,
-  },
-  testChipCorrectText: {
-    fontSize: 11,
-    fontFamily: typography.fontFamily.monoMedium,
-    color: colors.blue,
   },
   completionCard: {
     backgroundColor: colors.surface,
@@ -1167,7 +1488,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.pinkLine,
   },
   statLabel: {
-    fontSize: 10,
+    fontSize: 12,
     fontFamily: typography.fontFamily.bold,
     color: colors.muted,
     letterSpacing: 0.6,
@@ -1234,6 +1555,9 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   bottomBar: {
+    width: '100%',
+    maxWidth: 1120,
+    alignSelf: 'center',
     position: 'absolute',
     left: 0,
     right: 0,
@@ -1285,5 +1609,103 @@ const styles = StyleSheet.create({
     color: colors.surface,
     fontFamily: typography.fontFamily.bold,
     fontSize: 15,
+  },
+  prePromptsCard: {
+    backgroundColor: colors.bg,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    borderRadius: 12,
+    padding: 12,
+    gap: 10,
+  },
+  prePromptsHeading: {
+    fontSize: 10.5,
+    fontFamily: typography.fontFamily.bold,
+    color: colors.roseText,
+    letterSpacing: 0.7,
+  },
+  prePromptRow: {
+    gap: 4,
+  },
+  prePromptQ: {
+    fontSize: 12.5,
+    fontFamily: typography.fontFamily.medium,
+    color: colors.ink,
+  },
+  prePromptInput: {
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    fontSize: 12.5,
+    fontFamily: typography.fontFamily.regular,
+    color: colors.ink,
+  },
+  prePromptCheck: {
+    fontSize: 11.5,
+    fontFamily: typography.fontFamily.medium,
+    color: colors.blue,
+  },
+  requestAssistBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.pinkSoft,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    borderRadius: 12,
+    padding: 10,
+  },
+  requestAssistText: {
+    flex: 1,
+    fontSize: 12,
+    fontFamily: typography.fontFamily.medium,
+    color: colors.roseText,
+  },
+  videoUtilityBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    borderColor: colors.rose,
+  },
+  reasonWrap: {
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: colors.pinkLine,
+    gap: 6,
+  },
+  reasonPromptLabel: {
+    fontSize: 10,
+    fontFamily: typography.fontFamily.bold,
+    color: colors.muted,
+    letterSpacing: 0.5,
+  },
+  reasonChips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  reasonChip: {
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    borderRadius: radii.chip,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  reasonChipActive: {
+    backgroundColor: colors.rose,
+    borderColor: colors.rose,
+  },
+  reasonChipText: {
+    fontSize: 11,
+    fontFamily: typography.fontFamily.medium,
+    color: colors.ink,
+  },
+  reasonChipTextActive: {
+    color: '#FFFFFF',
   },
 });

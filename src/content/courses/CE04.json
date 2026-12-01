@@ -1,0 +1,1794 @@
+{
+  "id": "CE04",
+  "title": "Mechanics of Deformable Bodies",
+  "kind": "lecture",
+  "references": [
+    {
+      "title": "MIT Mechanics & Materials I",
+      "url": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/lecture-notes/"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ce04-01",
+      "title": "Stress, strain, and axial deformation",
+      "whatItIs": "Draw a cut and solve internal axial force before using area. Use compatible units and identify tension or compression.",
+      "whatItSolves": "Find the stress and extension of elastic members with axial loading.",
+      "formulas": [
+        {
+          "expression": "σ=P/A"
+        },
+        {
+          "expression": "ε=δ/L"
+        },
+        {
+          "expression": "σ=Eε"
+        },
+        {
+          "expression": "δ=PL/(AE) for uniform elastic segments"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation.",
+        "steps": [
+          "Read the problem — A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation.",
+          "Choose the model — Draw a cut and solve internal axial force before using area. Use compatible units and identify tension or compression.",
+          "Choose the relationship — σ=P/A; ε=δ/L; σ=Eε; δ=PL/(AE) for uniform elastic segments",
+          "Calculate — Convert 50 kN to 50,000 N, calculate P/A, then calculate PL/AE.",
+          "Report the result — 100 MPa tension; 1 mm elongation"
+        ],
+        "answer": "100 MPa tension; 1 mm elongation",
+        "image": {
+          "path": "images/ce04-01.png",
+          "alt": "A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Draw a cut and solve internal axial force before using area. Use compatible units and identify tension or compression."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "σ=P/A; ε=δ/L; σ=Eε; δ=PL/(AE) for uniform elastic segments"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Convert 50 kN to 50,000 N, calculate P/A, then calculate PL/AE."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "100 MPa tension; 1 mm elongation"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce04-01-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Stress, strain, and axial deformation” help with?",
+          "back": "Find the stress and extension of elastic members with axial loading."
+        },
+        {
+          "id": "ce04-01-c02",
+          "kind": "procedure",
+          "front": "A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation. Before calculating, recall the setup.",
+          "back": "Convert 50 kN to 50,000 N, calculate P/A, then calculate PL/AE."
+        },
+        {
+          "id": "ce04-01-c03",
+          "kind": "application",
+          "front": "With constant P, A and E, what happens to elongation at twice the length?",
+          "back": "Length appears in the numerator of PL/(AE). Answer: It doubles."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce04-01-set",
+        "title": "Stress, strain, and axial deformation Practice",
+        "questions": [
+          {
+            "id": "ce04-01-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce04-01.png",
+              "alt": "A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Draw a cut and solve internal axial force before using area. Use compatible units and identify tension or compression. σ=P/A; ε=δ/L; σ=Eε; δ=PL/(AE) for uniform elastic segments"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Draw a cut and solve internal axial force before using area. Use compatible units and identify tension or compression.",
+              "σ=P/A; ε=δ/L; σ=Eε; δ=PL/(AE) for uniform elastic segments"
+            ],
+            "answer": "Draw a cut and solve internal axial force before using area. Use compatible units and identify tension or compression. σ=P/A; ε=δ/L; σ=Eε; δ=PL/(AE) for uniform elastic segments"
+          },
+          {
+            "id": "ce04-01-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation.",
+            "image": {
+              "path": "images/ce04-01.png",
+              "alt": "A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "σ=P/A; ε=δ/L; σ=Eε; δ=PL/(AE) for uniform elastic segments",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Draw a cut and solve internal axial force before using area. Use compatible units and identify tension or compression."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "σ=P/A; ε=δ/L; σ=Eε; δ=PL/(AE) for uniform elastic segments"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Convert 50 kN to 50,000 N, calculate P/A, then calculate PL/AE."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "100 MPa tension; 1 mm elongation"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A 2,000 mm rod with A=500 mm² and E=200,000 MPa carries 50 kN tension. Find stress and elongation.",
+              "Choose the model — Draw a cut and solve internal axial force before using area. Use compatible units and identify tension or compression.",
+              "Choose the relationship — σ=P/A; ε=δ/L; σ=Eε; δ=PL/(AE) for uniform elastic segments",
+              "Calculate — Convert 50 kN to 50,000 N, calculate P/A, then calculate PL/AE.",
+              "Report the result — 100 MPa tension; 1 mm elongation"
+            ],
+            "answer": "100 MPa tension; 1 mm elongation"
+          },
+          {
+            "id": "ce04-01-q01",
+            "mode": "guided",
+            "prompt": "Find stress and deformation for P=20 kN tension, L=1000 mm, A=200 mm² and E=200,000 MPa.",
+            "hint": "σ=P/A; ε=δ/L; σ=Eε; δ=PL/(AE) for uniform elastic segments",
+            "solutionSteps": [
+              "σ=20000/200; δ=20000×1000/(200×200000)."
+            ],
+            "answer": "100 MPa tension; .5 mm elongation",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Find stress and deformation for P=20 kN tension, L=1000 mm, A=200 mm² and E=200,000 MPa."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "σ=20000/200; δ=20000×1000/(200×200000)."
+              },
+              {
+                "title": "Answer",
+                "explanation": "100 MPa tension; .5 mm elongation"
+              }
+            ]
+          },
+          {
+            "id": "ce04-01-q02",
+            "mode": "independent",
+            "prompt": "With constant P, A and E, what happens to elongation at twice the length?",
+            "solutionSteps": [
+              "Length appears in the numerator of PL/(AE)."
+            ],
+            "answer": "It doubles.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "With constant P, A and E, what happens to elongation at twice the length?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Length appears in the numerator of PL/(AE)."
+              },
+              {
+                "title": "Answer",
+                "explanation": "It doubles."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce04-02",
+      "title": "Temperature and compatibility",
+      "whatItIs": "Determine whether expansion can occur freely. For a fully restrained uniform elastic bar, total axial strain is zero.",
+      "whatItSolves": "Find thermal movement and restraint stress.",
+      "formulas": [
+        {
+          "expression": "δ_free=αLΔT"
+        },
+        {
+          "expression": "σ=−EαΔT for full axial restraint"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress.",
+        "steps": [
+          "Read the problem — Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress.",
+          "Choose the model — Determine whether expansion can occur freely. For a fully restrained uniform elastic bar, total axial strain is zero.",
+          "Choose the relationship — δ_free=αLΔT; σ=−EαΔT for full axial restraint",
+          "Calculate — Free strain=.0006.",
+          "Calculate — Multiply by L for displacement or by −E for restraint stress.",
+          "Report the result — 1.2 mm; 120 MPa compression"
+        ],
+        "answer": "1.2 mm; 120 MPa compression",
+        "image": {
+          "path": "images/ce04-02.png",
+          "alt": "Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Determine whether expansion can occur freely. For a fully restrained uniform elastic bar, total axial strain is zero."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "δ_free=αLΔT; σ=−EαΔT for full axial restraint"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Free strain=.0006."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Multiply by L for displacement or by −E for restraint stress."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "1.2 mm; 120 MPa compression"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce04-02-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Temperature and compatibility” help with?",
+          "back": "Find thermal movement and restraint stress."
+        },
+        {
+          "id": "ce04-02-c02",
+          "kind": "procedure",
+          "front": "Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress. Before calculating, recall the setup.",
+          "back": "Free strain=.0006. Multiply by L for displacement or by −E for restraint stress."
+        },
+        {
+          "id": "ce04-02-c03",
+          "kind": "application",
+          "front": "A fully restrained bar instead cools. Is the thermal stress tensile or compressive?",
+          "back": "Cooling would freely shorten the bar. Restraint induces tensile strain relative to that free state. Answer: Tensile."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce04-02-set",
+        "title": "Temperature and compatibility Practice",
+        "questions": [
+          {
+            "id": "ce04-02-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce04-02.png",
+              "alt": "Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Determine whether expansion can occur freely. For a fully restrained uniform elastic bar, total axial strain is zero. δ_free=αLΔT; σ=−EαΔT for full axial restraint"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Determine whether expansion can occur freely. For a fully restrained uniform elastic bar, total axial strain is zero.",
+              "δ_free=αLΔT; σ=−EαΔT for full axial restraint"
+            ],
+            "answer": "Determine whether expansion can occur freely. For a fully restrained uniform elastic bar, total axial strain is zero. δ_free=αLΔT; σ=−EαΔT for full axial restraint"
+          },
+          {
+            "id": "ce04-02-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress.",
+            "image": {
+              "path": "images/ce04-02.png",
+              "alt": "Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "δ_free=αLΔT; σ=−EαΔT for full axial restraint",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Determine whether expansion can occur freely. For a fully restrained uniform elastic bar, total axial strain is zero."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "δ_free=αLΔT; σ=−EαΔT for full axial restraint"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Free strain=.0006."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Multiply by L for displacement or by −E for restraint stress."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "1.2 mm; 120 MPa compression"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Steel with α=12×10⁻⁶/°C, L=2 m, E=200 GPa is heated 50°C. Find free extension and fully restrained stress.",
+              "Choose the model — Determine whether expansion can occur freely. For a fully restrained uniform elastic bar, total axial strain is zero.",
+              "Choose the relationship — δ_free=αLΔT; σ=−EαΔT for full axial restraint",
+              "Calculate — Free strain=.0006.",
+              "Calculate — Multiply by L for displacement or by −E for restraint stress.",
+              "Report the result — 1.2 mm; 120 MPa compression"
+            ],
+            "answer": "1.2 mm; 120 MPa compression"
+          },
+          {
+            "id": "ce04-02-q01",
+            "mode": "guided",
+            "prompt": "A 1 m free bar with α=10×10⁻⁶/°C cools 30°C. Find movement.",
+            "hint": "δ_free=αLΔT; σ=−EαΔT for full axial restraint",
+            "solutionSteps": [
+              "(10×10⁻⁶)×1×(−30)=−.00030 m."
+            ],
+            "answer": ".30 mm contraction",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A 1 m free bar with α=10×10⁻⁶/°C cools 30°C. Find movement."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "(10×10⁻⁶)×1×(−30)=−.00030 m."
+              },
+              {
+                "title": "Answer",
+                "explanation": ".30 mm contraction"
+              }
+            ]
+          },
+          {
+            "id": "ce04-02-q02",
+            "mode": "independent",
+            "prompt": "A fully restrained bar instead cools. Is the thermal stress tensile or compressive?",
+            "solutionSteps": [
+              "Cooling would freely shorten the bar. Restraint induces tensile strain relative to that free state."
+            ],
+            "answer": "Tensile.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A fully restrained bar instead cools. Is the thermal stress tensile or compressive?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Cooling would freely shorten the bar. Restraint induces tensile strain relative to that free state."
+              },
+              {
+                "title": "Answer",
+                "explanation": "Tensile."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce04-03",
+      "title": "Torsion of circular shafts",
+      "whatItIs": "Find internal torque first. Use the polar moment for circular sections and use radians for twist.",
+      "whatItSolves": "Calculate shaft shear stress and twist under torque.",
+      "formulas": [
+        {
+          "expression": "τ=Tr/J"
+        },
+        {
+          "expression": "φ=TL/(GJ)"
+        },
+        {
+          "expression": "J_solid=πd⁴/32"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A solid 40 mm shaft carries 500 N·m. Find outer shear stress.",
+        "steps": [
+          "Read the problem — A solid 40 mm shaft carries 500 N·m. Find outer shear stress.",
+          "Choose the model — Find internal torque first. Use the polar moment for circular sections and use radians for twist.",
+          "Choose the relationship — τ=Tr/J; φ=TL/(GJ); J_solid=πd⁴/32",
+          "Calculate — Convert torque to N·mm, compute J, and use r=20 mm.",
+          "Report the result — 39.79 MPa"
+        ],
+        "answer": "39.79 MPa",
+        "image": {
+          "path": "images/ce04-03.png",
+          "alt": "A solid 40 mm shaft carries 500 N·m. Find outer shear stress.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A solid 40 mm shaft carries 500 N·m. Find outer shear stress."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Find internal torque first. Use the polar moment for circular sections and use radians for twist."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "τ=Tr/J; φ=TL/(GJ); J_solid=πd⁴/32"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Convert torque to N·mm, compute J, and use r=20 mm."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "39.79 MPa"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce04-03-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Torsion of circular shafts” help with?",
+          "back": "Calculate shaft shear stress and twist under torque."
+        },
+        {
+          "id": "ce04-03-c02",
+          "kind": "procedure",
+          "front": "A solid 40 mm shaft carries 500 N·m. Find outer shear stress. Before calculating, recall the setup.",
+          "back": "Convert torque to N·mm, compute J, and use r=20 mm."
+        },
+        {
+          "id": "ce04-03-c03",
+          "kind": "application",
+          "front": "How does maximum shear stress change if solid shaft diameter doubles at fixed torque?",
+          "back": "In a solid round shaft, r scales with d and J with d⁴, so stress scales with d⁻³. Answer: It becomes one eighth."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce04-03-set",
+        "title": "Torsion of circular shafts Practice",
+        "questions": [
+          {
+            "id": "ce04-03-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A solid 40 mm shaft carries 500 N·m. Find outer shear stress. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce04-03.png",
+              "alt": "A solid 40 mm shaft carries 500 N·m. Find outer shear stress.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A solid 40 mm shaft carries 500 N·m. Find outer shear stress."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Find internal torque first. Use the polar moment for circular sections and use radians for twist. τ=Tr/J; φ=TL/(GJ); J_solid=πd⁴/32"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Find internal torque first. Use the polar moment for circular sections and use radians for twist.",
+              "τ=Tr/J; φ=TL/(GJ); J_solid=πd⁴/32"
+            ],
+            "answer": "Find internal torque first. Use the polar moment for circular sections and use radians for twist. τ=Tr/J; φ=TL/(GJ); J_solid=πd⁴/32"
+          },
+          {
+            "id": "ce04-03-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A solid 40 mm shaft carries 500 N·m. Find outer shear stress.",
+            "image": {
+              "path": "images/ce04-03.png",
+              "alt": "A solid 40 mm shaft carries 500 N·m. Find outer shear stress.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "τ=Tr/J; φ=TL/(GJ); J_solid=πd⁴/32",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A solid 40 mm shaft carries 500 N·m. Find outer shear stress."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Find internal torque first. Use the polar moment for circular sections and use radians for twist."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "τ=Tr/J; φ=TL/(GJ); J_solid=πd⁴/32"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Convert torque to N·mm, compute J, and use r=20 mm."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "39.79 MPa"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A solid 40 mm shaft carries 500 N·m. Find outer shear stress.",
+              "Choose the model — Find internal torque first. Use the polar moment for circular sections and use radians for twist.",
+              "Choose the relationship — τ=Tr/J; φ=TL/(GJ); J_solid=πd⁴/32",
+              "Calculate — Convert torque to N·mm, compute J, and use r=20 mm.",
+              "Report the result — 39.79 MPa"
+            ],
+            "answer": "39.79 MPa"
+          },
+          {
+            "id": "ce04-03-q01",
+            "mode": "guided",
+            "prompt": "Using the same shaft, L=1000 mm and G=80,000 MPa, find twist.",
+            "hint": "τ=Tr/J; φ=TL/(GJ); J_solid=πd⁴/32",
+            "solutionSteps": [
+              "J=π×40⁴/32 mm⁴; φ=500000×1000/(80000J)."
+            ],
+            "answer": ".02487 rad",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Using the same shaft, L=1000 mm and G=80,000 MPa, find twist."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "J=π×40⁴/32 mm⁴; φ=500000×1000/(80000J)."
+              },
+              {
+                "title": "Answer",
+                "explanation": ".02487 rad"
+              }
+            ]
+          },
+          {
+            "id": "ce04-03-q02",
+            "mode": "independent",
+            "prompt": "How does maximum shear stress change if solid shaft diameter doubles at fixed torque?",
+            "solutionSteps": [
+              "In a solid round shaft, r scales with d and J with d⁴, so stress scales with d⁻³."
+            ],
+            "answer": "It becomes one eighth.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "How does maximum shear stress change if solid shaft diameter doubles at fixed torque?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "In a solid round shaft, r scales with d and J with d⁴, so stress scales with d⁻³."
+              },
+              {
+                "title": "Answer",
+                "explanation": "It becomes one eighth."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce04-04",
+      "title": "Beam reactions and shear-moment diagrams",
+      "whatItIs": "Use whole-beam equilibrium for reactions. Then make cuts and track point-load jumps in shear and changes in moment slope.",
+      "whatItSolves": "Find reactions and internal forces along a beam.",
+      "formulas": [
+        {
+          "expression": "ΣF=0"
+        },
+        {
+          "expression": "ΣM=0"
+        },
+        {
+          "expression": "dV/dx=−w"
+        },
+        {
+          "expression": "dM/dx=V for the stated load sign convention"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment.",
+        "steps": [
+          "Read the problem — A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment.",
+          "Choose the model — Use whole-beam equilibrium for reactions. Then make cuts and track point-load jumps in shear and changes in moment slope.",
+          "Choose the relationship — ΣF=0; ΣM=0; dV/dx=−w; dM/dx=V for the stated load sign convention",
+          "Calculate — Draw Ax and Ay at the pin and By at the roller.",
+          "Calculate — The 12 kN force acts 2 m from A.",
+          "Calculate — Take moments about A.",
+          "Calculate — Ax and Ay pass through A, so 6By−12×2=0.",
+          "Calculate — By=4 kN upward.",
+          "Calculate — Balance vertical forces: Ay+4−12=0, giving Ay=8 kN upward.",
+          "Calculate — Horizontal balance gives Ax=0.",
+          "Calculate — Compute the sagging moment at the point load: M=8×2=16 kN·m.",
+          "Calculate — Shear switches from +8 to −4 kN there.",
+          "Report the result — Ay=8 kN; By=4 kN; Mmax=16 kN·m"
+        ],
+        "answer": "Ay=8 kN; By=4 kN; Mmax=16 kN·m",
+        "diagram": {
+          "type": "pin-roller-beam",
+          "spanM": 6,
+          "supports": [
+            {
+              "id": "A",
+              "type": "pin",
+              "xM": 0
+            },
+            {
+              "id": "B",
+              "type": "roller",
+              "xM": 6
+            }
+          ],
+          "loads": [
+            {
+              "type": "point",
+              "direction": "down",
+              "xM": 2,
+              "magnitudeKN": 12
+            }
+          ],
+          "alt": "Six metre beam, pin A at the left end and roller B at the right end. A 12 kN downward point load acts 2 m from A."
+        },
+        "image": {
+          "path": "images/ce04-04.png",
+          "alt": "A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Use whole-beam equilibrium for reactions. Then make cuts and track point-load jumps in shear and changes in moment slope."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "ΣF=0; ΣM=0; dV/dx=−w; dM/dx=V for the stated load sign convention"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Draw Ax and Ay at the pin and By at the roller."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "The 12 kN force acts 2 m from A."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Take moments about A."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Ax and Ay pass through A, so 6By−12×2=0."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "By=4 kN upward."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Balance vertical forces: Ay+4−12=0, giving Ay=8 kN upward."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Horizontal balance gives Ax=0."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Compute the sagging moment at the point load: M=8×2=16 kN·m."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Shear switches from +8 to −4 kN there."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "Ay=8 kN; By=4 kN; Mmax=16 kN·m"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce04-04-c01",
+          "kind": "diagram",
+          "front": "Which reactions belong at the pin A and roller B?",
+          "back": "Ax and Ay at the pin A, and By at the roller B on a horizontal surface.",
+          "diagram": {
+            "type": "pin-roller-beam",
+            "spanM": 6,
+            "supports": [
+              {
+                "id": "A",
+                "type": "pin",
+                "xM": 0
+              },
+              {
+                "id": "B",
+                "type": "roller",
+                "xM": 6
+              }
+            ],
+            "loads": [
+              {
+                "type": "point",
+                "direction": "down",
+                "xM": 2,
+                "magnitudeKN": 12
+              }
+            ],
+            "alt": "Six metre beam, pin A at the left end and roller B at the right end. A 12 kN downward point load acts 2 m from A."
+          }
+        },
+        {
+          "id": "ce04-04-c02",
+          "kind": "procedure",
+          "front": "A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment. Before calculating, recall the setup.",
+          "back": "About A, 6By=12×2. Balance vertical forces; maximum moment is at the point load."
+        },
+        {
+          "id": "ce04-04-c03",
+          "kind": "application",
+          "front": "Move the same 18 kN load to 4 m from A. Which reaction increases and to what value?",
+          "back": "Compare the two clockwise load moments about A. After moving the load, 6By=18×4. Answer: By increases to 12 kN."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce04-04-set",
+        "title": "Beam reactions and shear-moment diagrams Practice",
+        "questions": [
+          {
+            "id": "ce04-04-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce04-04.png",
+              "alt": "A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Use whole-beam equilibrium for reactions. Then make cuts and track point-load jumps in shear and changes in moment slope. ΣF=0; ΣM=0; dV/dx=−w; dM/dx=V for the stated load sign convention"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Use whole-beam equilibrium for reactions. Then make cuts and track point-load jumps in shear and changes in moment slope.",
+              "ΣF=0; ΣM=0; dV/dx=−w; dM/dx=V for the stated load sign convention"
+            ],
+            "answer": "Use whole-beam equilibrium for reactions. Then make cuts and track point-load jumps in shear and changes in moment slope. ΣF=0; ΣM=0; dV/dx=−w; dM/dx=V for the stated load sign convention"
+          },
+          {
+            "id": "ce04-04-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment.",
+            "image": {
+              "path": "images/ce04-04.png",
+              "alt": "A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "ΣF=0; ΣM=0; dV/dx=−w; dM/dx=V for the stated load sign convention",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Use whole-beam equilibrium for reactions. Then make cuts and track point-load jumps in shear and changes in moment slope."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "ΣF=0; ΣM=0; dV/dx=−w; dM/dx=V for the stated load sign convention"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Draw Ax and Ay at the pin and By at the roller."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "The 12 kN force acts 2 m from A."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Take moments about A."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Ax and Ay pass through A, so 6By−12×2=0."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "By=4 kN upward."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Balance vertical forces: Ay+4−12=0, giving Ay=8 kN upward."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Horizontal balance gives Ax=0."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Compute the sagging moment at the point load: M=8×2=16 kN·m."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Shear switches from +8 to −4 kN there."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "Ay=8 kN; By=4 kN; Mmax=16 kN·m"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A 12 kN load acts 2 m from A on a 6 m pin-roller beam. Find Ay, By and maximum sagging moment.",
+              "Choose the model — Use whole-beam equilibrium for reactions. Then make cuts and track point-load jumps in shear and changes in moment slope.",
+              "Choose the relationship — ΣF=0; ΣM=0; dV/dx=−w; dM/dx=V for the stated load sign convention",
+              "Calculate — Draw Ax and Ay at the pin and By at the roller.",
+              "Calculate — The 12 kN force acts 2 m from A.",
+              "Calculate — Take moments about A.",
+              "Calculate — Ax and Ay pass through A, so 6By−12×2=0.",
+              "Calculate — By=4 kN upward.",
+              "Calculate — Balance vertical forces: Ay+4−12=0, giving Ay=8 kN upward.",
+              "Calculate — Horizontal balance gives Ax=0.",
+              "Calculate — Compute the sagging moment at the point load: M=8×2=16 kN·m.",
+              "Calculate — Shear switches from +8 to −4 kN there.",
+              "Report the result — Ay=8 kN; By=4 kN; Mmax=16 kN·m"
+            ],
+            "answer": "Ay=8 kN; By=4 kN; Mmax=16 kN·m"
+          },
+          {
+            "id": "ce04-04-q01",
+            "mode": "guided",
+            "prompt": "Find Ax, Ay, By and maximum sagging moment.",
+            "diagram": {
+              "type": "pin-roller-beam",
+              "spanM": 6,
+              "supports": [
+                {
+                  "id": "A",
+                  "type": "pin",
+                  "xM": 0
+                },
+                {
+                  "id": "B",
+                  "type": "roller",
+                  "xM": 6
+                }
+              ],
+              "loads": [
+                {
+                  "type": "point",
+                  "direction": "down",
+                  "xM": 2,
+                  "magnitudeKN": 12
+                }
+              ],
+              "alt": "Six metre beam, pin A at the left end and roller B at the right end. A 12 kN downward point load acts 2 m from A."
+            },
+            "responseType": "numeric-fields",
+            "checkpoints": [
+              {
+                "prompt": "Which support provides both a horizontal and vertical reaction?",
+                "answer": "Pin A"
+              },
+              {
+                "prompt": "Which pivot eliminates both pin reactions?",
+                "answer": "A"
+              },
+              {
+                "prompt": "Find Ax, Ay, By and maximum sagging moment.",
+                "answer": "0 kN, 8 kN, 4 kN, 16 kN·m"
+              }
+            ],
+            "fields": [
+              {
+                "id": "Ax",
+                "value": 0,
+                "unit": "kN",
+                "absoluteTolerance": 0.01
+              },
+              {
+                "id": "Ay",
+                "value": 8,
+                "unit": "kN",
+                "absoluteTolerance": 0.01
+              },
+              {
+                "id": "By",
+                "value": 4,
+                "unit": "kN",
+                "absoluteTolerance": 0.01
+              },
+              {
+                "id": "Mmax",
+                "value": 16,
+                "unit": "kN·m",
+                "absoluteTolerance": 0.01
+              }
+            ],
+            "solutionSteps": [
+              "Draw Ax and Ay at the pin and By at the roller. The 12 kN force acts 2 m from A.",
+              "Take moments about A. Ax and Ay pass through A, so 6By−12×2=0. By=4 kN upward.",
+              "Balance vertical forces: Ay+4−12=0, giving Ay=8 kN upward. Horizontal balance gives Ax=0.",
+              "Compute the sagging moment at the point load: M=8×2=16 kN·m. Shear switches from +8 to −4 kN there."
+            ],
+            "answer": "Ax=0 kN; Ay=8 kN; By=4 kN; Mmax=16 kN·m.",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Find Ax, Ay, By and maximum sagging moment."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Draw Ax and Ay at the pin and By at the roller. The 12 kN force acts 2 m from A."
+              },
+              {
+                "title": "Reasoning 2",
+                "explanation": "Take moments about A. Ax and Ay pass through A, so 6By−12×2=0. By=4 kN upward."
+              },
+              {
+                "title": "Reasoning 3",
+                "explanation": "Balance vertical forces: Ay+4−12=0, giving Ay=8 kN upward. Horizontal balance gives Ax=0."
+              },
+              {
+                "title": "Reasoning 4",
+                "explanation": "Compute the sagging moment at the point load: M=8×2=16 kN·m. Shear switches from +8 to −4 kN there."
+              },
+              {
+                "title": "Answer",
+                "explanation": "Ax=0 kN; Ay=8 kN; By=4 kN; Mmax=16 kN·m."
+              }
+            ],
+            "image": {
+              "path": "images/ce04-04-q01.png",
+              "alt": "Six metre beam, pin A at the left end and roller B at the right end. A 12 kN downward point load acts 2 m from A."
+            }
+          },
+          {
+            "id": "ce04-04-q02",
+            "mode": "hint-on-request",
+            "prompt": "Set up the equilibrium equations and find both upward reactions and the maximum sagging moment.",
+            "diagram": {
+              "type": "pin-roller-beam",
+              "spanM": 6,
+              "supports": [
+                {
+                  "id": "A",
+                  "type": "pin",
+                  "xM": 0
+                },
+                {
+                  "id": "B",
+                  "type": "roller",
+                  "xM": 6
+                }
+              ],
+              "loads": [
+                {
+                  "type": "point",
+                  "direction": "down",
+                  "xM": 3,
+                  "magnitudeKN": 18
+                }
+              ],
+              "alt": "Six metre beam, pin A at the left end and roller B at the right end. A 18 kN downward point load acts 3 m from A."
+            },
+            "hint": "Take moments about one support and use the full 6 m span for the opposite reaction.",
+            "responseType": "numeric-fields",
+            "fields": [
+              {
+                "id": "Ay",
+                "value": 9,
+                "unit": "kN",
+                "absoluteTolerance": 0.01
+              },
+              {
+                "id": "By",
+                "value": 9,
+                "unit": "kN",
+                "absoluteTolerance": 0.01
+              },
+              {
+                "id": "Mmax",
+                "value": 27,
+                "unit": "kN·m",
+                "absoluteTolerance": 0.01
+              }
+            ],
+            "solutionSteps": [
+              "Take moments about A: 6By=18×3, so By=9 kN.",
+              "Vertical balance gives Ay=9 kN. The sagging moment peaks under the point load at 9×3=27 kN·m."
+            ],
+            "answer": "Ay=9 kN; By=9 kN; Mmax=27 kN·m.",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Set up the equilibrium equations and find both upward reactions and the maximum sagging moment."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Take moments about A: 6By=18×3, so By=9 kN."
+              },
+              {
+                "title": "Reasoning 2",
+                "explanation": "Vertical balance gives Ay=9 kN. The sagging moment peaks under the point load at 9×3=27 kN·m."
+              },
+              {
+                "title": "Answer",
+                "explanation": "Ay=9 kN; By=9 kN; Mmax=27 kN·m."
+              }
+            ],
+            "image": {
+              "path": "images/ce04-04-q02.png",
+              "alt": "Six metre beam, pin A at the left end and roller B at the right end. A 18 kN downward point load acts 3 m from A."
+            }
+          },
+          {
+            "id": "ce04-04-q03",
+            "mode": "independent",
+            "prompt": "The same 18 kN load moves from 3 m to 4 m from A. Predict which reaction increases, then calculate both reactions and the maximum sagging moment.",
+            "diagram": {
+              "type": "pin-roller-beam",
+              "spanM": 6,
+              "supports": [
+                {
+                  "id": "A",
+                  "type": "pin",
+                  "xM": 0
+                },
+                {
+                  "id": "B",
+                  "type": "roller",
+                  "xM": 6
+                }
+              ],
+              "loads": [
+                {
+                  "type": "point",
+                  "direction": "down",
+                  "xM": 4,
+                  "magnitudeKN": 18
+                }
+              ],
+              "alt": "Six metre beam, pin A at the left end and roller B at the right end. A 18 kN downward point load acts 4 m from A."
+            },
+            "responseType": "numeric-fields",
+            "fields": [
+              {
+                "id": "Ay",
+                "value": 6,
+                "unit": "kN",
+                "absoluteTolerance": 0.01
+              },
+              {
+                "id": "By",
+                "value": 12,
+                "unit": "kN",
+                "absoluteTolerance": 0.01
+              },
+              {
+                "id": "Mmax",
+                "value": 24,
+                "unit": "kN·m",
+                "absoluteTolerance": 0.01
+              }
+            ],
+            "solutionSteps": [
+              "By increases because the load has a larger moment about A.",
+              "Take moments about A: 6By=18×4, so By=12 kN.",
+              "Balance vertical forces to get Ay=6 kN. At the load, M=6×4=24 kN·m."
+            ],
+            "answer": "By increases. Ay=6 kN; By=12 kN; Mmax=24 kN·m.",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "The same 18 kN load moves from 3 m to 4 m from A. Predict which reaction increases, then calculate both reactions and the maximum sagging moment."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "By increases because the load has a larger moment about A."
+              },
+              {
+                "title": "Reasoning 2",
+                "explanation": "Take moments about A: 6By=18×4, so By=12 kN."
+              },
+              {
+                "title": "Reasoning 3",
+                "explanation": "Balance vertical forces to get Ay=6 kN. At the load, M=6×4=24 kN·m."
+              },
+              {
+                "title": "Answer",
+                "explanation": "By increases. Ay=6 kN; By=12 kN; Mmax=24 kN·m."
+              }
+            ],
+            "image": {
+              "path": "images/ce04-04-q03.png",
+              "alt": "Six metre beam, pin A at the left end and roller B at the right end. A 18 kN downward point load acts 4 m from A."
+            }
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce04-05",
+      "title": "Flexure and transverse shear",
+      "whatItIs": "Locate the neutral axis, calculate area moment of inertia, and measure y from that axis. For shear, Q is the first moment of the partial area.",
+      "whatItSolves": "Find bending and transverse shear stresses at specific section locations.",
+      "formulas": [
+        {
+          "expression": "σ=−My/I"
+        },
+        {
+          "expression": "τ=VQ/(It)"
+        },
+        {
+          "expression": "I_rectangle=bh³/12"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude.",
+        "steps": [
+          "Read the problem — A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude.",
+          "Choose the model — Locate the neutral axis, calculate area moment of inertia, and measure y from that axis. For shear, Q is the first moment of the partial area.",
+          "Choose the relationship — σ=−My/I; τ=VQ/(It); I_rectangle=bh³/12",
+          "Calculate — I=66.667×10⁶ mm⁴",
+          "Calculate — y=100 mm.",
+          "Calculate — Convert M to N·mm.",
+          "Report the result — 15 MPa"
+        ],
+        "answer": "15 MPa",
+        "image": {
+          "path": "images/ce04-05.png",
+          "alt": "A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Locate the neutral axis, calculate area moment of inertia, and measure y from that axis. For shear, Q is the first moment of the partial area."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "σ=−My/I; τ=VQ/(It); I_rectangle=bh³/12"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "I=66.667×10⁶ mm⁴"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "y=100 mm."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Convert M to N·mm."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "15 MPa"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce04-05-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Flexure and transverse shear” help with?",
+          "back": "Find bending and transverse shear stresses at specific section locations."
+        },
+        {
+          "id": "ce04-05-c02",
+          "kind": "procedure",
+          "front": "A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude. Before calculating, recall the setup.",
+          "back": "I=66.667×10⁶ mm⁴; y=100 mm. Convert M to N·mm."
+        },
+        {
+          "id": "ce04-05-c03",
+          "kind": "application",
+          "front": "Where is the bending stress zero in this rectangular beam under pure bending?",
+          "back": "The signed distance y is zero there. Answer: At the neutral axis."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce04-05-set",
+        "title": "Flexure and transverse shear Practice",
+        "questions": [
+          {
+            "id": "ce04-05-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce04-05.png",
+              "alt": "A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Locate the neutral axis, calculate area moment of inertia, and measure y from that axis. For shear, Q is the first moment of the partial area. σ=−My/I; τ=VQ/(It); I_rectangle=bh³/12"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Locate the neutral axis, calculate area moment of inertia, and measure y from that axis. For shear, Q is the first moment of the partial area.",
+              "σ=−My/I; τ=VQ/(It); I_rectangle=bh³/12"
+            ],
+            "answer": "Locate the neutral axis, calculate area moment of inertia, and measure y from that axis. For shear, Q is the first moment of the partial area. σ=−My/I; τ=VQ/(It); I_rectangle=bh³/12"
+          },
+          {
+            "id": "ce04-05-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude.",
+            "image": {
+              "path": "images/ce04-05.png",
+              "alt": "A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "σ=−My/I; τ=VQ/(It); I_rectangle=bh³/12",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Locate the neutral axis, calculate area moment of inertia, and measure y from that axis. For shear, Q is the first moment of the partial area."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "σ=−My/I; τ=VQ/(It); I_rectangle=bh³/12"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "I=66.667×10⁶ mm⁴"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "y=100 mm."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Convert M to N·mm."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "15 MPa"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A 100×200 mm rectangle carries M=10 kN·m. Find extreme-fiber bending stress magnitude.",
+              "Choose the model — Locate the neutral axis, calculate area moment of inertia, and measure y from that axis. For shear, Q is the first moment of the partial area.",
+              "Choose the relationship — σ=−My/I; τ=VQ/(It); I_rectangle=bh³/12",
+              "Calculate — I=66.667×10⁶ mm⁴",
+              "Calculate — y=100 mm.",
+              "Calculate — Convert M to N·mm.",
+              "Report the result — 15 MPa"
+            ],
+            "answer": "15 MPa"
+          },
+          {
+            "id": "ce04-05-q01",
+            "mode": "guided",
+            "prompt": "With the same rectangle and V=12 kN, find peak shear using τmax=1.5V/A.",
+            "hint": "σ=−My/I; τ=VQ/(It); I_rectangle=bh³/12",
+            "solutionSteps": [
+              "Average shear stress is 12000/20000=.6 MPa. Multiply by 1.5."
+            ],
+            "answer": ".90 MPa",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "With the same rectangle and V=12 kN, find peak shear using τmax=1.5V/A."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Average shear stress is 12000/20000=.6 MPa. Multiply by 1.5."
+              },
+              {
+                "title": "Answer",
+                "explanation": ".90 MPa"
+              }
+            ]
+          },
+          {
+            "id": "ce04-05-q02",
+            "mode": "independent",
+            "prompt": "Where is the bending stress zero in this rectangular beam under pure bending?",
+            "solutionSteps": [
+              "The signed distance y is zero there."
+            ],
+            "answer": "At the neutral axis.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Where is the bending stress zero in this rectangular beam under pure bending?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "The signed distance y is zero there."
+              },
+              {
+                "title": "Answer",
+                "explanation": "At the neutral axis."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce04-06",
+      "title": "Combined stresses and Mohr circle",
+      "whatItIs": "Identify σx, σy and τxy using a consistent sign convention. The principal stresses are the center plus and minus the radius.",
+      "whatItSolves": "Find principal stresses and maximum in-plane shear from an element.",
+      "formulas": [
+        {
+          "expression": "C=(σx+σy)/2"
+        },
+        {
+          "expression": "R=√(((σx−σy)/2)²+τxy²)"
+        },
+        {
+          "expression": "σ₁,₂=C±R"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses.",
+        "steps": [
+          "Read the problem — Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses.",
+          "Choose the model — Identify σx, σy and τxy using a consistent sign convention. The principal stresses are the center plus and minus the radius.",
+          "Choose the relationship — C=(σx+σy)/2; R=√(((σx−σy)/2)²+τxy²); σ₁,₂=C±R",
+          "Calculate — C=40 MPa and R=25 MPa.",
+          "Report the result — 65 MPa and 15 MPa"
+        ],
+        "answer": "65 MPa and 15 MPa",
+        "image": {
+          "path": "images/ce04-06.png",
+          "alt": "Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Identify σx, σy and τxy using a consistent sign convention. The principal stresses are the center plus and minus the radius."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "C=(σx+σy)/2; R=√(((σx−σy)/2)²+τxy²); σ₁,₂=C±R"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "C=40 MPa and R=25 MPa."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "65 MPa and 15 MPa"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce04-06-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Combined stresses and Mohr circle” help with?",
+          "back": "Find principal stresses and maximum in-plane shear from an element."
+        },
+        {
+          "id": "ce04-06-c02",
+          "kind": "procedure",
+          "front": "Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses. Before calculating, recall the setup.",
+          "back": "C=40 MPa and R=25 MPa."
+        },
+        {
+          "id": "ce04-06-c03",
+          "kind": "application",
+          "front": "What is maximum in-plane shear for the second case?",
+          "back": "The maximum in-plane shear equals the Mohr circle radius. Answer: 50 MPa"
+        }
+      ],
+      "practiceSet": {
+        "id": "ce04-06-set",
+        "title": "Combined stresses and Mohr circle Practice",
+        "questions": [
+          {
+            "id": "ce04-06-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce04-06.png",
+              "alt": "Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Identify σx, σy and τxy using a consistent sign convention. The principal stresses are the center plus and minus the radius. C=(σx+σy)/2; R=√(((σx−σy)/2)²+τxy²); σ₁,₂=C±R"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Identify σx, σy and τxy using a consistent sign convention. The principal stresses are the center plus and minus the radius.",
+              "C=(σx+σy)/2; R=√(((σx−σy)/2)²+τxy²); σ₁,₂=C±R"
+            ],
+            "answer": "Identify σx, σy and τxy using a consistent sign convention. The principal stresses are the center plus and minus the radius. C=(σx+σy)/2; R=√(((σx−σy)/2)²+τxy²); σ₁,₂=C±R"
+          },
+          {
+            "id": "ce04-06-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses.",
+            "image": {
+              "path": "images/ce04-06.png",
+              "alt": "Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "C=(σx+σy)/2; R=√(((σx−σy)/2)²+τxy²); σ₁,₂=C±R",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Identify σx, σy and τxy using a consistent sign convention. The principal stresses are the center plus and minus the radius."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "C=(σx+σy)/2; R=√(((σx−σy)/2)²+τxy²); σ₁,₂=C±R"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "C=40 MPa and R=25 MPa."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "65 MPa and 15 MPa"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Given σx=60 MPa, σy=20 MPa and τxy=15 MPa, find principal stresses.",
+              "Choose the model — Identify σx, σy and τxy using a consistent sign convention. The principal stresses are the center plus and minus the radius.",
+              "Choose the relationship — C=(σx+σy)/2; R=√(((σx−σy)/2)²+τxy²); σ₁,₂=C±R",
+              "Calculate — C=40 MPa and R=25 MPa.",
+              "Report the result — 65 MPa and 15 MPa"
+            ],
+            "answer": "65 MPa and 15 MPa"
+          },
+          {
+            "id": "ce04-06-q01",
+            "mode": "guided",
+            "prompt": "For σx=40, σy=−20, τxy=40 MPa find principal stresses.",
+            "hint": "C=(σx+σy)/2; R=√(((σx−σy)/2)²+τxy²); σ₁,₂=C±R",
+            "solutionSteps": [
+              "C=10 MPa. R=√(30²+40²)=50 MPa."
+            ],
+            "answer": "60 MPa and −40 MPa",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "For σx=40, σy=−20, τxy=40 MPa find principal stresses."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "C=10 MPa. R=√(30²+40²)=50 MPa."
+              },
+              {
+                "title": "Answer",
+                "explanation": "60 MPa and −40 MPa"
+              }
+            ]
+          },
+          {
+            "id": "ce04-06-q02",
+            "mode": "independent",
+            "prompt": "What is maximum in-plane shear for the second case?",
+            "solutionSteps": [
+              "The maximum in-plane shear equals the Mohr circle radius."
+            ],
+            "answer": "50 MPa",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "What is maximum in-plane shear for the second case?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "The maximum in-plane shear equals the Mohr circle radius."
+              },
+              {
+                "title": "Answer",
+                "explanation": "50 MPa"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce04-07",
+      "title": "Beam deflection, indeterminacy, and buckling",
+      "whatItIs": "Match the beam formula to the load and restraints. For indeterminate members add deformation compatibility. For ideal Euler buckling use the weak axis and effective length.",
+      "whatItSolves": "Estimate elastic service deflection and ideal column instability.",
+      "formulas": [
+        {
+          "expression": "δ_center=PL³/(48EI) for a simply supported beam and center load"
+        },
+        {
+          "expression": "Pcr=π²EI/(KL)²"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection.",
+        "steps": [
+          "Read the problem — A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection.",
+          "Choose the model — Match the beam formula to the load and restraints. For indeterminate members add deformation compatibility. For ideal Euler buckling use the weak axis and effective length.",
+          "Choose the relationship — δ_center=PL³/(48EI) for a simply supported beam and center load; Pcr=π²EI/(KL)²",
+          "Calculate — Calculate 10,000×27/(48×2,000,000).",
+          "Report the result — 2.8125 mm downward"
+        ],
+        "answer": "2.8125 mm downward",
+        "image": {
+          "path": "images/ce04-07.png",
+          "alt": "A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Match the beam formula to the load and restraints. For indeterminate members add deformation compatibility. For ideal Euler buckling use the weak axis and effective length."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "δ_center=PL³/(48EI) for a simply supported beam and center load; Pcr=π²EI/(KL)²"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Calculate 10,000×27/(48×2,000,000)."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "2.8125 mm downward"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce04-07-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Beam deflection, indeterminacy, and buckling” help with?",
+          "back": "Estimate elastic service deflection and ideal column instability."
+        },
+        {
+          "id": "ce04-07-c02",
+          "kind": "procedure",
+          "front": "A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection. Before calculating, recall the setup.",
+          "back": "Calculate 10,000×27/(48×2,000,000)."
+        },
+        {
+          "id": "ce04-07-c03",
+          "kind": "application",
+          "front": "What is the Euler load ratio when effective length doubles with fixed EI?",
+          "back": "Euler load is inversely proportional to squared effective length. Answer: The new load is one quarter."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce04-07-set",
+        "title": "Beam deflection, indeterminacy, and buckling Practice",
+        "questions": [
+          {
+            "id": "ce04-07-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce04-07.png",
+              "alt": "A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Match the beam formula to the load and restraints. For indeterminate members add deformation compatibility. For ideal Euler buckling use the weak axis and effective length. δ_center=PL³/(48EI) for a simply supported beam and center load; Pcr=π²EI/(KL)²"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Match the beam formula to the load and restraints. For indeterminate members add deformation compatibility. For ideal Euler buckling use the weak axis and effective length.",
+              "δ_center=PL³/(48EI) for a simply supported beam and center load; Pcr=π²EI/(KL)²"
+            ],
+            "answer": "Match the beam formula to the load and restraints. For indeterminate members add deformation compatibility. For ideal Euler buckling use the weak axis and effective length. δ_center=PL³/(48EI) for a simply supported beam and center load; Pcr=π²EI/(KL)²"
+          },
+          {
+            "id": "ce04-07-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection.",
+            "image": {
+              "path": "images/ce04-07.png",
+              "alt": "A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "δ_center=PL³/(48EI) for a simply supported beam and center load; Pcr=π²EI/(KL)²",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Match the beam formula to the load and restraints. For indeterminate members add deformation compatibility. For ideal Euler buckling use the weak axis and effective length."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "δ_center=PL³/(48EI) for a simply supported beam and center load; Pcr=π²EI/(KL)²"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Calculate 10,000×27/(48×2,000,000)."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "2.8125 mm downward"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A simply supported beam has P=10 kN, L=3 m, EI=2 MN·m². Find center deflection.",
+              "Choose the model — Match the beam formula to the load and restraints. For indeterminate members add deformation compatibility. For ideal Euler buckling use the weak axis and effective length.",
+              "Choose the relationship — δ_center=PL³/(48EI) for a simply supported beam and center load; Pcr=π²EI/(KL)²",
+              "Calculate — Calculate 10,000×27/(48×2,000,000).",
+              "Report the result — 2.8125 mm downward"
+            ],
+            "answer": "2.8125 mm downward"
+          },
+          {
+            "id": "ce04-07-q01",
+            "mode": "guided",
+            "prompt": "For the same setup and span, double EI. Find deflection.",
+            "hint": "δ_center=PL³/(48EI) for a simply supported beam and center load; Pcr=π²EI/(KL)²",
+            "solutionSteps": [
+              "At fixed span and load, deflection is inversely proportional to EI."
+            ],
+            "answer": "1.40625 mm downward",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "For the same setup and span, double EI. Find deflection."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "At fixed span and load, deflection is inversely proportional to EI."
+              },
+              {
+                "title": "Answer",
+                "explanation": "1.40625 mm downward"
+              }
+            ]
+          },
+          {
+            "id": "ce04-07-q02",
+            "mode": "independent",
+            "prompt": "What is the Euler load ratio when effective length doubles with fixed EI?",
+            "solutionSteps": [
+              "Euler load is inversely proportional to squared effective length."
+            ],
+            "answer": "The new load is one quarter.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "What is the Euler load ratio when effective length doubles with fixed EI?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Euler load is inversely proportional to squared effective length."
+              },
+              {
+                "title": "Answer",
+                "explanation": "The new load is one quarter."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    }
+  ]
+}

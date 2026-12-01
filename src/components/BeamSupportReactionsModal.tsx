@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -10,12 +10,18 @@ import {
 } from 'react-native';
 import { colors, typography, radii, spacing } from '../theme';
 import { BeamDiagram } from './BeamDiagram';
-import { CloseIcon, ChevronRightIcon, RefreshIcon, CheckIcon } from './Icons';
+import { CloseIcon, ChevronRightIcon, RefreshIcon, CheckIcon, PlayIcon } from './Icons';
+import { exportStudyHtml, exportStudyPdf } from '../utils/exportStudy';
+import { mockPrimers } from '../data/mock/courses';
+import { videoService } from '../services/videoService';
+import { YouTubePlayerModal } from './YouTubePlayerModal';
+import { VideoExplanation } from '../types';
 
 interface BeamSupportReactionsModalProps {
   visible: boolean;
+  initialMode?: StudyMode;
   onClose: () => void;
-  onNavigateToSolve?: () => void;
+  onNavigateToSolve?: (templateId?: string) => void;
 }
 
 const flashcards = [
@@ -41,15 +47,25 @@ type StudyMode = 'Read' | 'Worked example' | 'Flashcards';
 
 export const BeamSupportReactionsModal: React.FC<BeamSupportReactionsModalProps> = ({
   visible,
+  initialMode = 'Read',
   onClose,
   onNavigateToSolve,
 }) => {
-  const [mode, setMode] = useState<StudyMode>('Read');
+  const [mode, setMode] = useState<StudyMode>(initialMode);
   const [step, setStep] = useState(0);
   const [cardIndex, setCardIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [activeVideo, setActiveVideo] = useState<VideoExplanation | null>(null);
+
+  useEffect(() => {
+    if (visible) {
+      setMode(initialMode);
+    }
+  }, [visible, initialMode]);
 
   if (!visible) return null;
+
+  const curatedVideo = videoService.getVideoById('vid-beam-engineer4free');
 
   const currentCard = flashcards[cardIndex];
 
@@ -118,18 +134,69 @@ export const BeamSupportReactionsModal: React.FC<BeamSupportReactionsModalProps>
               />
             </View>
 
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              <TouchableOpacity
+                style={{
+                  flex: 1,
+                  backgroundColor: colors.pinkSoft,
+                  borderWidth: 1,
+                  borderColor: colors.pinkLine,
+                  borderRadius: radii.chip,
+                  paddingVertical: 8,
+                  alignItems: 'center',
+                }}
+                onPress={() => {
+                  const p = mockPrimers.find((x) => x.id === 'primer-beam-reactions');
+                  exportStudyPdf({
+                    title: 'Beam Support Reactions',
+                    courseName: 'Structural Theory',
+                    equations: ['Sigma M_A = 0', 'Sigma F_y = 0', 'Sigma F_x = 0'],
+                    bodyText: p?.body || '',
+                  });
+                }}
+              >
+                <Text style={{ fontSize: 12, fontFamily: typography.fontFamily.bold, color: colors.roseText }}>
+                  Export PDF
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={{
+                  flex: 1,
+                  backgroundColor: colors.pinkSoft,
+                  borderWidth: 1,
+                  borderColor: colors.pinkLine,
+                  borderRadius: radii.chip,
+                  paddingVertical: 8,
+                  alignItems: 'center',
+                }}
+                onPress={() => {
+                  const p = mockPrimers.find((x) => x.id === 'primer-beam-reactions');
+                  exportStudyHtml({
+                    title: 'Beam Support Reactions',
+                    courseName: 'Structural Theory',
+                    equations: ['Σ M_A = 0', 'Σ F_y = 0', 'Σ F_x = 0'],
+                    bodyText: p?.body || '',
+                  });
+                }}
+              >
+                <Text style={{ fontSize: 12, fontFamily: typography.fontFamily.bold, color: colors.roseText }}>
+                  Export HTML
+                </Text>
+              </TouchableOpacity>
+            </View>
+
             {/* Mode 1: Read */}
             {mode === 'Read' && (
               <View style={styles.contentCard}>
                 <Text style={styles.heading}>Pins, rollers, and moments</Text>
                 <Text style={styles.body}>
-                  A <Text style={styles.bold}>pin support</Text> can exert both horizontal and vertical forces ($A_x$ and $A_y$). It prevents translation in any direction while allowing rotation.
+                  A <Text style={styles.bold}>pin support</Text> can exert both horizontal and vertical forces (Ax and Ay). It prevents translation in any direction while allowing rotation.
                 </Text>
                 <Text style={styles.body}>
-                  A <Text style={styles.bold}>roller support</Text> on a horizontal surface exerts only a vertical force ($B_y$), perpendicular to the supporting plane.
+                  A <Text style={styles.bold}>roller support</Text> on a horizontal surface exerts only a vertical force (By), perpendicular to the supporting plane.
                 </Text>
                 <Text style={styles.body}>
-                  A <Text style={styles.bold}>moment</Text> equals the force times the perpendicular distance from the pivot to the force’s line of action ($M = F \cdot d$). In static equilibrium, the net force and net moment are zero:
+                  A <Text style={styles.bold}>moment</Text> equals the force times the perpendicular distance from the pivot to the force’s line of action (M = F · d). In static equilibrium, the net force and net moment are zero:
                 </Text>
 
                 <View style={styles.equationPillBox}>
@@ -141,9 +208,9 @@ export const BeamSupportReactionsModal: React.FC<BeamSupportReactionsModalProps>
             {/* Mode 2: Worked example */}
             {mode === 'Worked example' && (
               <View style={styles.contentCard}>
-                <Text style={styles.heading}>Find the support reactions</Text>
+                <Text style={styles.heading}>Stage 1 · Worked Example (6 m Beam, 12 kN at 2 m)</Text>
                 <Text style={styles.scenarioSummary}>
-                  Given: 6 m simple span beam with a 12 kN point load acting at 2 m from pin A. Find reactions $A_x, A_y$, and $B_y$.
+                  Given: 6 m simple span beam with a 12 kN point load acting at 2 m from pin A. Find reactions Ax, Ay, and By.
                 </Text>
 
                 {step === 0 && (
@@ -158,12 +225,12 @@ export const BeamSupportReactionsModal: React.FC<BeamSupportReactionsModalProps>
                   <View style={styles.stepBox}>
                     <Text style={styles.stepTitle}>1. Draw Free-Body Diagram (FBD)</Text>
                     <Text style={styles.body}>
-                      Include reactions $A_x$ (horizontal), $A_y$ (vertical upward), and $B_y$ (vertical upward).
+                      Include reactions Ax (horizontal), Ay (vertical upward), and By (vertical upward).
                     </Text>
                     <View style={styles.qnaBox}>
                       <Text style={styles.qText}>Which pivot eliminates both pin reactions? Why?</Text>
                       <Text style={styles.aText}>
-                        Take moments about A. Both $A_x$ and $A_y$ pass directly through point A, giving them zero moment arm ($d = 0$).
+                        Take moments about A. Both Ax and Ay pass directly through point A, giving them zero moment arm (d = 0).
                       </Text>
                     </View>
                   </View>
@@ -177,14 +244,14 @@ export const BeamSupportReactionsModal: React.FC<BeamSupportReactionsModalProps>
                     </Text>
                     <View style={styles.mathBlock}>
                       <Text style={styles.mathLine}>Σ M_A = 0</Text>
-                      <Text style={styles.mathLine}>(B_y × 6 m) − (12 kN × 2 m) = 0</Text>
-                      <Text style={styles.mathLine}>6 B_y = 24 kN·m</Text>
-                      <Text style={[styles.mathLine, styles.mathResult]}>B_y = 4.0 kN (upward)</Text>
+                      <Text style={styles.mathLine}>(By × 6 m) − (12 kN × 2 m) = 0</Text>
+                      <Text style={styles.mathLine}>6 By = 24 kN·m</Text>
+                      <Text style={[styles.mathLine, styles.mathResult]}>By = 4.0 kN (upward)</Text>
                     </View>
                     <View style={styles.qnaBox}>
                       <Text style={styles.qText}>Now that you know By, which equilibrium equations give Ay and Ax?</Text>
                       <Text style={styles.aText}>
-                        Vertical equilibrium ($\Sigma F_y = 0$) gives $A_y$. Horizontal equilibrium ($\Sigma F_x = 0$) gives $A_x$.
+                        Vertical equilibrium (ΣFy = 0) gives Ay. Horizontal equilibrium (ΣFx = 0) gives Ax.
                       </Text>
                     </View>
                   </View>
@@ -253,6 +320,29 @@ export const BeamSupportReactionsModal: React.FC<BeamSupportReactionsModalProps>
               </View>
             )}
 
+            {/* Optional Curated Video Explanation */}
+            {curatedVideo && (
+              <TouchableOpacity
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 8,
+                  backgroundColor: colors.pinkSoft,
+                  borderWidth: 1,
+                  borderColor: colors.pinkLine,
+                  borderRadius: radii.chip,
+                  paddingHorizontal: 14,
+                  paddingVertical: 10,
+                }}
+                onPress={() => setActiveVideo(curatedVideo)}
+              >
+                <PlayIcon color={colors.roseText} size={16} />
+                <Text style={{ flex: 1, fontSize: 12.5, fontFamily: typography.fontFamily.bold, color: colors.roseText }}>
+                  Watch video explanation · {curatedVideo.creator} (requires internet)
+                </Text>
+              </TouchableOpacity>
+            )}
+
             {/* Bottom Primary CTA to Practice & Solve */}
             {onNavigateToSolve && (
               <TouchableOpacity
@@ -260,11 +350,11 @@ export const BeamSupportReactionsModal: React.FC<BeamSupportReactionsModalProps>
                 activeOpacity={0.85}
                 onPress={() => {
                   onClose();
-                  onNavigateToSolve();
+                  onNavigateToSolve('beam_reactions_completion');
                 }}
               >
                 <Text style={styles.practiceCtaText}>
-                  Practice Reaction Problems in Solver
+                  Next · Complete the Solution (Stage 2)
                 </Text>
                 <ChevronRightIcon color="#FFFFFF" size={16} />
               </TouchableOpacity>
@@ -272,6 +362,24 @@ export const BeamSupportReactionsModal: React.FC<BeamSupportReactionsModalProps>
           </ScrollView>
         </View>
       </View>
+
+      <YouTubePlayerModal
+        visible={Boolean(activeVideo)}
+        video={activeVideo}
+        initialStartSeconds={0}
+        linkedProblemId="beam_reactions_guided"
+        returnActionLabel="Return to worked example"
+        onClose={() => setActiveVideo(null)}
+        onTryItYourself={
+          onNavigateToSolve
+            ? () => {
+                setActiveVideo(null);
+                onClose();
+                onNavigateToSolve('beam_reactions_guided');
+              }
+            : undefined
+        }
+      />
     </Modal>
   );
 };
@@ -332,12 +440,12 @@ const styles = StyleSheet.create({
     borderColor: colors.pinkLine,
   },
   clusterBadgeText: {
-    fontSize: 10,
+    fontSize: 12,
     fontFamily: typography.fontFamily.bold,
     color: colors.roseText,
   },
   metaSubject: {
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: typography.fontFamily.medium,
     color: colors.muted,
   },
@@ -371,7 +479,7 @@ const styles = StyleSheet.create({
     borderColor: colors.rose,
   },
   modeTabText: {
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: typography.fontFamily.medium,
     color: colors.muted,
   },
@@ -380,6 +488,9 @@ const styles = StyleSheet.create({
     fontFamily: typography.fontFamily.bold,
   },
   scrollContent: {
+    width: '100%',
+    maxWidth: 1120,
+    alignSelf: 'center',
     gap: 12,
     paddingBottom: 24,
   },
@@ -430,7 +541,7 @@ const styles = StyleSheet.create({
     color: colors.roseText,
   },
   scenarioSummary: {
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: typography.fontFamily.regular,
     color: colors.muted,
     lineHeight: 17,
@@ -464,12 +575,12 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   qText: {
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: typography.fontFamily.bold,
     color: colors.ink,
   },
   aText: {
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: typography.fontFamily.regular,
     color: colors.muted,
     lineHeight: 17,
@@ -483,7 +594,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   mathLine: {
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: typography.fontFamily.monoMedium,
     color: colors.ink,
   },
@@ -510,7 +621,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cardCounter: {
-    fontSize: 11,
+    fontSize: 13,
     fontFamily: typography.fontFamily.bold,
     color: colors.muted,
   },
@@ -553,7 +664,7 @@ const styles = StyleSheet.create({
   },
   flashcardActionText: {
     color: '#FFFFFF',
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: typography.fontFamily.bold,
   },
   practiceCtaBtn: {

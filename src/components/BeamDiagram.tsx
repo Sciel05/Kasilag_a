@@ -29,13 +29,15 @@ export const BeamDiagram: React.FC<BeamDiagramProps> = ({
   const renderReactions = reactions || showAy || showBy || showAx;
 
   return (
-    <View style={styles.container}>
+    <View
+      style={styles.container}
+      accessible
+      accessibilityLabel={`Six metre beam with pin A and roller B. A downward ${load} kilonewton load is ${distance} metres from A.`}
+    >
       <Svg
         width={width}
         height={height}
         viewBox="0 0 320 154"
-        accessible
-        accessibilityLabel={`Six metre beam with pin A and roller B. A downward ${load} kilonewton load is ${distance} metres from A.`}
       >
         {/* Main beam horizontal member */}
         <Line x1={40} y1={72} x2={280} y2={72} stroke={colors.ink} strokeWidth={5} />

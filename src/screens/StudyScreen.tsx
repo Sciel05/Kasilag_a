@@ -1,58 +1,78 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  TextInput,
-  ActivityIndicator,
+  Linking,
   Modal,
-  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { TabScreenProps } from '../navigation/types';
-import { colors, typography, radii, spacing } from '../theme';
+import { colors, typography } from '../theme';
 import {
-  SearchIcon,
-  PlusIcon,
-  ChevronRightIcon,
-  RefreshIcon,
-  PinIcon,
-  FileTextIcon,
-  LinkIcon,
-  CameraIcon,
   CardsIcon,
-  BookOpenIcon,
+  ClockIcon,
   CloseIcon,
-  MoreVerticalIcon,
+  EditIcon,
+  FilterIcon,
+  PinIcon,
+  PlusIcon,
+  SearchIcon,
 } from '../components/Icons';
 import { useCourses } from '../hooks/useCourses';
-import { progressService } from '../services/progressService';
-import { Course, Primer, Source, Cluster, SourceKind } from '../types';
-import { PrimerReaderModal } from '../components/PrimerReaderModal';
-import { BeamSupportReactionsModal } from '../components/BeamSupportReactionsModal';
+import { courseService } from '../services/courseService';
+import { curriculumService } from '../services/curriculumService';
+import { practiceService } from '../services/practiceService';
+import { PomodoroState, studySessionService } from '../services/studySessionService';
+import { Cluster, Course, CurriculumLesson, Formula, Primer, Source } from '../types';
 import { StudyAddSheetModal } from '../components/StudyAddSheetModal';
 import { NewCourseModal } from '../components/NewCourseModal';
 import { CourseChaptersModal } from '../components/CourseChaptersModal';
+import { PomodoroModal } from '../components/PomodoroModal';
+import { StudyFlashcardsModal } from '../components/StudyFlashcardsModal';
+import { NoteToFlashcardModal } from '../components/NoteToFlashcardModal';
+import { FileRow } from '../components/FileRow';
+import { FileActionSheetModal } from '../components/FileActionSheetModal';
+import { SourceReaderModal } from '../components/SourceReaderModal';
+import { PrimerReaderModal } from '../components/PrimerReaderModal';
+import { BeamSupportReactionsModal } from '../components/BeamSupportReactionsModal';
+import { FormulaDetailModal } from '../components/FormulaDetailModal';
+import { CurriculumLessonModal } from '../components/CurriculumLessonModal';
+import { formatSecondsToTimer } from '../utils/date';
+import {
+  downloadOriginalUploadedSource,
+  exportStudyHtml,
+  exportStudyPdf,
+} from '../utils/exportStudy';
+
+const SEMESTERS = ['1st Semester', '2nd Semester', 'Summer Term'];
 
 export const StudyScreen: React.FC<TabScreenProps<'Study'>> = ({ navigation }) => {
   const insets = useSafeAreaInsets();
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedSemester, setSelectedSemester] = useState<string>('ALL');
+  const [selectedClassId, setSelectedClassId] = useState<string>('ALL');
+  const [selectedFileType, setSelectedFileType] = useState<string>('ALL');
+  const [selectedTag, setSelectedTag] = useState<string>('ALL');
+  const [showFiltersSheet, setShowFiltersSheet] = useState<boolean>(false);
+
+  const [showAllPinned, setShowAllPinned] = useState<boolean>(false);
+  const [showAllRecent, setShowAllRecent] = useState<boolean>(false);
 
   const {
     programs,
     courses,
     cluster,
     setCluster,
-    primers,
     pinnedSources,
     recentSources,
-    retentionStats,
-    loading,
     addProgram,
     deleteProgram,
     addSubject,
+    updateSubject,
     renameSubject,
     deleteSubject,
     addChapter,
@@ -60,611 +80,824 @@ export const StudyScreen: React.FC<TabScreenProps<'Study'>> = ({ navigation }) =
     deleteChapter,
     reorderChapters,
     togglePinSource,
-    renameSource,
-    moveSource,
-    deleteSource,
-    reorderChapterSources,
     addSource,
   } = useCourses(undefined, 'All');
 
+  // Compact Pomodoro indicator state
+  const [pomo, setPomo] = useState<PomodoroState>(() =>
+    studySessionService.getPomodoroState()
+  );
+
+  useEffect(() => {
+    const sync = () => setPomo(studySessionService.getPomodoroState());
+    const unsub = studySessionService.subscribe(sync);
+    return () => unsub();
+  }, []);
+
+  useEffect(() => {
+    if (pomo.status !== 'running') return;
+    const id = setInterval(() => {
+      const latest = studySessionService.getPomodoroState();
+      if (latest.remainingSeconds <= 0) {
+        const res = studySessionService.completeCurrentPhase(true);
+        setPomo(res.state);
+      } else {
+        setPomo(latest);
+      }
+    }, 1000);
+    return () => clearInterval(id);
+  }, [pomo.status]);
+
   // Modals state
-  const [activePrimer, setActivePrimer] = useState<Primer | null>(null);
   const [activeCourseFolder, setActiveCourseFolder] = useState<Course | null>(null);
   const [showAddSheet, setShowAddSheet] = useState(false);
   const [showNewCourseModal, setShowNewCourseModal] = useState(false);
-  const [showAllPrimersModal, setShowAllPrimersModal] = useState(false);
-  const [activePinnedFilePreview, setActivePinnedFilePreview] = useState<Source | null>(null);
-  const [showBeamModal, setShowBeamModal] = useState(false);
+  const [showPomodoroModal, setShowPomodoroModal] = useState(false);
+  const [showFlashcardsModal, setShowFlashcardsModal] = useState(false);
+  const [flashcardsCourseId, setFlashcardsCourseId] = useState<string | undefined>(undefined);
+  const [flashcardsInitialTab, setFlashcardsInitialTab] = useState<'review' | 'generate'>('review');
 
-  // Available clusters: only clusters used by at least one subject, plus 'All'
+  // File actions & readers
+  const [actionSource, setActionSource] = useState<Source | null>(null);
+  const [activePreviewSource, setActivePreviewSource] = useState<Source | null>(null);
+  const [previewActionNotice, setPreviewActionNotice] = useState<string | null>(null);
+  const [activePrimer, setActivePrimer] = useState<Primer | null>(null);
+  const [activeFormula, setActiveFormula] = useState<Formula | null>(null);
+  const [showBeamModal, setShowBeamModal] = useState(false);
+  const [activeCurriculumLesson, setActiveCurriculumLesson] = useState<{
+    course: ReturnType<typeof curriculumService.getCourseByAppCourseId>;
+    lesson: CurriculumLesson;
+  } | null>(null);
+  const [noteCardDraft, setNoteCardDraft] = useState<{
+    courseId: string;
+    cluster: Cluster;
+    front: string;
+    back: string;
+  } | null>(null);
+
+  // Quick class name + semester edit modal directly from folder grid
+  const [editingCourse, setEditingCourse] = useState<Course | null>(null);
+  const [editClassName, setEditClassName] = useState('');
+  const [editClassSemester, setEditClassSemester] = useState('1st Semester');
+
+  const allCourses = courseService.getCoursesSync();
+  const allSources = courseService.getAllSourcesSync();
+
   const availableClusters = useMemo(() => {
     const used = new Set<string>();
-    courses.forEach((c) => {
+    allCourses.forEach((c) => {
       if (c.cluster) used.add(c.cluster);
     });
-    // Keep a consistent order: PSAD, HGE, MSTE, Other if present
     const standardOrder: Cluster[] = ['PSAD', 'HGE', 'MSTE', 'Other'];
-    const sortedUsed = standardOrder.filter((cl) => used.has(cl));
-    return ['All', ...sortedUsed];
-  }, [courses]);
+    return ['All', ...standardOrder.filter((cl) => used.has(cl))];
+  }, [allCourses]);
 
-  // Search filtering across courses, primers, sources by title/label
-  const isSearching = searchQuery.trim().length > 0;
-  const searchResults = useMemo(() => {
-    if (!isSearching) return null;
-    const q = searchQuery.trim().toLowerCase();
+  const availableSemesters = useMemo(() => {
+    const sems = new Set<string>();
+    allCourses.forEach((c) => {
+      sems.add(c.semester || '1st Semester');
+    });
+    return Array.from(sems);
+  }, [allCourses]);
 
-    const matchingCourses = courses.filter((c) =>
-      c.name.toLowerCase().includes(q) || (c.cluster && c.cluster.toLowerCase().includes(q))
-    );
-    const matchingPrimers = primers.filter((p) =>
-      p.title.toLowerCase().includes(q) || p.summary.toLowerCase().includes(q)
-    );
-    const matchingSources = recentSources.filter((s) =>
-      s.title.toLowerCase().includes(q)
-    );
+  const availableFileTypes = useMemo(() => {
+    const exts = new Set<string>();
+    allSources.forEach((s) => {
+      exts.add((s.fileExt || s.kind).toUpperCase());
+    });
+    return Array.from(exts).sort();
+  }, [allSources]);
 
-    const totalMatches =
-      matchingCourses.length +
-      matchingPrimers.length +
-      matchingSources.length;
+  const availableTags = useMemo(() => {
+    const tags = new Set<string>();
+    allSources.forEach((s) => {
+      (s.tags || []).forEach((t) => tags.add(t));
+    });
+    return Array.from(tags).sort();
+  }, [allSources]);
 
-    return {
-      courses: matchingCourses,
-      primers: matchingPrimers,
-      sources: matchingSources,
-      totalMatches,
-    };
-  }, [isSearching, searchQuery, courses, primers, recentSources]);
+  const activeExtraFilterCount =
+    (selectedSemester !== 'ALL' ? 1 : 0) +
+    (selectedClassId !== 'ALL' ? 1 : 0) +
+    (selectedFileType !== 'ALL' ? 1 : 0) +
+    (selectedTag !== 'ALL' ? 1 : 0);
 
-  // Render file icon helper
-  const renderSourceIcon = (kind: SourceKind, fileExt?: string) => {
-    switch (kind) {
-      case 'pdf':
-        return <FileTextIcon color="#DC2626" size={18} />;
-      case 'file':
-        if (fileExt?.toUpperCase() === 'PPTX' || fileExt?.toUpperCase() === 'PPT') {
-          return <FileTextIcon color="#EA580C" size={18} />;
-        }
-        if (fileExt?.toUpperCase() === 'XLSX' || fileExt?.toUpperCase() === 'XLS') {
-          return <FileTextIcon color="#16A34A" size={18} />;
-        }
-        return <FileTextIcon color={colors.blue} size={18} />;
-      case 'note':
-        return <FileTextIcon color="#7C3AED" size={18} />;
-      case 'link':
-        return <LinkIcon color={colors.roseText} size={18} />;
-      case 'photo':
-        return <CameraIcon color="#0D9488" size={18} />;
-      default:
-        return <FileTextIcon color={colors.muted} size={18} />;
+  const getCourseName = (courseId: string) =>
+    allCourses.find((c) => c.id === courseId)?.name || 'General';
+
+  const getCourseCluster = (courseId: string) =>
+    allCourses.find((c) => c.id === courseId)?.cluster;
+
+  const getCourseSemester = (courseId: string) =>
+    allCourses.find((c) => c.id === courseId)?.semester || '1st Semester';
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const matchesSourceFilters = (src: Source) => {
+    if (selectedClassId !== 'ALL' && src.courseId !== selectedClassId) return false;
+    if (selectedSemester !== 'ALL' && getCourseSemester(src.courseId) !== selectedSemester) {
+      return false;
     }
+    const ext = (src.fileExt || src.kind).toUpperCase();
+    if (selectedFileType !== 'ALL' && ext !== selectedFileType) return false;
+    if (selectedTag !== 'ALL' && !(src.tags || []).includes(selectedTag)) return false;
+
+    if (normalizedQuery) {
+      const courseName = getCourseName(src.courseId).toLowerCase();
+      const tagStr = (src.tags || []).join(' ').toLowerCase();
+      const hit =
+        src.title.toLowerCase().includes(normalizedQuery) ||
+        courseName.includes(normalizedQuery) ||
+        tagStr.includes(normalizedQuery) ||
+        (src.noteBody || '').toLowerCase().includes(normalizedQuery);
+      if (!hit) return false;
+    }
+    return true;
   };
 
-  const getCourseName = (courseId: string) => {
-    return courses.find((c) => c.id === courseId)?.name || 'General';
-  };
+  const filteredCourses = useMemo(() => {
+    return courses.filter((c) => {
+      if (selectedSemester !== 'ALL' && (c.semester || '1st Semester') !== selectedSemester) {
+        return false;
+      }
+      if (selectedClassId !== 'ALL' && c.id !== selectedClassId) {
+        return false;
+      }
+      const chs = courseService.getChaptersByCourseSync(c.id);
+      const unsorted = courseService.getUnsortedSourcesSync(c.id);
+      const courseSources = [...chs.flatMap((ch) => ch.sources), ...unsorted];
 
-  const getCourseCluster = (courseId: string) => {
-    return courses.find((c) => c.id === courseId)?.cluster;
+      if (selectedFileType !== 'ALL') {
+        const hasType = courseSources.some(
+          (s) => (s.fileExt || s.kind).toUpperCase() === selectedFileType
+        );
+        if (!hasType) return false;
+      }
+      if (selectedTag !== 'ALL') {
+        const hasTag = courseSources.some((s) => (s.tags || []).includes(selectedTag));
+        if (!hasTag) return false;
+      }
+      if (normalizedQuery) {
+        const nameHit =
+          c.name.toLowerCase().includes(normalizedQuery) ||
+          (c.cluster || '').toLowerCase().includes(normalizedQuery) ||
+          (c.semester || '').toLowerCase().includes(normalizedQuery);
+        const chapterHit = chs.some(
+          (ch) =>
+            ch.name.toLowerCase().includes(normalizedQuery) ||
+            ch.sources.some(
+              (s) =>
+                s.title.toLowerCase().includes(normalizedQuery) ||
+                (s.tags || []).some((t) => t.toLowerCase().includes(normalizedQuery))
+            )
+        );
+        if (!nameHit && !chapterHit) return false;
+      }
+      return true;
+    });
+  }, [courses, selectedSemester, selectedClassId, selectedFileType, selectedTag, normalizedQuery]);
+
+  const coursesBySemester = useMemo(() => {
+    const groups: Record<string, Course[]> = {};
+    filteredCourses.forEach((c) => {
+      const sem = c.semester || '1st Semester';
+      if (!groups[sem]) groups[sem] = [];
+      groups[sem].push(c);
+    });
+    return Object.entries(groups);
+  }, [filteredCourses]);
+
+  const filteredPinnedSources = useMemo(
+    () => pinnedSources.filter(matchesSourceFilters),
+    [pinnedSources, selectedClassId, selectedSemester, selectedFileType, selectedTag, normalizedQuery, courses]
+  );
+
+  // Exclude pinned files from Recently Added so there are no duplicate shortcuts
+  const filteredRecentNonPinned = useMemo(
+    () => recentSources.filter((s) => !s.pinned && matchesSourceFilters(s)),
+    [recentSources, selectedClassId, selectedSemester, selectedFileType, selectedTag, normalizedQuery, courses]
+  );
+
+  const visiblePinnedSources = showAllPinned
+    ? filteredPinnedSources
+    : filteredPinnedSources.slice(0, 3);
+
+  const visibleRecentSources = showAllRecent
+    ? filteredRecentNonPinned
+    : filteredRecentNonPinned.slice(0, 5);
+
+  const openSourceItem = async (src: Source) => {
+    if (src.id === 'src-str-pinned-beam' || src.companions?.primerId === 'primer-beam-reactions') {
+      setShowBeamModal(true);
+      return;
+    }
+    if (src.companions?.primerId) {
+      const primer = await courseService.getPrimerById(src.companions.primerId);
+      if (primer) {
+        setActivePrimer(primer);
+        return;
+      }
+    }
+    if (src.companions?.formulaId) {
+      const formula = courseService
+        .getFormulasSync(src.courseId)
+        .find((f) => f.id === src.companions?.formulaId);
+      if (formula) {
+        setActiveFormula(formula);
+        return;
+      }
+    }
+    if (src.companions?.lessonId) {
+      const hit = curriculumService.getLessonById(src.companions.lessonId);
+      if (hit) {
+        setActiveCurriculumLesson({ course: hit.course, lesson: hit.lesson });
+        return;
+      }
+    }
+    setPreviewActionNotice(null);
+    setActivePreviewSource(src);
   };
 
   const handleCreateNewFolder = async (data: {
     name: string;
     programId: string;
+    semester?: string;
     cluster?: Cluster;
   }) => {
     const created = await addSubject(data);
-    // On create: navigate straight into the new folder's chapter view!
     setActiveCourseFolder(created);
     return created;
   };
 
+  const handleSaveCourseQuickEdit = async () => {
+    if (!editingCourse || !editClassName.trim()) return;
+    await updateSubject(editingCourse.id, {
+      name: editClassName.trim(),
+      semester: editClassSemester.trim() || '1st Semester',
+    });
+    setEditingCourse(null);
+  };
+
+  const clearAllFilters = () => {
+    setCluster('All');
+    setSelectedSemester('ALL');
+    setSelectedClassId('ALL');
+    setSelectedFileType('ALL');
+    setSelectedTag('ALL');
+  };
+
+  const pomoIsActive = pomo.status === 'running' || pomo.status === 'paused';
+
   return (
-    <View style={[styles.container, { paddingTop: insets.top + 12 }]}>
+    <View style={[styles.root, { paddingTop: Math.max(10, insets.top + 6) }]}>
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        style={styles.scrollView}
+        contentContainerStyle={[
+          styles.scrollContent,
+          { paddingBottom: Math.max(24, insets.bottom + 18) },
+        ]}
         showsVerticalScrollIndicator={false}
       >
-        {/* 1. Header with Title and round "+" Button */}
-        <View style={styles.header}>
-          <View style={styles.headerTitleWrap}>
-            <Text style={styles.headerTitle}>Study</Text>
-            <Text style={styles.headerSub}>Sources, materials, and course folders</Text>
+        <View style={styles.constrainedContainer}>
+          {/* 1. COMPACT HEADER: Study, Add, Pomodoro, and Flashcards */}
+          <View style={styles.header}>
+            <View style={styles.headerTitleWrap}>
+              <Text style={styles.headerTitle}>Study</Text>
+              <Text style={styles.headerSub} numberOfLines={1}>
+                Courses, notes &amp; tools
+              </Text>
+            </View>
+
+            <View style={styles.headerActions}>
+              <Pressable
+                style={[styles.headerPillBtn, pomoIsActive && styles.headerPillBtnActive]}
+                onPress={() => setShowPomodoroModal(true)}
+                accessibilityRole="button"
+                accessibilityLabel="Open Pomodoro timer"
+              >
+                <ClockIcon color={pomoIsActive ? '#FFFFFF' : colors.roseText} size={15} />
+                <Text
+                  style={[
+                    styles.headerPillText,
+                    pomoIsActive && {
+                      color: '#FFFFFF',
+                      fontFamily: typography.fontFamily.monoMedium,
+                    },
+                  ]}
+                >
+                  {pomoIsActive ? formatSecondsToTimer(pomo.remainingSeconds) : 'Timer'}
+                </Text>
+              </Pressable>
+
+              <Pressable
+                style={styles.headerPillBtn}
+                onPress={() => {
+                  setFlashcardsCourseId(undefined);
+                  setFlashcardsInitialTab('review');
+                  setShowFlashcardsModal(true);
+                }}
+                accessibilityRole="button"
+                accessibilityLabel="Open Flashcards"
+              >
+                <CardsIcon color={colors.roseText} size={15} />
+                <Text style={styles.headerPillText}>Cards</Text>
+              </Pressable>
+
+              <Pressable
+                style={styles.headerAddBtn}
+                onPress={() => setShowAddSheet(true)}
+                accessibilityRole="button"
+                accessibilityLabel="Add study material"
+              >
+                <PlusIcon color="#FFFFFF" size={20} strokeWidth={2.5} />
+              </Pressable>
+            </View>
           </View>
-          <TouchableOpacity
-            style={styles.addRoundBtn}
-            activeOpacity={0.8}
-            onPress={() => setShowAddSheet(true)}
-            accessibilityLabel="Add study material"
-          >
-            <PlusIcon color="#FFFFFF" size={20} strokeWidth={2.8} />
-          </TouchableOpacity>
-        </View>
 
-        {/* 2. Search Bar */}
-        <View style={styles.searchBar}>
-          <SearchIcon color={colors.muted} size={18} />
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Search concepts, files, or course folders…"
-            placeholderTextColor={colors.muted}
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            clearButtonMode="while-editing"
-          />
-          {searchQuery.length > 0 && (
-            <TouchableOpacity onPress={() => setSearchQuery('')}>
-              <CloseIcon color={colors.muted} size={16} />
-            </TouchableOpacity>
-          )}
-        </View>
-
-        {/* ================= SEARCH RESULTS VIEW ================= */}
-        {isSearching && searchResults ? (
+          {/* 2. SEARCH AND FILTERS */}
           <View style={styles.searchSection}>
-            <Text style={styles.searchCountText}>
-              Found {searchResults.totalMatches} result{searchResults.totalMatches === 1 ? '' : 's'} for "{searchQuery}"
-            </Text>
+            <View style={styles.searchBox}>
+              <SearchIcon color={colors.muted} size={17} />
+              <TextInput
+                style={styles.searchInput}
+                placeholder="Search classes, chapters, files, tags..."
+                placeholderTextColor={colors.muted}
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+              />
+              {searchQuery.length > 0 && (
+                <Pressable
+                  style={styles.searchClearBtn}
+                  onPress={() => setSearchQuery('')}
+                  accessibilityLabel="Clear search"
+                >
+                  <CloseIcon color={colors.muted} size={14} />
+                </Pressable>
+              )}
+            </View>
 
-            {/* Matching Courses */}
-            {searchResults.courses.length > 0 && (
-              <View style={styles.searchGroup}>
-                <Text style={styles.searchGroupTitle}>Course Folders</Text>
-                {searchResults.courses.map((c) => (
-                  <TouchableOpacity
-                    key={c.id}
-                    style={styles.searchResultItem}
-                    onPress={() => {
-                      setActiveCourseFolder(c);
-                      setSearchQuery('');
-                    }}
-                  >
-                    <View style={styles.folderMiniIcon}>
-                      <BookOpenIcon color={colors.roseText} size={16} />
-                    </View>
-                    <View style={{ flex: 1 }}>
-                      <Text style={styles.searchResultTitle}>{c.name}</Text>
-                      <Text style={styles.searchResultSub}>
-                        {c.cluster ? `${c.cluster} · ` : ''}{c.chaptersCount || 0} chapters · {c.sourcesCount || 0} files
-                      </Text>
-                    </View>
-                    <ChevronRightIcon color={colors.muted} size={16} />
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-
-            {/* Matching Primers */}
-            {searchResults.primers.length > 0 && (
-              <View style={styles.searchGroup}>
-                <Text style={styles.searchGroupTitle}>High-Yield Primers</Text>
-                {searchResults.primers.map((p) => (
-                  <TouchableOpacity
-                    key={p.id}
-                    style={styles.searchResultItem}
-                    onPress={() => {
-                      setActivePrimer(p);
-                      setSearchQuery('');
-                    }}
-                  >
-                    <View style={styles.primerMiniIcon}>
-                      <BookOpenIcon color="#0D9488" size={16} />
-                    </View>
-                    <View style={{ flex: 1 }}>
-                      <Text style={styles.searchResultTitle}>{p.title}</Text>
-                      <Text style={styles.searchResultSub} numberOfLines={1}>
-                        {p.readMinutes} min read · {p.summary}
-                      </Text>
-                    </View>
-                    <ChevronRightIcon color={colors.muted} size={16} />
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-
-            {/* Matching Sources / Files */}
-            {searchResults.sources.length > 0 && (
-              <View style={styles.searchGroup}>
-                <Text style={styles.searchGroupTitle}>Files & Notes</Text>
-                {searchResults.sources.map((s) => (
-                  <TouchableOpacity
-                    key={s.id}
-                    style={styles.searchResultItem}
-                    onPress={() => {
-                      setActivePinnedFilePreview(s);
-                      setSearchQuery('');
-                    }}
-                  >
-                    <View style={styles.sourceMiniIcon}>
-                      {renderSourceIcon(s.kind, s.fileExt)}
-                    </View>
-                    <View style={{ flex: 1 }}>
-                      <Text style={styles.searchResultTitle}>{s.title}</Text>
-                      <Text style={styles.searchResultSub}>
-                        {getCourseName(s.courseId)} · {s.createdAt}
-                      </Text>
-                    </View>
-                    <ChevronRightIcon color={colors.muted} size={16} />
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-
-            {searchResults.totalMatches === 0 && (
-              <View style={styles.noResultsBox}>
-                <Text style={styles.noResultsText}>No materials found matching "{searchQuery}"</Text>
-              </View>
-            )}
-          </View>
-        ) : (
-          /* ================= STANDARD STUDY CONTENT ================= */
-          <>
-            {/* 3. Cluster Filter Pills */}
-            <View style={styles.clusterPillsWrap}>
+            <View style={styles.filterBarRow}>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={styles.clusterPillsScroll}
+                style={{ flex: 1 }}
               >
                 {availableClusters.map((cl) => {
-                  const isSelected = cl === cluster;
+                  const active = cluster === cl;
                   return (
-                    <TouchableOpacity
+                    <Pressable
                       key={cl}
-                      style={[
-                        styles.clusterPill,
-                        isSelected && styles.clusterPillSelected,
-                      ]}
+                      style={[styles.clusterPill, active && styles.clusterPillActive]}
                       onPress={() => setCluster(cl)}
-                      activeOpacity={0.75}
                     >
                       <Text
-                        style={[
-                          styles.clusterPillText,
-                          isSelected && styles.clusterPillTextSelected,
-                        ]}
+                        style={[styles.clusterPillText, active && styles.clusterPillTextActive]}
                       >
                         {cl}
                       </Text>
-                    </TouchableOpacity>
+                    </Pressable>
                   );
                 })}
               </ScrollView>
-            </View>
 
-            {/* 4. Retention Banner (compact, one card) */}
-            <View style={styles.retentionBanner}>
-              <View style={styles.retentionLeft}>
-                <View style={styles.retentionHeaderRow}>
-                  <View style={styles.cardsDueBadge}>
-                    <Text style={styles.cardsDueBadgeText}>
-                      {retentionStats.totalDue} cards due today
-                    </Text>
-                  </View>
-                </View>
-                {/* Per-cluster counts */}
-                <View style={styles.retentionClusterRow}>
-                  {Object.entries(retentionStats.clusterCounts).map(([cl, count]) => (
-                    <Text key={cl} style={styles.retentionClusterText}>
-                      <Text style={{ fontFamily: typography.fontFamily.bold }}>{count}</Text> {cl}
-                    </Text>
-                  ))}
-                </View>
-              </View>
-
-              <TouchableOpacity
-                style={styles.reviewBtn}
-                activeOpacity={0.85}
-                onPress={() => {
-                  navigation.navigate('Practice');
-                }}
+              <Pressable
+                style={[
+                  styles.filterTriggerBtn,
+                  activeExtraFilterCount > 0 && styles.filterTriggerBtnActive,
+                ]}
+                onPress={() => setShowFiltersSheet(true)}
+                accessibilityRole="button"
+                accessibilityLabel="More filters"
               >
-                <RefreshIcon color="#FFFFFF" size={13} strokeWidth={2.5} />
-                <Text style={styles.reviewBtnText}>Review (~5 min)</Text>
-              </TouchableOpacity>
-            </View>
-
-            {/* 5. High-Yield Primers */}
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>High-Yield Primers</Text>
-              <TouchableOpacity onPress={() => setShowAllPrimersModal(true)}>
-                <Text style={styles.sectionLink}>Browse all</Text>
-              </TouchableOpacity>
-            </View>
-
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.primersScroll}
-            >
-              {primers.map((primer) => {
-                const primerCluster = getCourseCluster(primer.courseId);
-                return (
-                  <TouchableOpacity
-                    key={primer.id}
-                    style={styles.primerCard}
-                    activeOpacity={0.8}
-                    onPress={() => {
-                      if (primer.id === 'primer-beam-reactions' || primer.title.includes('Beam Support Reactions')) {
-                        setShowBeamModal(true);
-                      } else {
-                        setActivePrimer(primer);
-                      }
-                    }}
-                  >
-                    <View style={styles.primerCardHeader}>
-                      {primerCluster && (
-                        <View style={styles.clusterBadge}>
-                          <Text style={styles.clusterBadgeText}>{primerCluster}</Text>
-                        </View>
-                      )}
-                      <Text style={styles.readTimeText}>{primer.readMinutes} min read</Text>
-                    </View>
-                    <Text style={styles.primerCardTitle} numberOfLines={2}>
-                      {primer.title}
-                    </Text>
-                    <Text style={styles.primerCardSummary} numberOfLines={2}>
-                      {primer.summary}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </ScrollView>
-
-            {/* 6. Pinned Files Strip */}
-            <View style={styles.sectionHeader}>
-              <View style={styles.sectionTitleWithIcon}>
-                <PinIcon color={colors.roseText} size={15} filled />
-                <Text style={styles.sectionTitle}>Pinned Files</Text>
-              </View>
-              <Text style={styles.sectionSubCount}>
-                {pinnedSources.length} pinned
-              </Text>
-            </View>
-
-            {pinnedSources.length === 0 ? (
-              <View style={styles.emptyPinnedBox}>
-                <Text style={styles.emptyPinnedText}>
-                  No pinned files yet. Tap "..." on any worksheet, PPT, PDF, or note to pin it here.
+                <FilterIcon
+                  color={activeExtraFilterCount > 0 ? '#FFFFFF' : colors.roseText}
+                  size={15}
+                />
+                <Text
+                  style={[
+                    styles.filterTriggerText,
+                    activeExtraFilterCount > 0 && { color: '#FFFFFF' },
+                  ]}
+                >
+                  Filters{activeExtraFilterCount > 0 ? ` (${activeExtraFilterCount})` : ''}
                 </Text>
-              </View>
-            ) : (
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                contentContainerStyle={styles.pinnedFilesScroll}
-              >
-                {pinnedSources.map((source) => (
-                  <TouchableOpacity
-                    key={source.id}
-                    style={styles.pinnedFileChip}
-                    activeOpacity={0.8}
-                    onPress={() => {
-                      if (source.title.includes('Beam Support Reactions')) {
-                        setShowBeamModal(true);
-                      } else {
-                        setActivePinnedFilePreview(source);
-                      }
-                    }}
-                  >
-                    <View style={styles.pinnedFileIconWrap}>
-                      {renderSourceIcon(source.kind, source.fileExt)}
-                    </View>
-                    <View style={styles.pinnedFileInfo}>
-                      <Text style={styles.pinnedFileName} numberOfLines={1}>
-                        {source.title}
-                      </Text>
-                      <Text style={styles.pinnedFileSubject} numberOfLines={1}>
-                        {getCourseName(source.courseId)}
-                      </Text>
-                    </View>
-                  </TouchableOpacity>
-                ))}
-              </ScrollView>
-            )}
-
-            {/* 7. Course Folders (2-column Grid) */}
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>Course Folders</Text>
-              <Text style={styles.sectionSubCount}>
-                {courses.length} {courses.length === 1 ? 'folder' : 'folders'}
-              </Text>
+              </Pressable>
             </View>
 
-            <View style={styles.courseGrid}>
-              {courses.map((course) => {
-                const mastery = progressService.getCourseMastery(course.id);
-                const hasDeck = Boolean(course.cardsCount && course.cardsCount > 0);
-
-                return (
-                  <TouchableOpacity
-                    key={course.id}
-                    style={styles.courseFolderCard}
-                    activeOpacity={0.8}
-                    onPress={() => setActiveCourseFolder(course)}
+            {/* Removable active-filter chips */}
+            {(activeExtraFilterCount > 0 || cluster !== 'All') && (
+              <View style={styles.activeChipsWrap}>
+                {cluster !== 'All' && (
+                  <Pressable style={styles.activeChip} onPress={() => setCluster('All')}>
+                    <Text style={styles.activeChipText}>{cluster} ×</Text>
+                  </Pressable>
+                )}
+                {selectedSemester !== 'ALL' && (
+                  <Pressable
+                    style={styles.activeChip}
+                    onPress={() => setSelectedSemester('ALL')}
                   >
-                    <View style={styles.folderCardTop}>
-                      {course.cluster ? (
-                        <View style={styles.clusterBadge}>
-                          <Text style={styles.clusterBadgeText}>{course.cluster}</Text>
-                        </View>
-                      ) : (
-                        <View style={{ height: 20 }} />
-                      )}
-                    </View>
-
-                    <Text style={styles.folderCardName} numberOfLines={2}>
-                      {course.name}
+                    <Text style={styles.activeChipText}>{selectedSemester} ×</Text>
+                  </Pressable>
+                )}
+                {selectedClassId !== 'ALL' && (
+                  <Pressable style={styles.activeChip} onPress={() => setSelectedClassId('ALL')}>
+                    <Text style={styles.activeChipText} numberOfLines={1}>
+                      {getCourseName(selectedClassId)} ×
                     </Text>
+                  </Pressable>
+                )}
+                {selectedFileType !== 'ALL' && (
+                  <Pressable
+                    style={styles.activeChip}
+                    onPress={() => setSelectedFileType('ALL')}
+                  >
+                    <Text style={styles.activeChipText}>{selectedFileType} ×</Text>
+                  </Pressable>
+                )}
+                {selectedTag !== 'ALL' && (
+                  <Pressable style={styles.activeChip} onPress={() => setSelectedTag('ALL')}>
+                    <Text style={styles.activeChipText}>#{selectedTag} ×</Text>
+                  </Pressable>
+                )}
+                <Pressable style={styles.clearAllChip} onPress={clearAllFilters}>
+                  <Text style={styles.clearAllChipText}>Clear all</Text>
+                </Pressable>
+              </View>
+            )}
+          </View>
 
-                    {/* Slim mastery bar only if subject has flashcards */}
-                    {hasDeck ? (
-                      <View style={styles.folderMasteryWrap}>
-                        <View style={styles.masteryBarBg}>
-                          <View
-                            style={[
-                              styles.masteryBarFill,
-                              { width: `${mastery}%`, backgroundColor: colors.rose },
-                            ]}
-                          />
-                        </View>
-                        <Text style={styles.masteryText}>{mastery}% mastered</Text>
-                      </View>
-                    ) : (
-                      <View style={{ height: 18 }} />
-                    )}
+          {/* 3. PINNED FILES */}
+          <View style={styles.sectionBlock}>
+            <View style={styles.sectionHeaderRow}>
+              <Text style={styles.sectionTitle}>
+                Pinned files ({filteredPinnedSources.length})
+              </Text>
+              {filteredPinnedSources.length > 3 && (
+                <Pressable
+                  style={styles.viewAllBtn}
+                  onPress={() => setShowAllPinned((prev) => !prev)}
+                >
+                  <Text style={styles.viewAllText}>
+                    {showAllPinned ? 'Show less' : `View all (${filteredPinnedSources.length})`}
+                  </Text>
+                </Pressable>
+              )}
+            </View>
 
-                    <Text style={styles.folderCardMeta}>
-                      {course.chaptersCount || 3} ch · {course.sourcesCount || 0} files
-                      {hasDeck ? ` · ${course.cardsCount} cards` : ''}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
+            <View style={styles.listCard}>
+              {filteredPinnedSources.length === 0 ? (
+                <Text style={styles.emptyBoxText}>
+                  No pinned files yet. Use any file’s ⋯ menu to pin key reviewers to the top.
+                </Text>
+              ) : (
+                visiblePinnedSources.map((src, idx) => (
+                  <FileRow
+                    key={src.id}
+                    source={src}
+                    courseName={getCourseName(src.courseId)}
+                    showCourseName
+                    showPinnedIndicator
+                    isLast={idx === visiblePinnedSources.length - 1}
+                    onPress={() => openSourceItem(src)}
+                    onPressActions={() => setActionSource(src)}
+                  />
+                ))
+              )}
+            </View>
+          </View>
 
-              {/* "+ New class folder" dashed card */}
-              <TouchableOpacity
-                style={styles.newFolderDashedCard}
-                activeOpacity={0.8}
+          {/* 4. CLASS FOLDERS GROUPED BY SEMESTER */}
+          <View style={styles.sectionBlock}>
+            <View style={styles.sectionHeaderRow}>
+              <Text style={styles.sectionTitle}>
+                Class folders ({filteredCourses.length})
+              </Text>
+              <Pressable
+                style={styles.viewAllBtn}
                 onPress={() => setShowNewCourseModal(true)}
               >
-                <View style={styles.newFolderIconCircle}>
-                  <PlusIcon color={colors.roseText} size={18} strokeWidth={2.8} />
-                </View>
-                <Text style={styles.newFolderText}>+ New class folder</Text>
-              </TouchableOpacity>
+                <Text style={styles.viewAllText}>+ New folder</Text>
+              </Pressable>
             </View>
 
-            {/* 8. Recently Added Sources */}
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionTitle}>Recently Added</Text>
-              <Text style={styles.sectionSubCount}>
-                {recentSources.length} items
-              </Text>
-            </View>
-
-            <View style={styles.recentSourcesList}>
-              {recentSources.map((source) => {
-                const sCluster = getCourseCluster(source.courseId);
+            {coursesBySemester.length === 0 ? (
+              <View style={styles.listCard}>
+                <Text style={styles.emptyBoxText}>
+                  No class folders match the active search or filters.
+                </Text>
+                <Pressable
+                  style={styles.dashedNewFolderRow}
+                  onPress={() => setShowNewCourseModal(true)}
+                >
+                  <PlusIcon color={colors.roseText} size={16} strokeWidth={2.5} />
+                  <Text style={styles.dashedNewFolderText}>New class folder</Text>
+                </Pressable>
+              </View>
+            ) : (
+              coursesBySemester.map(([semesterName, semCourses], semIdx) => {
+                const isLastSemester = semIdx === coursesBySemester.length - 1;
                 return (
-                  <View key={source.id} style={styles.recentSourceItem}>
-                    <TouchableOpacity
-                      style={styles.recentSourceMain}
-                      activeOpacity={0.8}
-                      onPress={() => setActivePinnedFilePreview(source)}
-                    >
-                      <View style={styles.sourceTypeIconCircle}>
-                        {renderSourceIcon(source.kind, source.fileExt)}
-                      </View>
+                  <View key={semesterName} style={styles.semesterGroup}>
+                    <Text style={styles.semesterHeading}>{semesterName}</Text>
+                    <View style={styles.folderGrid}>
+                      {semCourses.map((course) => {
+                        const actualChs = courseService.getChaptersByCourseSync(course.id);
+                        const actualUnsorted = courseService.getUnsortedSourcesSync(course.id);
+                        const actualSourcesCount =
+                          actualChs.reduce((sum, ch) => sum + (ch.sources?.length || 0), 0) +
+                          actualUnsorted.length;
+                        const actualCards = practiceService.getCourseFlashcardCount(course.id);
 
-                      <View style={styles.sourceDetails}>
-                        <View style={styles.sourceTitleRow}>
-                          <Text style={styles.sourceTitle} numberOfLines={1}>
-                            {source.title}
-                          </Text>
-                          {source.pinned && (
-                            <PinIcon color={colors.roseText} size={13} filled />
-                          )}
-                        </View>
-                        <Text style={styles.sourceMeta}>
-                          {sCluster ? `${sCluster} · ` : ''}{getCourseName(source.courseId)} · {source.createdAt}
-                        </Text>
-                      </View>
-                    </TouchableOpacity>
+                        return (
+                          <View key={course.id} style={styles.folderCard}>
+                            <View style={styles.folderTopRow}>
+                              <Pressable
+                                style={styles.folderBadgeTap}
+                                onPress={() => setActiveCourseFolder(course)}
+                              >
+                                <View style={styles.clusterBadge}>
+                                  <Text style={styles.clusterBadgeText}>
+                                    {course.cluster || 'CE'}
+                                  </Text>
+                                </View>
+                              </Pressable>
+                              <Pressable
+                                style={styles.folderEditBtn}
+                                onPress={() => {
+                                  setEditingCourse(course);
+                                  setEditClassName(course.name);
+                                  setEditClassSemester(course.semester || '1st Semester');
+                                }}
+                                accessibilityRole="button"
+                                accessibilityLabel={`Edit ${course.name}`}
+                              >
+                                <EditIcon color={colors.muted} size={15} />
+                              </Pressable>
+                            </View>
 
-                    <TouchableOpacity
-                      style={styles.pinToggleBtn}
-                      onPress={() => togglePinSource(source.id)}
-                      accessibilityLabel="Pin/unpin file"
-                    >
-                      <PinIcon
-                        color={source.pinned ? colors.roseText : colors.muted}
-                        size={15}
-                        filled={source.pinned}
-                      />
-                    </TouchableOpacity>
+                            <Pressable
+                              style={({ pressed }) => [
+                                styles.folderOpenArea,
+                                pressed && { opacity: 0.84 },
+                              ]}
+                              onPress={() => setActiveCourseFolder(course)}
+                              accessibilityRole="button"
+                              accessibilityLabel={`Open ${course.name} class folder`}
+                            >
+                              <Text style={styles.folderTitle}>{course.name}</Text>
+
+                              <Text style={styles.folderMeta}>
+                                {actualChs.length} ch · {actualSourcesCount} files · {actualCards} cards
+                              </Text>
+                            </Pressable>
+                          </View>
+                        );
+                      })}
+
+                      {isLastSemester && (
+                        <Pressable
+                          style={[styles.folderCard, styles.newFolderCard]}
+                          onPress={() => setShowNewCourseModal(true)}
+                          accessibilityRole="button"
+                          accessibilityLabel="Create new class folder"
+                        >
+                          <PlusIcon color={colors.roseText} size={20} strokeWidth={2.5} />
+                          <Text style={styles.newFolderText}>New class folder</Text>
+                        </Pressable>
+                      )}
+                    </View>
                   </View>
                 );
-              })}
+              })
+            )}
+          </View>
+
+          {/* 5. RECENTLY ADDED FILES (pinned excluded) */}
+          <View style={styles.sectionBlock}>
+            <View style={styles.sectionHeaderRow}>
+              <Text style={styles.sectionTitle}>
+                Recently added ({filteredRecentNonPinned.length})
+              </Text>
+              {filteredRecentNonPinned.length > 5 && (
+                <Pressable
+                  style={styles.viewAllBtn}
+                  onPress={() => setShowAllRecent((prev) => !prev)}
+                >
+                  <Text style={styles.viewAllText}>
+                    {showAllRecent
+                      ? 'Show less'
+                      : `View all (${filteredRecentNonPinned.length})`}
+                  </Text>
+                </Pressable>
+              )}
             </View>
-          </>
-        )}
+
+            <View style={styles.listCard}>
+              {filteredRecentNonPinned.length === 0 ? (
+                <Text style={styles.emptyBoxText}>
+                  No unpinned recent materials match the current filters.
+                </Text>
+              ) : (
+                visibleRecentSources.map((src, idx) => (
+                  <FileRow
+                    key={src.id}
+                    source={src}
+                    courseName={getCourseName(src.courseId)}
+                    showCourseName
+                    showPinnedIndicator={false}
+                    isLast={idx === visibleRecentSources.length - 1}
+                    onPress={() => openSourceItem(src)}
+                    onPressActions={() => setActionSource(src)}
+                  />
+                ))
+              )}
+            </View>
+          </View>
+        </View>
       </ScrollView>
 
-      {/* ================= MODALS ================= */}
+      {/* ================= BOTTOM SHEETS & MODALS ================= */}
 
-      {/* Primer Reader Modal */}
-      <PrimerReaderModal
-        visible={Boolean(activePrimer)}
-        primer={activePrimer}
-        onClose={() => setActivePrimer(null)}
-      />
-
-      {/* Browse All Primers Modal */}
+      {/* Advanced Filters Bottom Sheet */}
       <Modal
-        visible={showAllPrimersModal}
+        visible={showFiltersSheet}
         transparent
         animationType="slide"
-        onRequestClose={() => setShowAllPrimersModal(false)}
+        onRequestClose={() => setShowFiltersSheet(false)}
       >
-        <View style={styles.modalOverlay}>
-          <TouchableOpacity
-            style={styles.backdrop}
-            activeOpacity={1}
-            onPress={() => setShowAllPrimersModal(false)}
-          />
-          <View style={styles.sheetContainer}>
+        <View style={styles.sheetBackdrop}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setShowFiltersSheet(false)} />
+          <View style={[styles.bottomSheet, { paddingBottom: Math.max(20, insets.bottom + 12) }]}>
             <View style={styles.grabHandle} />
-            <View style={styles.sheetHeader}>
-              <Text style={styles.sheetTitle}>All High-Yield Primers</Text>
-              <TouchableOpacity onPress={() => setShowAllPrimersModal(false)}>
+            <View style={styles.sheetHeaderRow}>
+              <Text style={styles.sheetTitle}>Filter materials</Text>
+              <Pressable
+                style={styles.sheetIconBtn}
+                onPress={() => setShowFiltersSheet(false)}
+                accessibilityLabel="Close filters"
+              >
                 <CloseIcon color={colors.muted} size={18} />
-              </TouchableOpacity>
+              </Pressable>
             </View>
-            <ScrollView contentContainerStyle={{ gap: 10, paddingBottom: 24 }}>
-              {primers.map((p) => {
-                const cl = getCourseCluster(p.courseId);
-                return (
-                  <TouchableOpacity
-                    key={p.id}
-                    style={styles.allPrimersItem}
-                    onPress={() => {
-                      setShowAllPrimersModal(false);
-                      if (p.id === 'primer-beam-reactions' || p.title.includes('Beam Support Reactions')) {
-                        setShowBeamModal(true);
-                      } else {
-                        setActivePrimer(p);
-                      }
-                    }}
+
+            <ScrollView showsVerticalScrollIndicator={false} style={{ maxHeight: 420 }}>
+              <Text style={styles.filterGroupLabel}>Semester</Text>
+              <View style={styles.sheetChipsWrap}>
+                <Pressable
+                  style={[styles.sheetChip, selectedSemester === 'ALL' && styles.sheetChipActive]}
+                  onPress={() => setSelectedSemester('ALL')}
+                >
+                  <Text
+                    style={[
+                      styles.sheetChipText,
+                      selectedSemester === 'ALL' && styles.sheetChipTextActive,
+                    ]}
                   >
-                    <View style={{ flex: 1 }}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 2 }}>
-                        {cl && (
-                          <View style={styles.clusterBadge}>
-                            <Text style={styles.clusterBadgeText}>{cl}</Text>
-                          </View>
-                        )}
-                        <Text style={styles.readTimeText}>{p.readMinutes} min read</Text>
-                      </View>
-                      <Text style={styles.searchResultTitle}>{p.title}</Text>
-                      <Text style={styles.searchResultSub} numberOfLines={2}>
-                        {p.summary}
+                    All semesters
+                  </Text>
+                </Pressable>
+                {availableSemesters.map((sem) => {
+                  const active = selectedSemester === sem;
+                  return (
+                    <Pressable
+                      key={sem}
+                      style={[styles.sheetChip, active && styles.sheetChipActive]}
+                      onPress={() => setSelectedSemester(active ? 'ALL' : sem)}
+                    >
+                      <Text style={[styles.sheetChipText, active && styles.sheetChipTextActive]}>
+                        {sem}
                       </Text>
-                    </View>
-                    <ChevronRightIcon color={colors.muted} size={16} />
-                  </TouchableOpacity>
-                );
-              })}
+                    </Pressable>
+                  );
+                })}
+              </View>
+
+              <Text style={styles.filterGroupLabel}>Class</Text>
+              <View style={styles.sheetChipsWrap}>
+                <Pressable
+                  style={[styles.sheetChip, selectedClassId === 'ALL' && styles.sheetChipActive]}
+                  onPress={() => setSelectedClassId('ALL')}
+                >
+                  <Text
+                    style={[
+                      styles.sheetChipText,
+                      selectedClassId === 'ALL' && styles.sheetChipTextActive,
+                    ]}
+                  >
+                    All classes
+                  </Text>
+                </Pressable>
+                {allCourses.map((c) => {
+                  const active = selectedClassId === c.id;
+                  return (
+                    <Pressable
+                      key={c.id}
+                      style={[styles.sheetChip, active && styles.sheetChipActive]}
+                      onPress={() => setSelectedClassId(active ? 'ALL' : c.id)}
+                    >
+                      <Text style={[styles.sheetChipText, active && styles.sheetChipTextActive]}>
+                        {c.name}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+
+              <Text style={styles.filterGroupLabel}>Material Type</Text>
+              <View style={styles.sheetChipsWrap}>
+                <Pressable
+                  style={[styles.sheetChip, selectedFileType === 'ALL' && styles.sheetChipActive]}
+                  onPress={() => setSelectedFileType('ALL')}
+                >
+                  <Text
+                    style={[
+                      styles.sheetChipText,
+                      selectedFileType === 'ALL' && styles.sheetChipTextActive,
+                    ]}
+                  >
+                    All types
+                  </Text>
+                </Pressable>
+                {availableFileTypes.map((ext) => {
+                  const active = selectedFileType === ext;
+                  return (
+                    <Pressable
+                      key={ext}
+                      style={[styles.sheetChip, active && styles.sheetChipActive]}
+                      onPress={() => setSelectedFileType(active ? 'ALL' : ext)}
+                    >
+                      <Text style={[styles.sheetChipText, active && styles.sheetChipTextActive]}>
+                        {ext}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+
+              {availableTags.length > 0 && (
+                <>
+                  <Text style={styles.filterGroupLabel}>Tag</Text>
+                  <View style={styles.sheetChipsWrap}>
+                    <Pressable
+                      style={[styles.sheetChip, selectedTag === 'ALL' && styles.sheetChipActive]}
+                      onPress={() => setSelectedTag('ALL')}
+                    >
+                      <Text
+                        style={[
+                          styles.sheetChipText,
+                          selectedTag === 'ALL' && styles.sheetChipTextActive,
+                        ]}
+                      >
+                        All tags
+                      </Text>
+                    </Pressable>
+                    {availableTags.map((tag) => {
+                      const active = selectedTag === tag;
+                      return (
+                        <Pressable
+                          key={tag}
+                          style={[styles.sheetChip, active && styles.sheetChipActive]}
+                          onPress={() => setSelectedTag(active ? 'ALL' : tag)}
+                        >
+                          <Text
+                            style={[styles.sheetChipText, active && styles.sheetChipTextActive]}
+                          >
+                            #{tag}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </>
+              )}
             </ScrollView>
+
+            <View style={styles.dialogBtns}>
+              <Pressable style={styles.secondaryBtn} onPress={clearAllFilters}>
+                <Text style={styles.secondaryBtnText}>Reset</Text>
+              </Pressable>
+              <Pressable style={styles.primaryBtn} onPress={() => setShowFiltersSheet(false)}>
+                <Text style={styles.primaryBtnText}>Done</Text>
+              </Pressable>
+            </View>
           </View>
         </View>
       </Modal>
 
+      {/* File Actions Bottom Sheet */}
+      <FileActionSheetModal
+        visible={Boolean(actionSource)}
+        source={actionSource}
+        courses={allCourses}
+        onClose={() => setActionSource(null)}
+      />
+
       {/* Add Study Material Bottom Sheet */}
       <StudyAddSheetModal
         visible={showAddSheet}
-        courses={courses}
+        courses={allCourses}
         onClose={() => setShowAddSheet(false)}
         onAddSource={addSource}
       />
@@ -673,774 +906,688 @@ export const StudyScreen: React.FC<TabScreenProps<'Study'>> = ({ navigation }) =
       <NewCourseModal
         visible={showNewCourseModal}
         programs={programs}
-        courses={courses}
+        courses={allCourses}
         onClose={() => setShowNewCourseModal(false)}
         onCreateSubject={handleCreateNewFolder}
         onAddProgram={addProgram}
         onDeleteProgram={deleteProgram}
       />
 
-      {/* Course Chapters / Folder View Modal */}
+      {/* Full-screen Class -> Chapter -> Material Browser */}
       <CourseChaptersModal
         visible={Boolean(activeCourseFolder)}
         course={activeCourseFolder}
         programs={programs}
-        allCourses={courses}
+        allCourses={allCourses}
         onClose={() => setActiveCourseFolder(null)}
         onRenameSubject={renameSubject}
+        onUpdateSubject={updateSubject}
         onDeleteSubject={deleteSubject}
         onAddChapter={addChapter}
         onRenameChapter={renameChapter}
         onDeleteChapter={deleteChapter}
         onReorderChapters={reorderChapters}
         onAddSource={addSource}
-        onRenameSource={renameSource}
-        onMoveSource={moveSource}
         onTogglePinSource={togglePinSource}
-        onDeleteSource={deleteSource}
-        onReorderChapterSources={reorderChapterSources}
+        onOpenSolve={(templateId, title) => {
+          navigation.navigate('Solve', { templateId, title });
+        }}
+        onOpenCourseFlashcards={(targetCourse, initialTab = 'review') => {
+          setActiveCourseFolder(null);
+          setFlashcardsCourseId(targetCourse.id);
+          setFlashcardsInitialTab(initialTab);
+          setShowFlashcardsModal(true);
+        }}
       />
 
-      {/* Pinned File Direct Preview Modal */}
-      {activePinnedFilePreview && (
-        <Modal
-          transparent
-          visible={Boolean(activePinnedFilePreview)}
-          animationType="slide"
-          onRequestClose={() => setActivePinnedFilePreview(null)}
-        >
-          <View style={styles.modalOverlayCenter}>
-            <TouchableOpacity
-              style={styles.backdrop}
-              activeOpacity={1}
-              onPress={() => setActivePinnedFilePreview(null)}
+      {/* Pomodoro Modal */}
+      <PomodoroModal
+        visible={showPomodoroModal}
+        courses={allCourses}
+        onClose={() => setShowPomodoroModal(false)}
+      />
+
+      {/* Study Flashcards Library & Generator Modal */}
+      <StudyFlashcardsModal
+        visible={showFlashcardsModal}
+        courses={allCourses}
+        initialCourseId={flashcardsCourseId}
+        initialCluster={cluster}
+        initialTab={flashcardsInitialTab}
+        onClose={() => setShowFlashcardsModal(false)}
+      />
+
+      {/* Note to Flashcard Modal */}
+      <NoteToFlashcardModal
+        visible={Boolean(noteCardDraft)}
+        courseId={noteCardDraft?.courseId || allCourses[0]?.id || 'deformable'}
+        cluster={noteCardDraft?.cluster || 'PSAD'}
+        initialFront={noteCardDraft?.front}
+        initialBack={noteCardDraft?.back}
+        onClose={() => setNoteCardDraft(null)}
+      />
+
+      {/* Quick Class Name & Semester Edit Modal */}
+      <Modal
+        visible={Boolean(editingCourse)}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setEditingCourse(null)}
+      >
+        <View style={styles.centerOverlay}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setEditingCourse(null)} />
+          <View style={styles.dialogCard}>
+            <Text style={styles.dialogTitle}>Edit Class &amp; Semester</Text>
+            <TextInput
+              style={styles.input}
+              value={editClassName}
+              onChangeText={setEditClassName}
+              placeholder="Class name"
+              placeholderTextColor={colors.muted}
             />
-            <View style={styles.filePreviewCard}>
-              <View style={styles.filePreviewHeader}>
-                <View style={styles.filePreviewIconWrap}>
-                  {renderSourceIcon(
-                    activePinnedFilePreview.kind,
-                    activePinnedFilePreview.fileExt
-                  )}
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.filePreviewTitle}>
-                    {activePinnedFilePreview.title}
-                  </Text>
-                  <Text style={styles.filePreviewSub}>
-                    {getCourseName(activePinnedFilePreview.courseId)} ·{' '}
-                    {activePinnedFilePreview.fileExt || activePinnedFilePreview.kind.toUpperCase()} ·{' '}
-                    {activePinnedFilePreview.createdAt}
-                  </Text>
-                </View>
-                <TouchableOpacity
-                  style={styles.closeBtnSmall}
-                  onPress={() => setActivePinnedFilePreview(null)}
-                >
-                  <CloseIcon color={colors.muted} size={16} />
-                </TouchableOpacity>
-              </View>
-
-              <ScrollView style={styles.filePreviewBodyScroll}>
-                {activePinnedFilePreview.noteBody ? (
-                  <Text style={styles.filePreviewNoteBody}>
-                    {activePinnedFilePreview.noteBody}
-                  </Text>
-                ) : (
-                  <View style={styles.filePreviewPlaceholder}>
-                    <Text style={styles.previewPlaceholderTitle}>
-                      Document Preview
+            <View style={styles.sheetChipsWrap}>
+              {SEMESTERS.map((sem) => {
+                const active = editClassSemester === sem;
+                return (
+                  <Pressable
+                    key={sem}
+                    style={[styles.sheetChip, active && styles.sheetChipActive]}
+                    onPress={() => setEditClassSemester(sem)}
+                  >
+                    <Text style={[styles.sheetChipText, active && styles.sheetChipTextActive]}>
+                      {sem}
                     </Text>
-                    <Text style={styles.previewPlaceholderDesc}>
-                      {activePinnedFilePreview.title} ({activePinnedFilePreview.fileExt || 'FILE'}) is pinned to your Study board.
-                    </Text>
-                  </View>
-                )}
-              </ScrollView>
-
-              <View style={styles.filePreviewFooter}>
-                <TouchableOpacity
-                  style={styles.previewPinActionBtn}
-                  onPress={() => {
-                    togglePinSource(activePinnedFilePreview.id);
-                    setActivePinnedFilePreview((prev) =>
-                      prev ? { ...prev, pinned: !prev.pinned } : null
-                    );
-                  }}
-                >
-                  <PinIcon
-                    color={colors.roseText}
-                    size={14}
-                    filled={activePinnedFilePreview.pinned}
-                  />
-                  <Text style={styles.previewPinActionText}>
-                    {activePinnedFilePreview.pinned ? 'Pinned' : 'Pin File'}
-                  </Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.openInFolderBtn}
-                  onPress={() => {
-                    const targetCourse = courses.find(
-                      (c) => c.id === activePinnedFilePreview.courseId
-                    );
-                    setActivePinnedFilePreview(null);
-                    if (targetCourse) {
-                      setActiveCourseFolder(targetCourse);
-                    }
-                  }}
-                >
-                  <Text style={styles.openInFolderBtnText}>Open in Folder</Text>
-                </TouchableOpacity>
-              </View>
+                  </Pressable>
+                );
+              })}
+            </View>
+            <View style={styles.dialogBtns}>
+              <Pressable style={styles.secondaryBtn} onPress={() => setEditingCourse(null)}>
+                <Text style={styles.secondaryBtnText}>Cancel</Text>
+              </Pressable>
+              <Pressable style={styles.primaryBtn} onPress={handleSaveCourseQuickEdit}>
+                <Text style={styles.primaryBtnText}>Save</Text>
+              </Pressable>
             </View>
           </View>
-        </Modal>
-      )}
+        </View>
+      </Modal>
 
-      {/* Beam Support Reactions Interactive Guide Modal */}
+      {/* File Reader / Sample Attach-File Viewer */}
+      <SourceReaderModal
+        visible={Boolean(activePreviewSource)}
+        source={activePreviewSource}
+        courseName={activePreviewSource ? getCourseName(activePreviewSource.courseId) : ''}
+        onClose={() => setActivePreviewSource(null)}
+        onSourceUpdated={(updated) => setActivePreviewSource(updated)}
+        onCreateCardFromSource={(src) => {
+          setActivePreviewSource(null);
+          setNoteCardDraft({
+            courseId: src.courseId,
+            cluster: getCourseCluster(src.courseId) || 'PSAD',
+            front: `Key concept from ${src.title}`,
+            back: src.noteBody || '',
+          });
+        }}
+      />
+
+      {/* Specialized Readers (Primers, Beam Reactions, Formulas, Lessons) */}
+      <PrimerReaderModal
+        visible={Boolean(activePrimer)}
+        primer={activePrimer}
+        courseName={activePrimer ? getCourseName(activePrimer.courseId) : ''}
+        cluster={activePrimer ? getCourseCluster(activePrimer.courseId) : undefined}
+        onClose={() => setActivePrimer(null)}
+      />
+
       <BeamSupportReactionsModal
         visible={showBeamModal}
         onClose={() => setShowBeamModal(false)}
         onNavigateToSolve={() => {
-          navigation.navigate('Solve', { templateId: 'beam_reactions_guided' });
+          setShowBeamModal(false);
+          navigation.navigate('Solve', {
+            templateId: 'beam_reactions_guided',
+            title: 'Beam Support Reactions',
+          });
         }}
+      />
+
+      <FormulaDetailModal
+        visible={Boolean(activeFormula)}
+        formula={activeFormula}
+        courseName={activeFormula ? getCourseName(activeFormula.courseId) : ''}
+        onClose={() => setActiveFormula(null)}
+        onTogglePin={async (formulaId) => {
+          const updated = await courseService.togglePinFormula(formulaId);
+          setActiveFormula(updated);
+        }}
+      />
+
+      <CurriculumLessonModal
+        visible={Boolean(activeCurriculumLesson)}
+        course={activeCurriculumLesson?.course ?? null}
+        lesson={activeCurriculumLesson?.lesson || null}
+        initialMode="study"
+        onClose={() => setActiveCurriculumLesson(null)}
       />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
+  root: {
     flex: 1,
     backgroundColor: colors.bg,
   },
+  scrollView: {
+    flex: 1,
+  },
   scrollContent: {
-    paddingHorizontal: spacing.screenPaddingHorizontal,
-    paddingBottom: 40,
-    gap: 16,
+    paddingHorizontal: 16,
+  },
+  constrainedContainer: {
+    width: '100%',
+    maxWidth: 780,
+    alignSelf: 'center',
+    gap: 18,
   },
   header: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 4,
+    justifyContent: 'space-between',
+    gap: 8,
+    paddingTop: 2,
   },
   headerTitleWrap: {
     flex: 1,
+    minWidth: 0,
   },
   headerTitle: {
     fontSize: 24,
-    fontFamily: typography.fontFamily.bold,
+    fontWeight: '800',
     color: colors.ink,
+    fontFamily: typography.fontFamily.regular,
   },
   headerSub: {
-    fontSize: 12,
-    fontFamily: typography.fontFamily.regular,
+    fontSize: 12.5,
+    fontWeight: '600',
     color: colors.muted,
-    marginTop: 2,
+    fontFamily: typography.fontFamily.regular,
   },
-  addRoundBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 19,
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    flexShrink: 0,
+  },
+  headerPillBtn: {
+    minHeight: 44,
+    paddingHorizontal: 11,
+    borderRadius: 22,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  headerPillBtnActive: {
+    backgroundColor: colors.rose,
+    borderColor: colors.rose,
+  },
+  headerPillText: {
+    fontSize: 12.5,
+    fontWeight: '700',
+    color: colors.roseText,
+    fontFamily: typography.fontFamily.regular,
+  },
+  headerAddBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     backgroundColor: colors.rose,
     alignItems: 'center',
     justifyContent: 'center',
-    ...Platform.select({
-      ios: {
-        shadowColor: colors.rose,
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.25,
-        shadowRadius: 5,
-      },
-      android: {
-        elevation: 4,
-      },
-    }),
   },
-  searchBar: {
+  searchSection: {
+    gap: 10,
+  },
+  searchBox: {
+    minHeight: 46,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.surface,
-    borderRadius: radii.input,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
     borderWidth: 1,
     borderColor: colors.pinkLine,
-    gap: 10,
+    borderRadius: 14,
+    paddingLeft: 12,
+    paddingRight: 4,
+    gap: 8,
   },
   searchInput: {
     flex: 1,
-    fontSize: 13,
-    fontFamily: typography.fontFamily.regular,
+    minHeight: 44,
+    fontSize: 14,
     color: colors.ink,
-    padding: 0,
+    fontFamily: typography.fontFamily.regular,
   },
-  clusterPillsWrap: {
-    marginHorizontal: -spacing.screenPaddingHorizontal,
+  searchClearBtn: {
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  clusterPillsScroll: {
-    paddingHorizontal: spacing.screenPaddingHorizontal,
+  filterBarRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 8,
   },
+  clusterPillsScroll: {
+    gap: 6,
+    paddingRight: 4,
+  },
   clusterPill: {
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: radii.pill,
+    minHeight: 38,
+    paddingHorizontal: 13,
+    borderRadius: 19,
     backgroundColor: colors.surface,
     borderWidth: 1,
     borderColor: colors.pinkLine,
+    justifyContent: 'center',
   },
-  clusterPillSelected: {
+  clusterPillActive: {
     backgroundColor: colors.rose,
     borderColor: colors.rose,
   },
   clusterPillText: {
-    fontSize: 12,
-    fontFamily: typography.fontFamily.bold,
-    color: colors.muted,
-  },
-  clusterPillTextSelected: {
-    color: '#FFFFFF',
-  },
-  retentionBanner: {
-    backgroundColor: colors.pinkSoft,
-    borderRadius: radii.card,
-    padding: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
-    gap: 10,
-  },
-  retentionLeft: {
-    flex: 1,
-    gap: 6,
-  },
-  retentionHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  cardsDueBadge: {
-    backgroundColor: colors.surface,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: radii.badge,
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
-  },
-  cardsDueBadgeText: {
-    fontSize: 12,
-    fontFamily: typography.fontFamily.bold,
+    fontSize: 12.5,
+    fontWeight: '700',
     color: colors.roseText,
+    fontFamily: typography.fontFamily.regular,
   },
-  retentionClusterRow: {
+  clusterPillTextActive: {
+    color: '#FFFFFF',
+  },
+  filterTriggerBtn: {
+    minHeight: 40,
+    paddingHorizontal: 12,
+    borderRadius: 20,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
     flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    flexShrink: 0,
+  },
+  filterTriggerBtnActive: {
+    backgroundColor: colors.blue,
+    borderColor: colors.blue,
+  },
+  filterTriggerText: {
+    fontSize: 12.5,
+    fontWeight: '700',
+    color: colors.roseText,
+    fontFamily: typography.fontFamily.regular,
+  },
+  activeChipsWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    alignItems: 'center',
+  },
+  activeChip: {
+    minHeight: 32,
+    paddingHorizontal: 10,
+    borderRadius: 16,
+    backgroundColor: colors.pinkSoft,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    justifyContent: 'center',
+    maxWidth: 200,
+  },
+  activeChipText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.roseText,
+    fontFamily: typography.fontFamily.regular,
+  },
+  clearAllChip: {
+    minHeight: 32,
+    paddingHorizontal: 8,
+    justifyContent: 'center',
+  },
+  clearAllChipText: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.blue,
+    fontFamily: typography.fontFamily.regular,
+  },
+  sectionBlock: {
     gap: 10,
   },
-  retentionClusterText: {
-    fontSize: 11,
-    fontFamily: typography.fontFamily.regular,
-    color: colors.muted,
-  },
-  reviewBtn: {
-    backgroundColor: colors.rose,
-    borderRadius: radii.buttonSmall,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
+  sectionHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-  },
-  reviewBtnText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontFamily: typography.fontFamily.bold,
-  },
-  sectionHeader: {
-    flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 4,
-  },
-  sectionTitleWithIcon: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
+    gap: 8,
   },
   sectionTitle: {
     fontSize: 16,
-    fontFamily: typography.fontFamily.bold,
+    fontWeight: '800',
     color: colors.ink,
-  },
-  sectionLink: {
-    fontSize: 12,
-    fontFamily: typography.fontFamily.bold,
-    color: colors.roseText,
-  },
-  sectionSubCount: {
-    fontSize: 11,
     fontFamily: typography.fontFamily.regular,
-    color: colors.muted,
   },
-  primersScroll: {
-    gap: 12,
+  viewAllBtn: {
+    minHeight: 36,
+    paddingHorizontal: 8,
+    justifyContent: 'center',
   },
-  primerCard: {
-    width: 220,
+  viewAllText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.roseText,
+    fontFamily: typography.fontFamily.regular,
+  },
+  listCard: {
     backgroundColor: colors.surface,
-    borderRadius: radii.cardSmall,
-    padding: 12,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: colors.pinkLine,
-    gap: 6,
+    overflow: 'hidden',
   },
-  primerCardHeader: {
+  emptyBoxText: {
+    padding: 16,
+    fontSize: 13,
+    color: colors.muted,
+    fontFamily: typography.fontFamily.regular,
+    lineHeight: 19,
+  },
+  dashedNewFolderRow: {
+    margin: 12,
+    minHeight: 46,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    borderColor: colors.roseText,
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  dashedNewFolderText: {
+    fontSize: 13.5,
+    fontWeight: '700',
+    color: colors.roseText,
+    fontFamily: typography.fontFamily.regular,
+  },
+  semesterGroup: {
+    gap: 8,
+    marginTop: 2,
+  },
+  semesterHeading: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: colors.roseText,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    fontFamily: typography.fontFamily.regular,
+  },
+  folderGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    rowGap: 10,
+  },
+  folderCard: {
+    width: '48.6%',
+    backgroundColor: colors.surface,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    paddingLeft: 12,
+    paddingRight: 6,
+    paddingTop: 6,
+    paddingBottom: 12,
+    justifyContent: 'space-between',
+    gap: 8,
+    minHeight: 118,
+  },
+  folderTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  folderBadgeTap: {
+    flex: 1,
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    minHeight: 36,
+  },
+  folderOpenArea: {
+    flex: 1,
+    justifyContent: 'space-between',
+    gap: 8,
   },
   clusterBadge: {
     backgroundColor: colors.pinkSoft,
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderRadius: radii.badge,
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
   },
   clusterBadgeText: {
-    fontSize: 10,
-    fontFamily: typography.fontFamily.bold,
+    fontSize: 10.5,
+    fontWeight: '800',
     color: colors.roseText,
-  },
-  readTimeText: {
-    fontSize: 10,
     fontFamily: typography.fontFamily.regular,
-    color: colors.muted,
   },
-  primerCardTitle: {
-    fontSize: 13,
-    fontFamily: typography.fontFamily.bold,
-    color: colors.ink,
-    lineHeight: 18,
-  },
-  primerCardSummary: {
-    fontSize: 11,
-    fontFamily: typography.fontFamily.regular,
-    color: colors.muted,
-    lineHeight: 15,
-  },
-  emptyPinnedBox: {
-    backgroundColor: colors.surface,
-    padding: 14,
-    borderRadius: radii.cardSmall,
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
-  },
-  emptyPinnedText: {
-    fontSize: 12,
-    fontFamily: typography.fontFamily.regular,
-    color: colors.muted,
-    lineHeight: 18,
-  },
-  pinnedFilesScroll: {
-    gap: 10,
-  },
-  pinnedFileChip: {
-    width: 170,
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.surface,
-    borderRadius: radii.cardSmall,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
-    gap: 10,
-  },
-  pinnedFileIconWrap: {
-    width: 32,
-    height: 32,
-    borderRadius: 8,
-    backgroundColor: colors.bg,
+  folderEditBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
   },
-  pinnedFileInfo: {
-    flex: 1,
-  },
-  pinnedFileName: {
-    fontSize: 12,
-    fontFamily: typography.fontFamily.bold,
+  folderTitle: {
+    fontSize: 14,
+    fontWeight: '800',
     color: colors.ink,
-  },
-  pinnedFileSubject: {
-    fontSize: 10,
     fontFamily: typography.fontFamily.regular,
+    lineHeight: 19,
+    paddingRight: 6,
+  },
+  folderMeta: {
+    fontSize: 11.5,
+    fontWeight: '600',
     color: colors.muted,
-  },
-  courseGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12,
-  },
-  courseFolderCard: {
-    width: '48%',
-    backgroundColor: colors.surface,
-    borderRadius: radii.card,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
-    gap: 4,
-  },
-  folderCardTop: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    marginBottom: 4,
-  },
-  folderCardName: {
-    fontSize: 13,
-    fontFamily: typography.fontFamily.bold,
-    color: colors.ink,
-    minHeight: 36,
-  },
-  folderMasteryWrap: {
-    gap: 4,
-    marginVertical: 4,
-  },
-  masteryBarBg: {
-    height: 4,
-    backgroundColor: colors.bg,
-    borderRadius: 2,
-    overflow: 'hidden',
-  },
-  masteryBarFill: {
-    height: '100%',
-    borderRadius: 2,
-  },
-  masteryText: {
-    fontSize: 10,
-    fontFamily: typography.fontFamily.monoMedium,
-    color: colors.roseText,
-  },
-  folderCardMeta: {
-    fontSize: 10,
     fontFamily: typography.fontFamily.regular,
-    color: colors.muted,
-    marginTop: 'auto',
+    paddingRight: 6,
   },
-  newFolderDashedCard: {
-    width: '48%',
-    minHeight: 125,
-    borderRadius: radii.card,
-    borderWidth: 1.5,
-    borderColor: colors.rose,
+  newFolderCard: {
     borderStyle: 'dashed',
-    backgroundColor: colors.pinkSoft,
+    borderWidth: 1.5,
+    borderColor: colors.roseText,
+    backgroundColor: '#FFF9FB',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 12,
+    paddingHorizontal: 12,
     gap: 8,
-  },
-  newFolderIconCircle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
   },
   newFolderText: {
-    fontSize: 12,
-    fontFamily: typography.fontFamily.bold,
+    fontSize: 13,
+    fontWeight: '700',
     color: colors.roseText,
     textAlign: 'center',
-  },
-  recentSourcesList: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
-    overflow: 'hidden',
-  },
-  recentSourceItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.pinkLine,
-  },
-  recentSourceMain: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  sourceTypeIconCircle: {
-    width: 34,
-    height: 34,
-    borderRadius: 8,
-    backgroundColor: colors.bg,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
-  },
-  sourceDetails: {
-    flex: 1,
-  },
-  sourceTitleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  sourceTitle: {
-    fontSize: 13,
-    fontFamily: typography.fontFamily.bold,
-    color: colors.ink,
-    flex: 1,
-  },
-  sourceMeta: {
-    fontSize: 11,
     fontFamily: typography.fontFamily.regular,
-    color: colors.muted,
-    marginTop: 2,
   },
-  pinToggleBtn: {
-    padding: 6,
-  },
-  searchSection: {
-    gap: 14,
-  },
-  searchCountText: {
-    fontSize: 12,
-    fontFamily: typography.fontFamily.medium,
-    color: colors.muted,
-  },
-  searchGroup: {
-    gap: 8,
-  },
-  searchGroupTitle: {
-    fontSize: 13,
-    fontFamily: typography.fontFamily.bold,
-    color: colors.roseText,
-  },
-  searchResultItem: {
-    flexDirection: 'row',
+  sheetBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(58, 37, 48, 0.36)',
+    justifyContent: 'flex-end',
     alignItems: 'center',
-    padding: 12,
+  },
+  bottomSheet: {
+    width: '100%',
+    maxWidth: 620,
     backgroundColor: colors.surface,
-    borderRadius: radii.cardSmall,
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingHorizontal: 18,
+    paddingTop: 10,
     gap: 10,
   },
-  folderMiniIcon: {
-    width: 28,
-    height: 28,
-    borderRadius: 6,
-    backgroundColor: colors.pinkSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  primerMiniIcon: {
-    width: 28,
-    height: 28,
-    borderRadius: 6,
-    backgroundColor: '#F0FDFA',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  sourceMiniIcon: {
-    width: 28,
-    height: 28,
-    borderRadius: 6,
-    backgroundColor: colors.bg,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  searchResultTitle: {
-    fontSize: 13,
-    fontFamily: typography.fontFamily.bold,
-    color: colors.ink,
-  },
-  searchResultSub: {
-    fontSize: 11,
-    fontFamily: typography.fontFamily.regular,
-    color: colors.muted,
-  },
-  noResultsBox: {
-    padding: 24,
-    alignItems: 'center',
-  },
-  noResultsText: {
-    fontSize: 13,
-    fontFamily: typography.fontFamily.regular,
-    color: colors.muted,
-  },
-  modalOverlay: {
-    flex: 1,
-    justifyContent: 'flex-end',
-    backgroundColor: 'rgba(58, 37, 48, 0.45)',
-  },
-  backdrop: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
-  sheetContainer: {
-    backgroundColor: colors.surface,
-    borderTopLeftRadius: 28,
-    borderTopRightRadius: 28,
-    maxHeight: '85%',
-    paddingTop: 10,
-    paddingHorizontal: 20,
-    paddingBottom: Platform.OS === 'ios' ? 36 : 24,
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
-  },
   grabHandle: {
-    width: 36,
+    width: 40,
     height: 4,
     borderRadius: 2,
     backgroundColor: colors.pinkLine,
     alignSelf: 'center',
-    marginBottom: 12,
+    marginBottom: 4,
   },
-  sheetHeader: {
+  sheetHeaderRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 14,
+    justifyContent: 'space-between',
+    gap: 10,
   },
   sheetTitle: {
     fontSize: 17,
-    fontFamily: typography.fontFamily.bold,
+    fontWeight: '800',
     color: colors.ink,
+    fontFamily: typography.fontFamily.regular,
   },
-  allPrimersItem: {
-    flexDirection: 'row',
+  sheetIconBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: colors.pinkSoft,
     alignItems: 'center',
-    padding: 12,
-    backgroundColor: colors.bg,
-    borderRadius: radii.cardSmall,
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
+    justifyContent: 'center',
+  },
+  filterGroupLabel: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: colors.roseText,
+    textTransform: 'uppercase',
+    letterSpacing: 0.4,
+    marginTop: 12,
+    marginBottom: 8,
+    fontFamily: typography.fontFamily.regular,
+  },
+  sheetChipsWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 8,
   },
-  modalOverlayCenter: {
+  sheetChip: {
+    minHeight: 38,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    backgroundColor: colors.pinkSoft,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  sheetChipActive: {
+    backgroundColor: colors.blue,
+  },
+  sheetChipText: {
+    fontSize: 12.5,
+    fontWeight: '700',
+    color: colors.roseText,
+    fontFamily: typography.fontFamily.regular,
+  },
+  sheetChipTextActive: {
+    color: '#FFFFFF',
+  },
+  centerOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(58, 37, 48, 0.45)',
+    backgroundColor: 'rgba(58, 37, 48, 0.4)',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 20,
-  },
-  filePreviewCard: {
-    width: '100%',
-    maxWidth: 340,
-    backgroundColor: colors.surface,
-    borderRadius: radii.card,
     padding: 16,
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
+  },
+  dialogCard: {
+    width: '100%',
+    maxWidth: 460,
+    backgroundColor: colors.surface,
+    borderRadius: 20,
+    padding: 18,
     gap: 12,
-    ...Platform.select({
-      ios: { shadowColor: colors.ink, shadowOpacity: 0.15, shadowRadius: 10 },
-      android: { elevation: 6 },
-    }),
   },
-  filePreviewHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  filePreviewIconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: 8,
-    backgroundColor: colors.bg,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: colors.pinkLine,
-  },
-  filePreviewTitle: {
-    fontSize: 14,
-    fontFamily: typography.fontFamily.bold,
+  dialogTitle: {
+    fontSize: 17,
+    fontWeight: '800',
     color: colors.ink,
-  },
-  filePreviewSub: {
-    fontSize: 11,
     fontFamily: typography.fontFamily.regular,
+  },
+  dialogCopy: {
+    fontSize: 13.5,
     color: colors.muted,
-  },
-  closeBtnSmall: {
-    padding: 4,
-  },
-  filePreviewBodyScroll: {
-    maxHeight: 200,
-  },
-  filePreviewNoteBody: {
-    fontSize: 13,
-    fontFamily: typography.fontFamily.regular,
-    color: colors.ink,
     lineHeight: 20,
+    fontFamily: typography.fontFamily.regular,
   },
-  filePreviewPlaceholder: {
-    backgroundColor: colors.bg,
-    borderRadius: radii.cardSmall,
-    padding: 12,
+  input: {
     borderWidth: 1,
     borderColor: colors.pinkLine,
-    gap: 4,
-  },
-  previewPlaceholderTitle: {
-    fontSize: 13,
-    fontFamily: typography.fontFamily.bold,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 14.5,
     color: colors.ink,
-  },
-  previewPlaceholderDesc: {
-    fontSize: 12,
+    backgroundColor: colors.bg,
     fontFamily: typography.fontFamily.regular,
-    color: colors.muted,
   },
-  filePreviewFooter: {
+  dialogBtns: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    gap: 10,
     marginTop: 6,
   },
-  previewPinActionBtn: {
-    flexDirection: 'row',
+  secondaryBtn: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
     alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: radii.buttonSmall,
-    backgroundColor: colors.pinkSoft,
+    justifyContent: 'center',
   },
-  previewPinActionText: {
-    fontSize: 12,
-    fontFamily: typography.fontFamily.bold,
-    color: colors.roseText,
+  secondaryBtnText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: colors.ink,
+    fontFamily: typography.fontFamily.regular,
   },
-  openInFolderBtn: {
-    backgroundColor: colors.rose,
-    borderRadius: radii.buttonSmall,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+  primaryBtn: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 14,
+    backgroundColor: colors.blue,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  openInFolderBtnText: {
-    fontSize: 12,
-    fontFamily: typography.fontFamily.bold,
+  primaryBtnText: {
+    fontSize: 14,
+    fontWeight: '700',
     color: '#FFFFFF',
+    fontFamily: typography.fontFamily.regular,
+  },
+  previewMeta: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.muted,
+    fontFamily: typography.fontFamily.regular,
+    marginTop: 2,
+  },
+  previewBody: {
+    fontSize: 14,
+    lineHeight: 22,
+    color: colors.ink,
+    fontFamily: typography.fontFamily.regular,
+  },
+  noticeText: {
+    fontSize: 12.5,
+    fontWeight: '600',
+    color: colors.roseText,
+    fontFamily: typography.fontFamily.regular,
   },
 });

@@ -11,6 +11,7 @@ import {
   Program,
 } from '../types';
 import { courseService } from '../services/courseService';
+import { practiceService } from '../services/practiceService';
 
 export function useCourses(selectedCourseId?: string, initialCluster: string = 'All') {
   const [programs, setPrograms] = useState<Program[]>([]);
@@ -63,12 +64,18 @@ export function useCourses(selectedCourseId?: string, initialCluster: string = '
     loadData();
   }, [loadData]);
 
-  // Subscribe to changes in courseService
+  // Subscribe to changes in courseService and practiceService (for retention counts)
   useEffect(() => {
-    const unsub = courseService.subscribe(() => {
+    const unsubCourses = courseService.subscribe(() => {
       loadData();
     });
-    return () => unsub();
+    const unsubPractice = practiceService.subscribe(() => {
+      loadData();
+    });
+    return () => {
+      unsubCourses();
+      unsubPractice();
+    };
   }, [loadData]);
 
   // Program mutations
@@ -93,7 +100,13 @@ export function useCourses(selectedCourseId?: string, initialCluster: string = '
   const addSubject = useCallback(
     async (
       dataOrName:
-        | { name: string; programId?: string; cluster?: Cluster; boardSubject?: BoardSubject }
+        | {
+            name: string;
+            programId?: string;
+            semester?: string;
+            cluster?: Cluster;
+            boardSubject?: BoardSubject;
+          }
         | string,
       boardSubject?: BoardSubject
     ): Promise<Course> => {
@@ -114,12 +127,25 @@ export function useCourses(selectedCourseId?: string, initialCluster: string = '
     async (data: {
       name: string;
       programId?: string;
+      semester?: string;
       cluster?: Cluster;
       boardSubject?: BoardSubject;
     }): Promise<Course> => {
       return addSubject(data);
     },
     [addSubject]
+  );
+
+  const updateSubject = useCallback(
+    async (
+      id: string,
+      patch: { name?: string; semester?: string; cluster?: Cluster }
+    ): Promise<Course> => {
+      const updated = await courseService.updateSubject(id, patch);
+      await loadData();
+      return updated;
+    },
+    [loadData]
   );
 
   const renameSubject = useCallback(
@@ -252,6 +278,10 @@ export function useCourses(selectedCourseId?: string, initialCluster: string = '
         fileExt?: string;
         url?: string;
         noteBody?: string;
+        tags?: string[];
+        fileDataUrl?: string;
+        mimeType?: string;
+        rawHtml?: string;
         companions?: { flashcardCount?: number; hasSummary?: boolean; formulaId?: string };
       },
       chapterId?: string
@@ -267,8 +297,20 @@ export function useCourses(selectedCourseId?: string, initialCluster: string = '
     [loadData]
   );
 
-  // Retention stats
-  const retentionStats = courseService.getRetentionStats(cluster);
+  const updateSource = useCallback(
+    async (
+      sourceId: string,
+      patch: { title?: string; tags?: string[]; noteBody?: string; url?: string }
+    ): Promise<Source> => {
+      const updated = await courseService.updateSource(sourceId, patch);
+      await loadData();
+      return updated;
+    },
+    [loadData]
+  );
+
+  // Retention stats (combined original + curriculum + user flashcards)
+  const retentionStats = practiceService.getFlashcardRetentionSummary(cluster);
 
   // Backward-compat formulas
   const pinnedFormulas = formulas.filter((f) => f.pinned);
@@ -311,6 +353,7 @@ export function useCourses(selectedCourseId?: string, initialCluster: string = '
     deleteProgram,
     addSubject,
     addCourse,
+    updateSubject,
     renameSubject,
     deleteSubject,
     // Chapters
@@ -322,6 +365,7 @@ export function useCourses(selectedCourseId?: string, initialCluster: string = '
     // Sources
     togglePinSource,
     renameSource,
+    updateSource,
     moveSource,
     deleteSource,
     reorderChapterSources,

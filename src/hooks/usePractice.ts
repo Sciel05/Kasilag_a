@@ -6,6 +6,8 @@ import {
   Situation,
   ErrorLogEntry,
   Cluster,
+  ReworkActivityType,
+  ReworkAssessmentMode,
 } from '../types';
 import { practiceService } from '../services/practiceService';
 
@@ -18,6 +20,7 @@ export function usePractice(initialCluster: string = 'All') {
   const [dueFlashcards, setDueFlashcards] = useState<Flashcard[]>([]);
   const [situations, setSituations] = useState<Situation[]>([]);
   const [errorLog, setErrorLog] = useState<ErrorLogEntry[]>([]);
+  const [completedReworkHistory, setCompletedReworkHistory] = useState<ErrorLogEntry[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -25,16 +28,18 @@ export function usePractice(initialCluster: string = 'All') {
     try {
       setLoading(true);
       setError(null);
-      const [tList, fList, sList, eList] = await Promise.all([
+      const [tList, fList, sList, eList, historyList] = await Promise.all([
         practiceService.getClusterTopics(cluster),
         practiceService.getDueFlashcards(cluster),
         practiceService.getSituations(cluster),
         practiceService.getErrorLogEntries(cluster),
+        practiceService.getCompletedReworkHistory(cluster),
       ]);
       setTopics(tList);
       setDueFlashcards(fList);
       setSituations(sList);
       setErrorLog(eList);
+      setCompletedReworkHistory(historyList);
       setDailyGoalData(practiceService.getDailyGoalData());
     } catch (err: any) {
       setError(err?.message || 'Failed to load practice data');
@@ -78,7 +83,12 @@ export function usePractice(initialCluster: string = 'All') {
       title: string,
       isCorrect: boolean,
       isAssisted: boolean,
-      mistakeType?: string
+      mistakeType?: string,
+      options?: {
+        activityType?: ReworkActivityType;
+        assessmentMode?: ReworkAssessmentMode;
+        linkedTargetId?: string;
+      }
     ) => {
       await practiceService.recordAttemptOutcome(
         itemId,
@@ -87,7 +97,8 @@ export function usePractice(initialCluster: string = 'All') {
         title,
         isCorrect,
         isAssisted,
-        mistakeType
+        mistakeType,
+        options
       );
       await loadData();
     },
@@ -105,6 +116,7 @@ export function usePractice(initialCluster: string = 'All') {
     situations,
     errorLog,
     errorLogCount: errorLog.length,
+    completedReworkHistory,
     rateFlashcard,
     recordAttemptOutcome,
     loading,

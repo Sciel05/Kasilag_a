@@ -22,6 +22,7 @@ interface NewCourseModalProps {
   onCreateSubject: (data: {
     name: string;
     programId: string;
+    semester?: string;
     cluster?: Cluster;
   }) => Promise<Course>;
   onAddProgram: (name: string) => Promise<Program>;
@@ -42,6 +43,7 @@ export const NewCourseModal: React.FC<NewCourseModalProps> = ({
 }) => {
   const [selectedProgramId, setSelectedProgramId] = useState<string>('');
   const [subjectName, setSubjectName] = useState('');
+  const [semester, setSemester] = useState('1st Semester');
   const [selectedCluster, setSelectedCluster] = useState<ClusterOption>('None');
   const [saving, setSaving] = useState(false);
 
@@ -145,9 +147,11 @@ export const NewCourseModal: React.FC<NewCourseModalProps> = ({
       await onCreateSubject({
         name: trimmed,
         programId: progId,
+        semester: semester.trim() || '1st Semester',
         cluster: selectedCluster === 'None' ? undefined : (selectedCluster as Cluster),
       });
       setSubjectName('');
+      setSemester('1st Semester');
       setSelectedCluster('None');
       setShowProgramDropdown(false);
       setShowInlineNewCourse(false);
@@ -285,6 +289,32 @@ export const NewCourseModal: React.FC<NewCourseModalProps> = ({
               value={subjectName}
               onChangeText={setSubjectName}
             />
+          </View>
+
+          {/* Field 2b: Semester */}
+          <View style={styles.fieldWrap}>
+            <Text style={styles.fieldLabel}>Semester</Text>
+            <View style={styles.clustersRow}>
+              {['1st Semester', '2nd Semester', 'Summer Term'].map((sem) => {
+                const isSelected = semester === sem;
+                return (
+                  <TouchableOpacity
+                    key={sem}
+                    style={[styles.clusterChip, isSelected && styles.clusterChipSelected]}
+                    onPress={() => setSemester(sem)}
+                  >
+                    <Text
+                      style={[
+                        styles.clusterChipText,
+                        isSelected && styles.clusterChipTextSelected,
+                      ]}
+                    >
+                      {sem}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
           </View>
 
           {/* Field 3: Board Subject Cluster (Optional) */}

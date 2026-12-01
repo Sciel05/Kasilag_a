@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "locale": "en-PH",
+  "units": "SI",
+  "courses": [
+    {
+      "id": "EDA01",
+      "title": "Engineering Data Analysis",
+      "kind": "lecture",
+      "lessonCount": 6,
+      "path": "courses/EDA01.json"
+    },
+    {
+      "id": "MECH02",
+      "title": "Dynamics of Rigid Bodies",
+      "kind": "lecture",
+      "lessonCount": 6,
+      "path": "courses/MECH02.json"
+    },
+    {
+      "id": "CE03",
+      "title": "Fundamentals of Surveying (Lecture)",
+      "kind": "lecture",
+      "lessonCount": 6,
+      "path": "courses/CE03.json"
+    },
+    {
+      "id": "CE03L",
+      "title": "Fundamentals of Surveying (Laboratory)",
+      "kind": "laboratory",
+      "lessonCount": 5,
+      "path": "courses/CE03L.json"
+    },
+    {
+      "id": "CE04",
+      "title": "Mechanics of Deformable Bodies",
+      "kind": "lecture",
+      "lessonCount": 7,
+      "path": "courses/CE04.json"
+    },
+    {
+      "id": "CE05",
+      "title": "Construction Materials & Testing (Lecture)",
+      "kind": "lecture",
+      "lessonCount": 6,
+      "path": "courses/CE05.json"
+    },
+    {
+      "id": "CE05L",
+      "title": "Construction Materials & Testing Laboratory",
+      "kind": "laboratory",
+      "lessonCount": 6,
+      "path": "courses/CE05L.json"
+    }
+  ]
+}

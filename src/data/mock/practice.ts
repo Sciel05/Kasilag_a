@@ -25,9 +25,18 @@ export const mockClusterTopics: ClusterTopic[] = [
     attemptsCount: 15,
   },
   {
-    id: 'psad-beam-stresses',
-    name: 'Stresses in Beams',
+    id: 'psad-axial',
+    name: 'Axial Stress & Deformation',
     cluster: 'PSAD',
+    templateId: 'ce04_axial_rod',
+    unassistedAccuracyPct: 84,
+    attemptsCount: 9,
+  },
+  {
+    id: 'psad-beam-stresses',
+    name: 'Stresses in Beams (Flexure)',
+    cluster: 'PSAD',
+    templateId: 'ce04_flexure_beam',
     unassistedAccuracyPct: 75,
     attemptsCount: 8,
   },
@@ -83,6 +92,14 @@ export const mockClusterTopics: ClusterTopic[] = [
   },
 
   // MSTE
+  {
+    id: 'mste-rotation',
+    name: 'Dynamics: Fixed-Axis Rotation',
+    cluster: 'MSTE',
+    templateId: 'mech02_rotation',
+    unassistedAccuracyPct: 81,
+    attemptsCount: 7,
+  },
   {
     id: 'mste-economy',
     name: 'Engineering Economy & Annuities',
@@ -141,6 +158,78 @@ export const mockFlashcardsData: Flashcard[] = [
     latexFormula: '\\Sigma M_A = 0',
     ease: 2.7,
     interval: 3,
+    dueDate: '2026-10-28',
+    dueToday: true,
+  },
+  {
+    id: 'fc-beam-5',
+    courseId: 'structural',
+    cluster: 'PSAD',
+    cardType: 'concept',
+    prompt:
+      'Prediction: A 18 kN downward load shifts from mid-span (3 m) to 4 m from pin A on a 6 m pin-roller beam. How do reactions Ay and By change without calculating first?',
+    answer:
+      'By increases and Ay decreases (so By > Ay). Moving the load toward roller B increases its lever arm about pivot A, forcing B to resist a larger clockwise moment.',
+    explanation:
+      'Physical check: When a load moves toward a support, that support always carries a larger fraction of the load (here 4/6 = 2/3 at B, 1/3 at A).',
+    tags: ['beam-reactions', 'prediction', 'conceptual'],
+    sourceTitle: 'CE04 / Lesson 4 · Beam reactions transfer check',
+    ease: 2.5,
+    interval: 1,
+    dueDate: '2026-10-28',
+    dueToday: true,
+  },
+  {
+    id: 'fc-beam-6',
+    courseId: 'structural',
+    cluster: 'PSAD',
+    cardType: 'concept',
+    prompt:
+      'What key idealization assumptions are made when modeling a beam with a pin at A and roller at B?',
+    answer:
+      '1) Pin A and roller B are frictionless.\n2) Beam self-weight is neglected unless explicitly given.\n3) Beam stays rigid enough that geometry / lever arms remain unchanged under load.',
+    explanation:
+      'Recognizing support and self-weight assumptions tells you when ΣFx = 0 can be simplified and when additional distributed loads must be added.',
+    tags: ['beam-reactions', 'assumptions', 'conceptual'],
+    sourceTitle: 'Structural Theory · Beam Support Reactions Primer',
+    ease: 2.5,
+    interval: 1,
+    dueDate: '2026-10-28',
+    dueToday: true,
+  },
+  {
+    id: 'fc-beam-7',
+    courseId: 'structural',
+    cluster: 'PSAD',
+    cardType: 'concept',
+    prompt:
+      'Comparison: Why can 2D static equilibrium directly solve a pin-roller beam (r = 3) but NOT a beam supported by two pins (r = 4)?',
+    answer:
+      '2D statics provides only 3 independent equations (ΣFx = 0, ΣFy = 0, ΣM = 0). A pin + roller gives 3 unknown reactions (statically determinate), whereas two pins give 4 unknowns (1 degree statically indeterminate).',
+    explanation:
+      'Always count unknown reaction components before writing equations so you know if equilibrium alone suffices or compatibility is needed.',
+    tags: ['beam-reactions', 'comparison', 'determinacy'],
+    sourceTitle: 'CE04 / Lesson 4 · Equilibrium & Indeterminacy',
+    ease: 2.5,
+    interval: 1,
+    dueDate: '2026-10-28',
+    dueToday: true,
+  },
+  {
+    id: 'fc-beam-8',
+    courseId: 'structural',
+    cluster: 'PSAD',
+    cardType: 'concept',
+    prompt:
+      'Interpretation: Suppose you assume roller reaction By acts upward and solving ΣM_A = 0 gives By = −5.0 kN. What does the negative sign mean?',
+    answer:
+      'The magnitude is 5.0 kN, and the minus sign means the actual reaction acts downward (hold-down force, e.g., on an overhang), opposite to the upward arrow assumed on your FBD.',
+    explanation:
+      'Re-check overhang loads carefully before flipping arrows, and verify your final signs with ΣFy = 0.',
+    tags: ['beam-reactions', 'signs', 'explanation'],
+    sourceTitle: 'Structural Theory · Equilibrium Sign Conventions',
+    ease: 2.5,
+    interval: 1,
     dueDate: '2026-10-28',
     dueToday: true,
   },
@@ -408,69 +497,219 @@ export const mockSituationsData: Situation[] = [
   },
 ];
 
-export const mockErrorLogData: ErrorLogEntry[] = [
-  {
-    id: 'err-1',
-    itemId: 'formula-torsion',
-    itemType: 'template',
-    cluster: 'PSAD',
-    title: 'Polar moment of inertia J (Hollow shaft)',
-    mistakeType: 'Used π/16 instead of π/32 for diameter formula',
-    correctUnassistedDates: ['2026-10-27'],
-  },
-  {
-    id: 'err-2',
-    itemId: 'formula-bernoulli',
-    itemType: 'flashcard',
-    cluster: 'HGE',
-    title: 'Bernoulli total energy head',
-    mistakeType: 'Omitted velocity head v²/(2g)',
-    correctUnassistedDates: [],
-  },
-  {
-    id: 'err-3',
-    itemId: 'formula-euler',
-    itemType: 'situation',
-    cluster: 'PSAD',
-    title: 'Euler critical column buckling load',
-    mistakeType: 'Used unsupported length L instead of effective length KL',
-    correctUnassistedDates: [],
-  },
-];
+// Rework items are generated dynamically from actual recorded attempts and card ratings
+export const mockErrorLogData: ErrorLogEntry[] = [];
 
 export const mockRecallItems: RecallItem[] = [
   {
-    id: 'recall-1',
-    formulaId: 'euler_buckling',
-    formulaName: 'Euler critical buckling formula',
-    boardSubject: 'PSAD',
-    kind: 'build',
-    prompt: 'Assemble the critical load formula for a pinned-end column.',
-    answer: 'P_cr = π²EI / L²',
-    tiles: ['π²', 'E', 'I', 'L²', 'P_cr', '/', '=', '·', '2', 'K'],
-    estMinutes: 2,
-  },
-  {
-    id: 'recall-2',
-    formulaId: 'beam_cantilever',
-    formulaName: 'Beam reaction quick recall',
-    boardSubject: 'PSAD',
-    kind: 'pick',
-    prompt: 'A cantilever beam of length L carries a uniform load w. What is the maximum bending moment at the fixed support?',
-    answer: 'M_max = wL² / 2',
-    options: ['M = wL / 2', 'M = wL² / 2', 'M = wL² / 8', 'M = wL³ / 3EI'],
+    id: 'recall-mech02-disk',
+    formulaId: 'rotational_kinematics',
+    formulaName: 'Fixed-Axis Rotation Relations',
+    boardSubject: 'MATH',
+    cluster: 'MSTE',
+    courseId: 'MECH02',
+    chapterName: 'Lesson 1 · Translation and rotation',
+    kind: 'problem',
+    situation:
+      'A point on a rotating disk is 0.2 m from its fixed axis. Its angular speed is 5 rad/s and angular acceleration is 3 rad/s².',
+    givens: ['Radius r = 0.2 m', 'Angular speed ω = 5 rad/s', 'Angular acceleration α = 3 rad/s²'],
+    findTarget: 'Tangential speed v, tangential acceleration a_t, and normal acceleration a_n',
+    diagramKey: 'images/mech02-01.png',
+    diagramAlt: 'Point on rotating disk at r = 0.2 m with ω = 5 rad/s and α = 3 rad/s²',
+    prompt: 'Which equation would you use to solve this, and why?',
+    principleHint:
+      'In fixed-axis circular motion, separate linear speed along the path, rate of change of speed along the tangent, and directional curvature toward the center.',
+    applicableEquation: 'v = rω,   a_t = rα,   a_n = rω²',
+    whyEquationFits:
+      'v = rω relates tangential speed to angular speed; a_t = rα captures angular acceleration along the tangent; a_n = rω² = v²/r gives the radial acceleration pointing inward toward the fixed axis.',
+    symbolsAndAssumptions: [
+      'r (m): perpendicular distance from fixed rotation axis',
+      'ω (rad/s): instantaneous angular speed',
+      'α (rad/s²): instantaneous angular acceleration',
+      'Assumption: rigid body rotating about a fixed axis with ω, α in radians.',
+    ],
+    substitution: 'v = (0.2)(5);   a_t = (0.2)(3);   a_n = (0.2)(5²)',
+    calculationAndCheck:
+      'v = 1.0 m/s; a_t = 0.6 m/s² (tangent to circle); a_n = 5.0 m/s² (toward center). Check: v²/r = 1.0² / 0.2 = 5.0 m/s² matches a_n.',
+    answer: 'v = rω = 1.0 m/s; a_t = rα = 0.6 m/s²; a_n = rω² = 5.0 m/s²',
+    linkedTemplateId: 'mech02_rotation',
+    linkedLessonId: 'mech02-01',
+    sourceRef: 'MECH02 / Lesson 1 (mech02-01)',
     estMinutes: 3,
   },
   {
-    id: 'recall-3',
-    formulaId: 'torsion_basic',
-    formulaName: 'Torsion shear stress relation',
+    id: 'recall-beam-reactions',
+    formulaId: 'beam_static_equilibrium',
+    formulaName: '2D Static Equilibrium Equations for Beams',
     boardSubject: 'PSAD',
-    kind: 'rearrange',
-    prompt: 'Given τ = Tρ / J, solve for the required polar moment of inertia J.',
-    answer: 'J = Tρ / τ',
-    options: ['J = Tρ / τ', 'J = τρ / T', 'J = T / (τρ)', 'J = τT / ρ'],
-    estMinutes: 2,
+    cluster: 'PSAD',
+    courseId: 'structural',
+    chapterName: 'Chapter 1 · Beam Support Reactions',
+    kind: 'problem',
+    situation:
+      'A 6 m horizontal simply supported beam with a pin at A and roller at B carries a vertical downward point load P = 12 kN located 2 m from A.',
+    givens: ['Span L = 6 m', 'Point load P = 12 kN ↓ at d = 2 m from A', 'Pin at A (Ax, Ay), Roller at B (By)'],
+    findTarget: 'Support reactions By, Ay, and Ax',
+    diagramType: 'beam_simply_supported',
+    diagramAlt: '6 m simply supported beam with 12 kN load at 2 m from pin A and roller at B',
+    prompt: 'Which equation would you use to solve this, and why?',
+    principleHint:
+      'Take moments about a pin support first so its two unknown reaction components have zero moment arm.',
+    applicableEquation: 'ΣM_A = 0 ⟹ By(L) − P(d) = 0;   ΣF_y = 0;   ΣF_x = 0',
+    whyEquationFits:
+      'A pin + roller system in 2D has 3 unknowns (Ax, Ay, By). Taking ΣM_A = 0 eliminates Ax and Ay, solving By directly; ΣF_y = 0 and ΣF_x = 0 then solve Ay and Ax.',
+    symbolsAndAssumptions: [
+      'L (m): total span between supports A and B',
+      'd (m): horizontal moment arm from pin A to load P',
+      'Ax, Ay, By (kN): unknown support reaction components',
+      'Assumption: rigid beam in static equilibrium; small deflections.',
+    ],
+    substitution: 'By(6 m) − (12 kN)(2 m) = 0;   Ay + By − 12 = 0;   Ax = 0',
+    calculationAndCheck:
+      'By = 4.0 kN upward; Ay = 8.0 kN upward; Ax = 0 kN. Check: ΣM_B = 12(4) − 8(6) = 0 and ΣF_y = 8 + 4 − 12 = 0.',
+    answer: 'By = 4.0 kN, Ay = 8.0 kN, Ax = 0 kN',
+    linkedTemplateId: 'beam_reactions_guided',
+    linkedLessonId: 'ce04-04',
+    sourceRef: 'CE04 / Lesson 4 (ce04-04) & Beam Support Reactions Guide',
+    estMinutes: 4,
+  },
+  {
+    id: 'recall-torsion-hollow',
+    formulaId: 'torsion_stress_twist',
+    formulaName: 'Power-Torque, Polar Moment, and Torsion Shear Relations',
+    boardSubject: 'PSAD',
+    cluster: 'PSAD',
+    courseId: 'deformable',
+    chapterName: 'Chapter 3 · Torsion of Shafts',
+    kind: 'problem',
+    situation:
+      'A hollow circular steel shaft 2.4 m long transmits 250 kW at 4 Hz. Its outer diameter is 120 mm, inner diameter is 80 mm, and G = 83 GPa.',
+    givens: ['L = 2.4 m', 'P = 250 kW', 'f = 4 Hz', 'D = 120 mm, d = 80 mm', 'G = 83 GPa'],
+    findTarget: 'Maximum shear stress τ_max and angle of twist θ',
+    diagramType: 'hollow_shaft',
+    diagramAlt: 'Hollow steel shaft 2.4 m long with D = 120 mm, d = 80 mm under torque T',
+    prompt: 'Which equation would you use to solve this, and why?',
+    principleHint:
+      'First convert transmitted power and frequency into internal torque T, compute the hollow circular polar moment J, then relate stress and twist linearly.',
+    applicableEquation: 'T = P / (2πf),   J = π(D⁴ − d⁴)/32,   τ_max = T(D/2)/J,   θ = TL/(JG)',
+    whyEquationFits:
+      'Power-frequency gives torque T; hollow diameter geometry sets J; linear-elastic torsion places maximum shear stress at outer radius c = D/2 and angle of twist proportional to TL/(JG).',
+    symbolsAndAssumptions: [
+      'T (N·mm or kN·m): internal torque',
+      'J (mm⁴): polar moment of inertia of hollow circular annulus',
+      'τ_max (MPa): peak shear stress at outer surface ρ = D/2',
+      'G (MPa): shear modulus; L (mm): length; Assumption: circular section stays plane & elastic.',
+    ],
+    substitution:
+      'T = 250/(2π·4) = 9.95 kN·m;  J = π(120⁴−80⁴)/32 = 16.34×10⁶ mm⁴;  τ = (9.95×10⁶)(60)/(16.34×10⁶)',
+    calculationAndCheck:
+      'τ_max = 36.55 MPa; θ = 0.0176 rad = 1.01°. Check: P = 2π(4)(9.95) ≈ 250 kW.',
+    answer: 'τ_max = 36.55 MPa, θ = 1.01°',
+    linkedTemplateId: 'torsion_hollow',
+    linkedLessonId: 'ce04-03',
+    sourceRef: 'CE04 / Torsion of Hollow Shafts (torsion_hollow)',
+    estMinutes: 4,
+  },
+  {
+    id: 'recall-axial-rod',
+    formulaId: 'axial_stress_deformation',
+    formulaName: 'Axial Normal Stress and Elastic Elongation',
+    boardSubject: 'PSAD',
+    cluster: 'PSAD',
+    courseId: 'deformable',
+    chapterName: 'Chapter 1 · Simple Stress & Strain',
+    kind: 'problem',
+    situation:
+      'A 2,000 mm uniform steel rod with cross-sectional area A = 500 mm² and elastic modulus E = 200,000 MPa carries a 50 kN axial tension load.',
+    givens: ['L = 2,000 mm', 'A = 500 mm²', 'E = 200,000 MPa', 'P = 50 kN tension'],
+    findTarget: 'Axial normal stress σ and total elongation δ',
+    diagramKey: 'images/ce04-01.png',
+    diagramAlt: '2,000 mm rod under 50 kN axial tension with A = 500 mm²',
+    prompt: 'Which equation would you use to solve this, and why?',
+    principleHint:
+      'Uniform internal axial tension divided by area gives stress; combining strain ε = δ/L with Hooke’s Law σ = Eε yields total extension.',
+    applicableEquation: 'σ = P / A   and   δ = (P · L) / (A · E)',
+    whyEquationFits:
+      'A uniform member under concentric axial load within the elastic limit experiences uniform normal stress P/A and proportional elongation PL/(AE).',
+    symbolsAndAssumptions: [
+      'P (N): internal axial force (50 kN = 50,000 N)',
+      'A (mm²): cross-sectional area',
+      'E (MPa = N/mm²): Young’s modulus; L (mm): gauge length',
+      'Assumption: prismatic member, concentric load, linear elastic material.',
+    ],
+    substitution: 'σ = 50,000 / 500;   δ = (50,000 × 2,000) / (500 × 200,000)',
+    calculationAndCheck:
+      'σ = 100 MPa tension; δ = 1.0 mm. Check: ε = σ/E = 100/200,000 = 0.0005, and δ = εL = 1.0 mm.',
+    answer: 'σ = 100 MPa tension; δ = 1.0 mm',
+    linkedTemplateId: 'ce04_axial_rod',
+    linkedLessonId: 'ce04-01',
+    sourceRef: 'CE04 / Lesson 1 (ce04-01)',
+    estMinutes: 3,
+  },
+  {
+    id: 'recall-euler-buckling',
+    formulaId: 'euler_buckling',
+    formulaName: 'Euler Critical Column Buckling Load',
+    boardSubject: 'PSAD',
+    cluster: 'PSAD',
+    courseId: 'structural',
+    chapterName: 'Class resources · Stability',
+    kind: 'problem',
+    situation:
+      'A slender steel column with pinned top and bottom ends (K = 1.0) has unsupported length L = 4 m, E = 200 GPa, and least moment of inertia I = 18 × 10⁶ mm⁴ under axial compression.',
+    givens: ['L = 4 m = 4,000 mm', 'Pinned-pinned K = 1.0', 'E = 200 GPa = 200,000 MPa', 'I = 18 × 10⁶ mm⁴'],
+    findTarget: 'Critical elastic buckling load P_cr',
+    prompt: 'Which equation would you use to solve this, and why?',
+    principleHint:
+      'Slender columns fail by elastic lateral instability rather than crushing; use the critical load solution of EI y″ + Py = 0 using the least I.',
+    applicableEquation: 'P_cr = π² E I / (K L)²',
+    whyEquationFits:
+      'Elastic buckling depends on flexural rigidity EI and effective length KL about the weak axis (least I), rather than yield stress alone.',
+    symbolsAndAssumptions: [
+      'P_cr (N or kN): critical axial buckling load',
+      'E (MPa): modulus of elasticity; I (mm⁴): least moment of inertia',
+      'K (—): effective length factor (1.0 for pinned-pinned); L (mm): unsupported length',
+      'Assumption: initially straight, elastic column with concentric axial compression.',
+    ],
+    substitution: 'P_cr = π² (200,000 N/mm²) (18 × 10⁶ mm⁴) / (1.0 × 4,000 mm)²',
+    calculationAndCheck:
+      'P_cr = 3.553 × 10¹³ / 16 × 10⁶ = 2.22 × 10⁶ N = 2,221 kN. Check units: MPa·mm⁴/mm² = N.',
+    answer: 'P_cr ≈ 2,221 kN',
+    linkedLessonId: 'ce04-07',
+    sourceRef: 'Structural Class Resources · Euler Buckling Formula',
+    estMinutes: 3,
+  },
+  {
+    id: 'recall-bernoulli-pipe',
+    formulaId: 'continuity_bernoulli',
+    formulaName: 'Continuity & Bernoulli Energy Equation with Head Loss',
+    boardSubject: 'HGE',
+    cluster: 'HGE',
+    courseId: 'hydraulics',
+    chapterName: 'Chapter 2 · Fluid Kinematics & Bernoulli Equation',
+    kind: 'problem',
+    situation:
+      'Water (γ = 9.81 kN/m³) flows at 3.5 m/s through a 150 mm pipe at elevation 12 m and pressure 280 kPa, rising to a 100 mm pipe at elevation 18 m with 1.8 m head loss.',
+    givens: ['D1 = 150 mm, v1 = 3.5 m/s, z1 = 12 m, P1 = 280 kPa', 'D2 = 100 mm, z2 = 18 m, hL = 1.8 m', 'γ = 9.81 kN/m³'],
+    findTarget: 'Downstream velocity v2 and pressure P2',
+    prompt: 'Which equation would you use to solve this, and why?',
+    principleHint:
+      'First apply mass conservation between changing pipe diameters to find v2, then equate total energy head with friction loss hL between sections 1 and 2.',
+    applicableEquation: 'A₁v₁ = A₂v₂ (v₂ = v₁(D₁/D₂)²)   and   z₁ + P₁/γ + v₁²/(2g) = z₂ + P₂/γ + v₂²/(2g) + h_L',
+    whyEquationFits:
+      'Incompressible steady pipe flow conserves volumetric discharge Q = Av when diameter narrows, and mechanical energy tracks elevation, pressure, velocity heads, and friction loss hL.',
+    symbolsAndAssumptions: [
+      'z (m): elevation head; P/γ (m): pressure head; v²/(2g) (m): velocity head',
+      'h_L (m): total head loss from section 1 to section 2',
+      'Assumption: steady incompressible flow (γ = 9.81 kN/m³), uniform velocity profile.',
+    ],
+    substitution:
+      'v₂ = 3.5(150/100)² = 7.875 m/s;   12 + 280/9.81 + 3.5²/19.62 = 18 + P₂/9.81 + 7.875²/19.62 + 1.8',
+    calculationAndCheck:
+      'E1 = 41.17 m; pressure head 2 = 41.17 − 18 − 3.16 − 1.8 = 18.21 m ⟹ P2 ≈ 178.6 kPa. Pressure drops as fluid climbs and accelerates.',
+    answer: 'v₂ = 7.88 m/s; P₂ ≈ 178.6 kPa',
+    sourceRef: 'Hydraulics / Chapter 2 Bernoulli Energy Line Primer',
+    estMinutes: 4,
   },
 ];
 

@@ -1,0 +1,1264 @@
+{
+  "id": "EDA01",
+  "title": "Engineering Data Analysis",
+  "kind": "lecture",
+  "references": [
+    {
+      "title": "OpenStax Introductory Statistics",
+      "url": "https://openstax.org/books/introductory-statistics/pages/preface"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "eda01-01",
+      "title": "Data screening and descriptive statistics",
+      "whatItIs": "Record units and sample IDs, check missing values and duplicates, then compare the mean and median. Preserve the original reading when flagging an outlier.",
+      "whatItSolves": "Summarize repeated measurements and identify records that need checking before analysis.",
+      "formulas": [
+        {
+          "expression": "x̄=Σx/n"
+        },
+        {
+          "expression": "s²=Σ(x−x̄)²/(n−1)"
+        },
+        {
+          "expression": "s=√s²"
+        }
+      ],
+      "workedExample": {
+        "prompt": "For 20, 22, 24 MPa find the mean and sample SD.",
+        "steps": [
+          "Read the problem — For 20, 22, 24 MPa find the mean and sample SD.",
+          "Choose the model — Record units and sample IDs, check missing values and duplicates, then compare the mean and median. Preserve the original reading when flagging an outlier.",
+          "Choose the relationship — x̄=Σx/n; s²=Σ(x−x̄)²/(n−1); s=√s²",
+          "Calculate — Sum=66",
+          "Calculate — divide by 3 for mean 22",
+          "Calculate — squared deviations sum to 8",
+          "Calculate — divide by 2 and take the square root.",
+          "Report the result — 22 MPa; 2 MPa"
+        ],
+        "answer": "22 MPa; 2 MPa",
+        "image": {
+          "path": "images/eda01-01.png",
+          "alt": "For 20, 22, 24 MPa find the mean and sample SD.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "For 20, 22, 24 MPa find the mean and sample SD."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Record units and sample IDs, check missing values and duplicates, then compare the mean and median. Preserve the original reading when flagging an outlier."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "x̄=Σx/n; s²=Σ(x−x̄)²/(n−1); s=√s²"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Sum=66"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "divide by 3 for mean 22"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "squared deviations sum to 8"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "divide by 2 and take the square root."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "22 MPa; 2 MPa"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "eda01-01-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Data screening and descriptive statistics” help with?",
+          "back": "Summarize repeated measurements and identify records that need checking before analysis."
+        },
+        {
+          "id": "eda01-01-c02",
+          "kind": "procedure",
+          "front": "For 20, 22, 24 MPa find the mean and sample SD. Before calculating, recall the setup.",
+          "back": "Sum=66; divide by 3 for mean 22; squared deviations sum to 8; divide by 2 and take the square root."
+        },
+        {
+          "id": "eda01-01-c03",
+          "kind": "application",
+          "front": "Why might the median be preferable for 10, 11, 12, 13, 80?",
+          "back": "Sort the values and take the middle observation. The mean would be 25.2. Answer: The isolated 80 strongly shifts the mean; the median is 12."
+        }
+      ],
+      "practiceSet": {
+        "id": "eda01-01-set",
+        "title": "Data screening and descriptive statistics Practice",
+        "questions": [
+          {
+            "id": "eda01-01-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "For 20, 22, 24 MPa find the mean and sample SD. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/eda01-01.png",
+              "alt": "For 20, 22, 24 MPa find the mean and sample SD.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "For 20, 22, 24 MPa find the mean and sample SD."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Record units and sample IDs, check missing values and duplicates, then compare the mean and median. Preserve the original reading when flagging an outlier. x̄=Σx/n; s²=Σ(x−x̄)²/(n−1); s=√s²"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Record units and sample IDs, check missing values and duplicates, then compare the mean and median. Preserve the original reading when flagging an outlier.",
+              "x̄=Σx/n; s²=Σ(x−x̄)²/(n−1); s=√s²"
+            ],
+            "answer": "Record units and sample IDs, check missing values and duplicates, then compare the mean and median. Preserve the original reading when flagging an outlier. x̄=Σx/n; s²=Σ(x−x̄)²/(n−1); s=√s²"
+          },
+          {
+            "id": "eda01-01-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "For 20, 22, 24 MPa find the mean and sample SD.",
+            "image": {
+              "path": "images/eda01-01.png",
+              "alt": "For 20, 22, 24 MPa find the mean and sample SD.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "x̄=Σx/n; s²=Σ(x−x̄)²/(n−1); s=√s²",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "For 20, 22, 24 MPa find the mean and sample SD."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Record units and sample IDs, check missing values and duplicates, then compare the mean and median. Preserve the original reading when flagging an outlier."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "x̄=Σx/n; s²=Σ(x−x̄)²/(n−1); s=√s²"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Sum=66"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "divide by 3 for mean 22"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "squared deviations sum to 8"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "divide by 2 and take the square root."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "22 MPa; 2 MPa"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — For 20, 22, 24 MPa find the mean and sample SD.",
+              "Choose the model — Record units and sample IDs, check missing values and duplicates, then compare the mean and median. Preserve the original reading when flagging an outlier.",
+              "Choose the relationship — x̄=Σx/n; s²=Σ(x−x̄)²/(n−1); s=√s²",
+              "Calculate — Sum=66",
+              "Calculate — divide by 3 for mean 22",
+              "Calculate — squared deviations sum to 8",
+              "Calculate — divide by 2 and take the square root.",
+              "Report the result — 22 MPa; 2 MPa"
+            ],
+            "answer": "22 MPa; 2 MPa"
+          },
+          {
+            "id": "eda01-01-q01",
+            "mode": "guided",
+            "prompt": "Find mean and sample SD of 10, 13, 16 mm.",
+            "hint": "x̄=Σx/n; s²=Σ(x−x̄)²/(n−1); s=√s²",
+            "solutionSteps": [
+              "Mean=(10+13+16)/3. Sum squared deviations=18; divide by 2 and take the square root."
+            ],
+            "answer": "13 mm; 3 mm",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Find mean and sample SD of 10, 13, 16 mm."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Mean=(10+13+16)/3. Sum squared deviations=18; divide by 2 and take the square root."
+              },
+              {
+                "title": "Answer",
+                "explanation": "13 mm; 3 mm"
+              }
+            ]
+          },
+          {
+            "id": "eda01-01-q02",
+            "mode": "independent",
+            "prompt": "Why might the median be preferable for 10, 11, 12, 13, 80?",
+            "solutionSteps": [
+              "Sort the values and take the middle observation. The mean would be 25.2."
+            ],
+            "answer": "The isolated 80 strongly shifts the mean; the median is 12.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Why might the median be preferable for 10, 11, 12, 13, 80?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Sort the values and take the middle observation. The mean would be 25.2."
+              },
+              {
+                "title": "Answer",
+                "explanation": "The isolated 80 strongly shifts the mean; the median is 12."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "eda01-02",
+      "title": "Probability and inspection",
+      "whatItIs": "Define the event, distinguish conditional probability from independence, and count overlaps once.",
+      "whatItSolves": "Estimate the chance of failing inspection or combining failure events.",
+      "formulas": [
+        {
+          "expression": "P(A∪B)=P(A)+P(B)−P(A∩B)"
+        },
+        {
+          "expression": "P(A∩B)=P(A)P(B∣A)"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either.",
+        "steps": [
+          "Read the problem — Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either.",
+          "Choose the model — Define the event, distinguish conditional probability from independence, and count overlaps once.",
+          "Choose the relationship — P(A∪B)=P(A)+P(B)−P(A∩B); P(A∩B)=P(A)P(B∣A)",
+          "Calculate — Add the two marginal probabilities and subtract the overlap once.",
+          "Report the result — 14%"
+        ],
+        "answer": "14%",
+        "image": {
+          "path": "images/eda01-02.png",
+          "alt": "Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Define the event, distinguish conditional probability from independence, and count overlaps once."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "P(A∪B)=P(A)+P(B)−P(A∩B); P(A∩B)=P(A)P(B∣A)"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Add the two marginal probabilities and subtract the overlap once."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "14%"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "eda01-02-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Probability and inspection” help with?",
+          "back": "Estimate the chance of failing inspection or combining failure events."
+        },
+        {
+          "id": "eda01-02-c02",
+          "kind": "procedure",
+          "front": "Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either. Before calculating, recall the setup.",
+          "back": "Add the two marginal probabilities and subtract the overlap once."
+        },
+        {
+          "id": "eda01-02-c03",
+          "kind": "application",
+          "front": "Given both defects occur in 2% and A occurs in 8%, find P(B∣A).",
+          "back": "Divide the joint probability .02 by the conditioning probability .08. Answer: 25%"
+        }
+      ],
+      "practiceSet": {
+        "id": "eda01-02-set",
+        "title": "Probability and inspection Practice",
+        "questions": [
+          {
+            "id": "eda01-02-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/eda01-02.png",
+              "alt": "Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Define the event, distinguish conditional probability from independence, and count overlaps once. P(A∪B)=P(A)+P(B)−P(A∩B); P(A∩B)=P(A)P(B∣A)"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Define the event, distinguish conditional probability from independence, and count overlaps once.",
+              "P(A∪B)=P(A)+P(B)−P(A∩B); P(A∩B)=P(A)P(B∣A)"
+            ],
+            "answer": "Define the event, distinguish conditional probability from independence, and count overlaps once. P(A∪B)=P(A)+P(B)−P(A∩B); P(A∩B)=P(A)P(B∣A)"
+          },
+          {
+            "id": "eda01-02-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either.",
+            "image": {
+              "path": "images/eda01-02.png",
+              "alt": "Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "P(A∪B)=P(A)+P(B)−P(A∩B); P(A∩B)=P(A)P(B∣A)",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Define the event, distinguish conditional probability from independence, and count overlaps once."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "P(A∪B)=P(A)+P(B)−P(A∩B); P(A∩B)=P(A)P(B∣A)"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Add the two marginal probabilities and subtract the overlap once."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "14%"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Cracking occurs in 10%, discoloration in 6%, and both in 2%. Find either.",
+              "Choose the model — Define the event, distinguish conditional probability from independence, and count overlaps once.",
+              "Choose the relationship — P(A∪B)=P(A)+P(B)−P(A∩B); P(A∩B)=P(A)P(B∣A)",
+              "Calculate — Add the two marginal probabilities and subtract the overlap once.",
+              "Report the result — 14%"
+            ],
+            "answer": "14%"
+          },
+          {
+            "id": "eda01-02-q01",
+            "mode": "guided",
+            "prompt": "If 8% have defect A, 12% defect B and 3% both, find either.",
+            "hint": "P(A∪B)=P(A)+P(B)−P(A∩B); P(A∩B)=P(A)P(B∣A)",
+            "solutionSteps": [
+              ".08+.12−.03=.17."
+            ],
+            "answer": "17%",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "If 8% have defect A, 12% defect B and 3% both, find either."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": ".08+.12−.03=.17."
+              },
+              {
+                "title": "Answer",
+                "explanation": "17%"
+              }
+            ]
+          },
+          {
+            "id": "eda01-02-q02",
+            "mode": "independent",
+            "prompt": "Given both defects occur in 2% and A occurs in 8%, find P(B∣A).",
+            "solutionSteps": [
+              "Divide the joint probability .02 by the conditioning probability .08."
+            ],
+            "answer": "25%",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Given both defects occur in 2% and A occurs in 8%, find P(B∣A)."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Divide the joint probability .02 by the conditioning probability .08."
+              },
+              {
+                "title": "Answer",
+                "explanation": "25%"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "eda01-03",
+      "title": "Binomial and normal models",
+      "whatItIs": "Use a binomial model for independent trials with constant probability. Use a normal model for continuous measurements when the assumption is plausible.",
+      "whatItSolves": "Estimate counts of defects or probabilities for continuous measurements.",
+      "formulas": [
+        {
+          "expression": "P(X=k)=C(n,k)p^k(1−p)^(n−k)"
+        },
+        {
+          "expression": "z=(x−μ)/σ"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Five independent items each fail with probability .1. Find probability of no failures.",
+        "steps": [
+          "Read the problem — Five independent items each fail with probability .1. Find probability of no failures.",
+          "Choose the model — Use a binomial model for independent trials with constant probability. Use a normal model for continuous measurements when the assumption is plausible.",
+          "Choose the relationship — P(X=k)=C(n,k)p^k(1−p)^(n−k); z=(x−μ)/σ",
+          "Calculate — Raise the pass probability .9 to the fifth power.",
+          "Report the result — 0.59049"
+        ],
+        "answer": "0.59049",
+        "image": {
+          "path": "images/eda01-03.png",
+          "alt": "Five independent items each fail with probability .1. Find probability of no failures.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Five independent items each fail with probability .1. Find probability of no failures."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Use a binomial model for independent trials with constant probability. Use a normal model for continuous measurements when the assumption is plausible."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "P(X=k)=C(n,k)p^k(1−p)^(n−k); z=(x−μ)/σ"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Raise the pass probability .9 to the fifth power."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "0.59049"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "eda01-03-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Binomial and normal models” help with?",
+          "back": "Estimate counts of defects or probabilities for continuous measurements."
+        },
+        {
+          "id": "eda01-03-c02",
+          "kind": "procedure",
+          "front": "Five independent items each fail with probability .1. Find probability of no failures. Before calculating, recall the setup.",
+          "back": "Raise the pass probability .9 to the fifth power."
+        },
+        {
+          "id": "eda01-03-c03",
+          "kind": "application",
+          "front": "A dimension is normal with μ=100 mm and σ=2 mm. How unusual is 104 mm?",
+          "back": "z=(104−100)/2=2. Use the upper tail of the standard normal distribution. Answer: z=2; upper-tail probability about 0.0228."
+        }
+      ],
+      "practiceSet": {
+        "id": "eda01-03-set",
+        "title": "Binomial and normal models Practice",
+        "questions": [
+          {
+            "id": "eda01-03-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Five independent items each fail with probability .1. Find probability of no failures. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/eda01-03.png",
+              "alt": "Five independent items each fail with probability .1. Find probability of no failures.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Five independent items each fail with probability .1. Find probability of no failures."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Use a binomial model for independent trials with constant probability. Use a normal model for continuous measurements when the assumption is plausible. P(X=k)=C(n,k)p^k(1−p)^(n−k); z=(x−μ)/σ"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Use a binomial model for independent trials with constant probability. Use a normal model for continuous measurements when the assumption is plausible.",
+              "P(X=k)=C(n,k)p^k(1−p)^(n−k); z=(x−μ)/σ"
+            ],
+            "answer": "Use a binomial model for independent trials with constant probability. Use a normal model for continuous measurements when the assumption is plausible. P(X=k)=C(n,k)p^k(1−p)^(n−k); z=(x−μ)/σ"
+          },
+          {
+            "id": "eda01-03-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Five independent items each fail with probability .1. Find probability of no failures.",
+            "image": {
+              "path": "images/eda01-03.png",
+              "alt": "Five independent items each fail with probability .1. Find probability of no failures.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "P(X=k)=C(n,k)p^k(1−p)^(n−k); z=(x−μ)/σ",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Five independent items each fail with probability .1. Find probability of no failures."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Use a binomial model for independent trials with constant probability. Use a normal model for continuous measurements when the assumption is plausible."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "P(X=k)=C(n,k)p^k(1−p)^(n−k); z=(x−μ)/σ"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Raise the pass probability .9 to the fifth power."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "0.59049"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Five independent items each fail with probability .1. Find probability of no failures.",
+              "Choose the model — Use a binomial model for independent trials with constant probability. Use a normal model for continuous measurements when the assumption is plausible.",
+              "Choose the relationship — P(X=k)=C(n,k)p^k(1−p)^(n−k); z=(x−μ)/σ",
+              "Calculate — Raise the pass probability .9 to the fifth power.",
+              "Report the result — 0.59049"
+            ],
+            "answer": "0.59049"
+          },
+          {
+            "id": "eda01-03-q01",
+            "mode": "guided",
+            "prompt": "Find probability of at least one failure in four independent trials with p=.2.",
+            "hint": "P(X=k)=C(n,k)p^k(1−p)^(n−k); z=(x−μ)/σ",
+            "solutionSteps": [
+              "Subtract the probability that all four pass from 1."
+            ],
+            "answer": "1−.8⁴=0.5904",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Find probability of at least one failure in four independent trials with p=.2."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Subtract the probability that all four pass from 1."
+              },
+              {
+                "title": "Answer",
+                "explanation": "1−.8⁴=0.5904"
+              }
+            ]
+          },
+          {
+            "id": "eda01-03-q02",
+            "mode": "independent",
+            "prompt": "A dimension is normal with μ=100 mm and σ=2 mm. How unusual is 104 mm?",
+            "solutionSteps": [
+              "z=(104−100)/2=2. Use the upper tail of the standard normal distribution."
+            ],
+            "answer": "z=2; upper-tail probability about 0.0228.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A dimension is normal with μ=100 mm and σ=2 mm. How unusual is 104 mm?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "z=(104−100)/2=2. Use the upper tail of the standard normal distribution."
+              },
+              {
+                "title": "Answer",
+                "explanation": "z=2; upper-tail probability about 0.0228."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "eda01-04",
+      "title": "Sampling and confidence intervals",
+      "whatItIs": "Use a t interval when σ is unknown, with independent observations and an approximately normal sampling distribution. More independent measurements reduce standard error.",
+      "whatItSolves": "Estimate a population mean from independent samples and express its uncertainty.",
+      "formulas": [
+        {
+          "expression": "SE=s/√n"
+        },
+        {
+          "expression": "interval=x̄±t*SE"
+        },
+        {
+          "expression": "df=n−1"
+        }
+      ],
+      "workedExample": {
+        "prompt": "n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval.",
+        "steps": [
+          "Read the problem — n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval.",
+          "Choose the model — Use a t interval when σ is unknown, with independent observations and an approximately normal sampling distribution. More independent measurements reduce standard error.",
+          "Choose the relationship — SE=s/√n; interval=x̄±t*SE; df=n−1",
+          "Calculate — SE=1 MPa.",
+          "Calculate — Multiply by t* for the margin and subtract/add it to 30.",
+          "Report the result — 27.869 to 32.131 MPa"
+        ],
+        "answer": "27.869 to 32.131 MPa",
+        "image": {
+          "path": "images/eda01-04.png",
+          "alt": "n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Use a t interval when σ is unknown, with independent observations and an approximately normal sampling distribution. More independent measurements reduce standard error."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "SE=s/√n; interval=x̄±t*SE; df=n−1"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "SE=1 MPa."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Multiply by t* for the margin and subtract/add it to 30."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "27.869 to 32.131 MPa"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "eda01-04-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Sampling and confidence intervals” help with?",
+          "back": "Estimate a population mean from independent samples and express its uncertainty."
+        },
+        {
+          "id": "eda01-04-c02",
+          "kind": "procedure",
+          "front": "n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval. Before calculating, recall the setup.",
+          "back": "SE=1 MPa. Multiply by t* for the margin and subtract/add it to 30."
+        },
+        {
+          "id": "eda01-04-c03",
+          "kind": "application",
+          "front": "Holding s fixed, what happens to SE if n quadruples?",
+          "back": "Replace √n by √(4n)=2√n. Answer: It halves."
+        }
+      ],
+      "practiceSet": {
+        "id": "eda01-04-set",
+        "title": "Sampling and confidence intervals Practice",
+        "questions": [
+          {
+            "id": "eda01-04-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/eda01-04.png",
+              "alt": "n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Use a t interval when σ is unknown, with independent observations and an approximately normal sampling distribution. More independent measurements reduce standard error. SE=s/√n; interval=x̄±t*SE; df=n−1"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Use a t interval when σ is unknown, with independent observations and an approximately normal sampling distribution. More independent measurements reduce standard error.",
+              "SE=s/√n; interval=x̄±t*SE; df=n−1"
+            ],
+            "answer": "Use a t interval when σ is unknown, with independent observations and an approximately normal sampling distribution. More independent measurements reduce standard error. SE=s/√n; interval=x̄±t*SE; df=n−1"
+          },
+          {
+            "id": "eda01-04-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval.",
+            "image": {
+              "path": "images/eda01-04.png",
+              "alt": "n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "SE=s/√n; interval=x̄±t*SE; df=n−1",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Use a t interval when σ is unknown, with independent observations and an approximately normal sampling distribution. More independent measurements reduce standard error."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "SE=s/√n; interval=x̄±t*SE; df=n−1"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "SE=1 MPa."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Multiply by t* for the margin and subtract/add it to 30."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "27.869 to 32.131 MPa"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — n=16, mean=30 MPa, s=4 MPa, t*=2.131. Find a 95% interval.",
+              "Choose the model — Use a t interval when σ is unknown, with independent observations and an approximately normal sampling distribution. More independent measurements reduce standard error.",
+              "Choose the relationship — SE=s/√n; interval=x̄±t*SE; df=n−1",
+              "Calculate — SE=1 MPa.",
+              "Calculate — Multiply by t* for the margin and subtract/add it to 30.",
+              "Report the result — 27.869 to 32.131 MPa"
+            ],
+            "answer": "27.869 to 32.131 MPa"
+          },
+          {
+            "id": "eda01-04-q01",
+            "mode": "guided",
+            "prompt": "n=25, mean=40 MPa, s=5 MPa, t*=2.064. Find the interval.",
+            "hint": "SE=s/√n; interval=x̄±t*SE; df=n−1",
+            "solutionSteps": [
+              "SE=5/√25=1 MPa. Use a margin of 2.064 MPa."
+            ],
+            "answer": "37.936 to 42.064 MPa",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "n=25, mean=40 MPa, s=5 MPa, t*=2.064. Find the interval."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "SE=5/√25=1 MPa. Use a margin of 2.064 MPa."
+              },
+              {
+                "title": "Answer",
+                "explanation": "37.936 to 42.064 MPa"
+              }
+            ]
+          },
+          {
+            "id": "eda01-04-q02",
+            "mode": "independent",
+            "prompt": "Holding s fixed, what happens to SE if n quadruples?",
+            "solutionSteps": [
+              "Replace √n by √(4n)=2√n."
+            ],
+            "answer": "It halves.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Holding s fixed, what happens to SE if n quadruples?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Replace √n by √(4n)=2√n."
+              },
+              {
+                "title": "Answer",
+                "explanation": "It halves."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "eda01-05",
+      "title": "Hypothesis tests and ANOVA",
+      "whatItIs": "Set hypotheses and significance level before looking at the result. Compare p with α. For ANOVA, check independence, approximate normality of residuals and comparable group variances.",
+      "whatItSolves": "Test claims about one mean or compare group means.",
+      "formulas": [
+        {
+          "expression": "t=(x̄−μ₀)/(s/√n)"
+        },
+        {
+          "expression": "F=MS_between/MS_within"
+        }
+      ],
+      "workedExample": {
+        "prompt": "n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064.",
+        "steps": [
+          "Read the problem — n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064.",
+          "Choose the model — Set hypotheses and significance level before looking at the result. Compare p with α. For ANOVA, check independence, approximate normality of residuals and comparable group variances.",
+          "Choose the relationship — t=(x̄−μ₀)/(s/√n); F=MS_between/MS_within",
+          "Calculate — SE=1",
+          "Calculate — t=2.",
+          "Calculate — Compare absolute t against 2.064.",
+          "Report the result — Fail to reject H₀."
+        ],
+        "answer": "Fail to reject H₀.",
+        "image": {
+          "path": "images/eda01-05.png",
+          "alt": "n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Set hypotheses and significance level before looking at the result. Compare p with α. For ANOVA, check independence, approximate normality of residuals and comparable group variances."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "t=(x̄−μ₀)/(s/√n); F=MS_between/MS_within"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "SE=1"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "t=2."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Compare absolute t against 2.064."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "Fail to reject H₀."
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "eda01-05-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Hypothesis tests and ANOVA” help with?",
+          "back": "Test claims about one mean or compare group means."
+        },
+        {
+          "id": "eda01-05-c02",
+          "kind": "procedure",
+          "front": "n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064. Before calculating, recall the setup.",
+          "back": "SE=1; t=2. Compare absolute t against 2.064."
+        },
+        {
+          "id": "eda01-05-c03",
+          "kind": "application",
+          "front": "Three mixes yield an ANOVA p=.01. What can you infer at α=.05?",
+          "back": "Compare .01 with .05. The omnibus test alone cannot identify a differing pair. Answer: At least one population mean differs; follow-up comparisons identify which."
+        }
+      ],
+      "practiceSet": {
+        "id": "eda01-05-set",
+        "title": "Hypothesis tests and ANOVA Practice",
+        "questions": [
+          {
+            "id": "eda01-05-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/eda01-05.png",
+              "alt": "n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Set hypotheses and significance level before looking at the result. Compare p with α. For ANOVA, check independence, approximate normality of residuals and comparable group variances. t=(x̄−μ₀)/(s/√n); F=MS_between/MS_within"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Set hypotheses and significance level before looking at the result. Compare p with α. For ANOVA, check independence, approximate normality of residuals and comparable group variances.",
+              "t=(x̄−μ₀)/(s/√n); F=MS_between/MS_within"
+            ],
+            "answer": "Set hypotheses and significance level before looking at the result. Compare p with α. For ANOVA, check independence, approximate normality of residuals and comparable group variances. t=(x̄−μ₀)/(s/√n); F=MS_between/MS_within"
+          },
+          {
+            "id": "eda01-05-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064.",
+            "image": {
+              "path": "images/eda01-05.png",
+              "alt": "n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "t=(x̄−μ₀)/(s/√n); F=MS_between/MS_within",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Set hypotheses and significance level before looking at the result. Compare p with α. For ANOVA, check independence, approximate normality of residuals and comparable group variances."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "t=(x̄−μ₀)/(s/√n); F=MS_between/MS_within"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "SE=1"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "t=2."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Compare absolute t against 2.064."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "Fail to reject H₀."
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — n=25, mean 32, s=5, null mean 30. Find t and decide at α=.05 given two-sided critical t=2.064.",
+              "Choose the model — Set hypotheses and significance level before looking at the result. Compare p with α. For ANOVA, check independence, approximate normality of residuals and comparable group variances.",
+              "Choose the relationship — t=(x̄−μ₀)/(s/√n); F=MS_between/MS_within",
+              "Calculate — SE=1",
+              "Calculate — t=2.",
+              "Calculate — Compare absolute t against 2.064.",
+              "Report the result — Fail to reject H₀."
+            ],
+            "answer": "Fail to reject H₀."
+          },
+          {
+            "id": "eda01-05-q01",
+            "mode": "guided",
+            "prompt": "A two-sided test gives p=.03 with α=.05. Decide.",
+            "hint": "t=(x̄−μ₀)/(s/√n); F=MS_between/MS_within",
+            "solutionSteps": [
+              "Compare .03 with .05."
+            ],
+            "answer": "Reject H₀.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A two-sided test gives p=.03 with α=.05. Decide."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Compare .03 with .05."
+              },
+              {
+                "title": "Answer",
+                "explanation": "Reject H₀."
+              }
+            ]
+          },
+          {
+            "id": "eda01-05-q02",
+            "mode": "independent",
+            "prompt": "Three mixes yield an ANOVA p=.01. What can you infer at α=.05?",
+            "solutionSteps": [
+              "Compare .01 with .05. The omnibus test alone cannot identify a differing pair."
+            ],
+            "answer": "At least one population mean differs; follow-up comparisons identify which.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Three mixes yield an ANOVA p=.01. What can you infer at α=.05?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Compare .01 with .05. The omnibus test alone cannot identify a differing pair."
+              },
+              {
+                "title": "Answer",
+                "explanation": "At least one population mean differs; follow-up comparisons identify which."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "eda01-06",
+      "title": "Correlation and regression",
+      "whatItIs": "Inspect the scatterplot and residual plot. Use the data range for predictions and distinguish association from causation.",
+      "whatItSolves": "Predict an engineering response and check errors in the fitted model.",
+      "formulas": [
+        {
+          "expression": "ŷ=b₀+b₁x"
+        },
+        {
+          "expression": "residual=y−ŷ"
+        },
+        {
+          "expression": "b₁=r sᵧ/sₓ"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa.",
+        "steps": [
+          "Read the problem — Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa.",
+          "Choose the model — Inspect the scatterplot and residual plot. Use the data range for predictions and distinguish association from causation.",
+          "Choose the relationship — ŷ=b₀+b₁x; residual=y−ŷ; b₁=r sᵧ/sₓ",
+          "Calculate — Substitute x=4 and subtract predicted from measured.",
+          "Report the result — 26 MPa; residual +2 MPa"
+        ],
+        "answer": "26 MPa; residual +2 MPa",
+        "image": {
+          "path": "images/eda01-06.png",
+          "alt": "Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Inspect the scatterplot and residual plot. Use the data range for predictions and distinguish association from causation."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "ŷ=b₀+b₁x; residual=y−ŷ; b₁=r sᵧ/sₓ"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Substitute x=4 and subtract predicted from measured."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "26 MPa; residual +2 MPa"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "eda01-06-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Correlation and regression” help with?",
+          "back": "Predict an engineering response and check errors in the fitted model."
+        },
+        {
+          "id": "eda01-06-c02",
+          "kind": "procedure",
+          "front": "Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa. Before calculating, recall the setup.",
+          "back": "Substitute x=4 and subtract predicted from measured."
+        },
+        {
+          "id": "eda01-06-c03",
+          "kind": "application",
+          "front": "Why flag a prediction at x=20 if observed x runs from 2 to 6?",
+          "back": "The model has no observed support at 20. A trend may change outside the observed predictor range. Answer: It extrapolates beyond the range where the relationship was checked."
+        }
+      ],
+      "practiceSet": {
+        "id": "eda01-06-set",
+        "title": "Correlation and regression Practice",
+        "questions": [
+          {
+            "id": "eda01-06-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/eda01-06.png",
+              "alt": "Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Inspect the scatterplot and residual plot. Use the data range for predictions and distinguish association from causation. ŷ=b₀+b₁x; residual=y−ŷ; b₁=r sᵧ/sₓ"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Inspect the scatterplot and residual plot. Use the data range for predictions and distinguish association from causation.",
+              "ŷ=b₀+b₁x; residual=y−ŷ; b₁=r sᵧ/sₓ"
+            ],
+            "answer": "Inspect the scatterplot and residual plot. Use the data range for predictions and distinguish association from causation. ŷ=b₀+b₁x; residual=y−ŷ; b₁=r sᵧ/sₓ"
+          },
+          {
+            "id": "eda01-06-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa.",
+            "image": {
+              "path": "images/eda01-06.png",
+              "alt": "Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "ŷ=b₀+b₁x; residual=y−ŷ; b₁=r sᵧ/sₓ",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Inspect the scatterplot and residual plot. Use the data range for predictions and distinguish association from causation."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "ŷ=b₀+b₁x; residual=y−ŷ; b₁=r sᵧ/sₓ"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Substitute x=4 and subtract predicted from measured."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "26 MPa; residual +2 MPa"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Predict strength at x=4 with ŷ=18+2x. Actual strength is 28 MPa.",
+              "Choose the model — Inspect the scatterplot and residual plot. Use the data range for predictions and distinguish association from causation.",
+              "Choose the relationship — ŷ=b₀+b₁x; residual=y−ŷ; b₁=r sᵧ/sₓ",
+              "Calculate — Substitute x=4 and subtract predicted from measured.",
+              "Report the result — 26 MPa; residual +2 MPa"
+            ],
+            "answer": "26 MPa; residual +2 MPa"
+          },
+          {
+            "id": "eda01-06-q01",
+            "mode": "guided",
+            "prompt": "With ŷ=10+3x, find the prediction and residual for x=5, y=23.",
+            "hint": "ŷ=b₀+b₁x; residual=y−ŷ; b₁=r sᵧ/sₓ",
+            "solutionSteps": [
+              "Substitute 5 in the model; residual=23−25."
+            ],
+            "answer": "25; residual −2",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "With ŷ=10+3x, find the prediction and residual for x=5, y=23."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Substitute 5 in the model; residual=23−25."
+              },
+              {
+                "title": "Answer",
+                "explanation": "25; residual −2"
+              }
+            ]
+          },
+          {
+            "id": "eda01-06-q02",
+            "mode": "independent",
+            "prompt": "Why flag a prediction at x=20 if observed x runs from 2 to 6?",
+            "solutionSteps": [
+              "The model has no observed support at 20. A trend may change outside the observed predictor range."
+            ],
+            "answer": "It extrapolates beyond the range where the relationship was checked.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Why flag a prediction at x=20 if observed x runs from 2 to 6?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "The model has no observed support at 20. A trend may change outside the observed predictor range."
+              },
+              {
+                "title": "Answer",
+                "explanation": "It extrapolates beyond the range where the relationship was checked."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    }
+  ]
+}

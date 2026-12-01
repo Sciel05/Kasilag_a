@@ -1,0 +1,1244 @@
+{
+  "id": "MECH02",
+  "title": "Dynamics of Rigid Bodies",
+  "kind": "lecture",
+  "references": [
+    {
+      "title": "TU Delft Introductory Dynamics",
+      "url": "https://repository.tudelft.nl/record/uuid%3A4ee1cced-5077-4c1e-9612-6e0b3cc8fcdf"
+    },
+    {
+      "title": "Mechanics Map",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_Map_%28Moore_2nd_Edition%29"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "mech02-01",
+      "title": "Translation and rotation",
+      "whatItIs": "All points share velocity in pure translation. For fixed-axis rotation each point has tangential and normal acceleration components.",
+      "whatItSolves": "Describe body motion without first solving for the forces.",
+      "formulas": [
+        {
+          "expression": "ω=ω₀+αt for constant α"
+        },
+        {
+          "expression": "v=rω"
+        },
+        {
+          "expression": "aₜ=rα"
+        },
+        {
+          "expression": "aₙ=rω²"
+        }
+      ],
+      "workedExample": {
+        "prompt": "At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components.",
+        "steps": [
+          "Read the problem — At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components.",
+          "Choose the model — All points share velocity in pure translation. For fixed-axis rotation each point has tangential and normal acceleration components.",
+          "Choose the relationship — ω=ω₀+αt for constant α; v=rω; aₜ=rα; aₙ=rω²",
+          "Calculate — Multiply r by ω, α and ω² respectively",
+          "Calculate — normal acceleration points toward the axis.",
+          "Report the result — 1 m/s; .6 and 5 m/s²"
+        ],
+        "answer": "1 m/s; .6 and 5 m/s²",
+        "image": {
+          "path": "images/mech02-01.png",
+          "alt": "At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "All points share velocity in pure translation. For fixed-axis rotation each point has tangential and normal acceleration components."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "ω=ω₀+αt for constant α; v=rω; aₜ=rα; aₙ=rω²"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Multiply r by ω, α and ω² respectively"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "normal acceleration points toward the axis."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "1 m/s; .6 and 5 m/s²"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "mech02-01-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Translation and rotation” help with?",
+          "back": "Describe body motion without first solving for the forces."
+        },
+        {
+          "id": "mech02-01-c02",
+          "kind": "procedure",
+          "front": "At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components. Before calculating, recall the setup.",
+          "back": "Multiply r by ω, α and ω² respectively; normal acceleration points toward the axis."
+        },
+        {
+          "id": "mech02-01-c03",
+          "kind": "application",
+          "front": "What happens to normal acceleration when ω doubles?",
+          "back": "Hold r fixed and compare (2ω)² with ω². Answer: It quadruples."
+        }
+      ],
+      "practiceSet": {
+        "id": "mech02-01-set",
+        "title": "Translation and rotation Practice",
+        "questions": [
+          {
+            "id": "mech02-01-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/mech02-01.png",
+              "alt": "At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "All points share velocity in pure translation. For fixed-axis rotation each point has tangential and normal acceleration components. ω=ω₀+αt for constant α; v=rω; aₜ=rα; aₙ=rω²"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "All points share velocity in pure translation. For fixed-axis rotation each point has tangential and normal acceleration components.",
+              "ω=ω₀+αt for constant α; v=rω; aₜ=rα; aₙ=rω²"
+            ],
+            "answer": "All points share velocity in pure translation. For fixed-axis rotation each point has tangential and normal acceleration components. ω=ω₀+αt for constant α; v=rω; aₜ=rα; aₙ=rω²"
+          },
+          {
+            "id": "mech02-01-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components.",
+            "image": {
+              "path": "images/mech02-01.png",
+              "alt": "At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "ω=ω₀+αt for constant α; v=rω; aₜ=rα; aₙ=rω²",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "All points share velocity in pure translation. For fixed-axis rotation each point has tangential and normal acceleration components."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "ω=ω₀+αt for constant α; v=rω; aₜ=rα; aₙ=rω²"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Multiply r by ω, α and ω² respectively"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "normal acceleration points toward the axis."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "1 m/s; .6 and 5 m/s²"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — At r=.2 m, ω=5 rad/s and α=3 rad/s² find speed and acceleration components.",
+              "Choose the model — All points share velocity in pure translation. For fixed-axis rotation each point has tangential and normal acceleration components.",
+              "Choose the relationship — ω=ω₀+αt for constant α; v=rω; aₜ=rα; aₙ=rω²",
+              "Calculate — Multiply r by ω, α and ω² respectively",
+              "Calculate — normal acceleration points toward the axis.",
+              "Report the result — 1 m/s; .6 and 5 m/s²"
+            ],
+            "answer": "1 m/s; .6 and 5 m/s²"
+          },
+          {
+            "id": "mech02-01-q01",
+            "mode": "guided",
+            "prompt": "For r=.5 m, ω=4 rad/s and α=2 rad/s² find speed and components.",
+            "hint": "ω=ω₀+αt for constant α; v=rω; aₜ=rα; aₙ=rω²",
+            "solutionSteps": [
+              "v=.5×4; aₜ=.5×2; aₙ=.5×4²."
+            ],
+            "answer": "2 m/s; 1 and 8 m/s²",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "For r=.5 m, ω=4 rad/s and α=2 rad/s² find speed and components."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "v=.5×4; aₜ=.5×2; aₙ=.5×4²."
+              },
+              {
+                "title": "Answer",
+                "explanation": "2 m/s; 1 and 8 m/s²"
+              }
+            ]
+          },
+          {
+            "id": "mech02-01-q02",
+            "mode": "independent",
+            "prompt": "What happens to normal acceleration when ω doubles?",
+            "solutionSteps": [
+              "Hold r fixed and compare (2ω)² with ω²."
+            ],
+            "answer": "It quadruples.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "What happens to normal acceleration when ω doubles?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Hold r fixed and compare (2ω)² with ω²."
+              },
+              {
+                "title": "Answer",
+                "explanation": "It quadruples."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "mech02-02",
+      "title": "Relative motion and instantaneous center",
+      "whatItIs": "Draw the position vector from reference point to target point. An instantaneous zero-velocity point can simplify velocities; its acceleration can be nonzero.",
+      "whatItSolves": "Relate velocities and accelerations of two points on a planar rigid body.",
+      "formulas": [
+        {
+          "expression": "vB=vA+ω×rB/A"
+        },
+        {
+          "expression": "aB=aA+α×rB/A+ω×(ω×rB/A)"
+        }
+      ],
+      "workedExample": {
+        "prompt": "B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB.",
+        "steps": [
+          "Read the problem — B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB.",
+          "Choose the model — Draw the position vector from reference point to target point. An instantaneous zero-velocity point can simplify velocities; its acceleration can be nonzero.",
+          "Choose the relationship — vB=vA+ω×rB/A; aB=aA+α×rB/A+ω×(ω×rB/A)",
+          "Calculate — Rotate the rightward relative vector 90° counterclockwise and add the translation.",
+          "Report the result — 3 m/s right and 4 m/s up"
+        ],
+        "answer": "3 m/s right and 4 m/s up",
+        "image": {
+          "path": "images/mech02-02.png",
+          "alt": "B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Draw the position vector from reference point to target point. An instantaneous zero-velocity point can simplify velocities; its acceleration can be nonzero."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "vB=vA+ω×rB/A; aB=aA+α×rB/A+ω×(ω×rB/A)"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Rotate the rightward relative vector 90° counterclockwise and add the translation."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "3 m/s right and 4 m/s up"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "mech02-02-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Relative motion and instantaneous center” help with?",
+          "back": "Relate velocities and accelerations of two points on a planar rigid body."
+        },
+        {
+          "id": "mech02-02-c02",
+          "kind": "procedure",
+          "front": "B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB. Before calculating, recall the setup.",
+          "back": "Rotate the rightward relative vector 90° counterclockwise and add the translation."
+        },
+        {
+          "id": "mech02-02-c03",
+          "kind": "application",
+          "front": "For a rolling wheel of radius .4 m with center speed 2 m/s, find angular speed.",
+          "back": "Use the no-slip constraint vG=rω. Answer: 5 rad/s"
+        }
+      ],
+      "practiceSet": {
+        "id": "mech02-02-set",
+        "title": "Relative motion and instantaneous center Practice",
+        "questions": [
+          {
+            "id": "mech02-02-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/mech02-02.png",
+              "alt": "B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Draw the position vector from reference point to target point. An instantaneous zero-velocity point can simplify velocities; its acceleration can be nonzero. vB=vA+ω×rB/A; aB=aA+α×rB/A+ω×(ω×rB/A)"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Draw the position vector from reference point to target point. An instantaneous zero-velocity point can simplify velocities; its acceleration can be nonzero.",
+              "vB=vA+ω×rB/A; aB=aA+α×rB/A+ω×(ω×rB/A)"
+            ],
+            "answer": "Draw the position vector from reference point to target point. An instantaneous zero-velocity point can simplify velocities; its acceleration can be nonzero. vB=vA+ω×rB/A; aB=aA+α×rB/A+ω×(ω×rB/A)"
+          },
+          {
+            "id": "mech02-02-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB.",
+            "image": {
+              "path": "images/mech02-02.png",
+              "alt": "B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "vB=vA+ω×rB/A; aB=aA+α×rB/A+ω×(ω×rB/A)",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Draw the position vector from reference point to target point. An instantaneous zero-velocity point can simplify velocities; its acceleration can be nonzero."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "vB=vA+ω×rB/A; aB=aA+α×rB/A+ω×(ω×rB/A)"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Rotate the rightward relative vector 90° counterclockwise and add the translation."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "3 m/s right and 4 m/s up"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — B is 2 m right of A; A moves right at 3 m/s and ω=2 rad/s counterclockwise. Find vB.",
+              "Choose the model — Draw the position vector from reference point to target point. An instantaneous zero-velocity point can simplify velocities; its acceleration can be nonzero.",
+              "Choose the relationship — vB=vA+ω×rB/A; aB=aA+α×rB/A+ω×(ω×rB/A)",
+              "Calculate — Rotate the rightward relative vector 90° counterclockwise and add the translation.",
+              "Report the result — 3 m/s right and 4 m/s up"
+            ],
+            "answer": "3 m/s right and 4 m/s up"
+          },
+          {
+            "id": "mech02-02-q01",
+            "mode": "guided",
+            "prompt": "A moves up at 1 m/s; B is 1 m right of A; ω=3 rad/s clockwise. Find vB.",
+            "hint": "vB=vA+ω×rB/A; aB=aA+α×rB/A+ω×(ω×rB/A)",
+            "solutionSteps": [
+              "The clockwise relative velocity of B is 3 m/s down. Add 1 m/s up."
+            ],
+            "answer": "2 m/s down",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A moves up at 1 m/s; B is 1 m right of A; ω=3 rad/s clockwise. Find vB."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "The clockwise relative velocity of B is 3 m/s down. Add 1 m/s up."
+              },
+              {
+                "title": "Answer",
+                "explanation": "2 m/s down"
+              }
+            ]
+          },
+          {
+            "id": "mech02-02-q02",
+            "mode": "independent",
+            "prompt": "For a rolling wheel of radius .4 m with center speed 2 m/s, find angular speed.",
+            "solutionSteps": [
+              "Use the no-slip constraint vG=rω."
+            ],
+            "answer": "5 rad/s",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "For a rolling wheel of radius .4 m with center speed 2 m/s, find angular speed."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Use the no-slip constraint vG=rω."
+              },
+              {
+                "title": "Answer",
+                "explanation": "5 rad/s"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "mech02-03",
+      "title": "Mass moment of inertia",
+      "whatItIs": "Use the mass moment rather than the cross-sectional area moment, and specify the axis before calculating.",
+      "whatItSolves": "Quantify resistance to angular acceleration about a given axis.",
+      "formulas": [
+        {
+          "expression": "I=∫r²dm"
+        },
+        {
+          "expression": "I_O=I_G+md²"
+        },
+        {
+          "expression": "I_G of uniform slender rod=mL²/12"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod.",
+        "steps": [
+          "Read the problem — Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod.",
+          "Choose the model — Use the mass moment rather than the cross-sectional area moment, and specify the axis before calculating.",
+          "Choose the relationship — I=∫r²dm; I_O=I_G+md²; I_G of uniform slender rod=mL²/12",
+          "Calculate — Compute centroidal inertia 2 kg·m², then add 6(1²).",
+          "Report the result — 8 kg·m²"
+        ],
+        "answer": "8 kg·m²",
+        "image": {
+          "path": "images/mech02-03.png",
+          "alt": "Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Use the mass moment rather than the cross-sectional area moment, and specify the axis before calculating."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "I=∫r²dm; I_O=I_G+md²; I_G of uniform slender rod=mL²/12"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Compute centroidal inertia 2 kg·m², then add 6(1²)."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "8 kg·m²"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "mech02-03-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Mass moment of inertia” help with?",
+          "back": "Quantify resistance to angular acceleration about a given axis."
+        },
+        {
+          "id": "mech02-03-c02",
+          "kind": "procedure",
+          "front": "Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod. Before calculating, recall the setup.",
+          "back": "Compute centroidal inertia 2 kg·m², then add 6(1²)."
+        },
+        {
+          "id": "mech02-03-c03",
+          "kind": "application",
+          "front": "Two point masses of 2 kg are each 3 m from an axis. Find I.",
+          "back": "Sum mr² over both particles: 2×(2×3²). Answer: 36 kg·m²"
+        }
+      ],
+      "practiceSet": {
+        "id": "mech02-03-set",
+        "title": "Mass moment of inertia Practice",
+        "questions": [
+          {
+            "id": "mech02-03-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/mech02-03.png",
+              "alt": "Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Use the mass moment rather than the cross-sectional area moment, and specify the axis before calculating. I=∫r²dm; I_O=I_G+md²; I_G of uniform slender rod=mL²/12"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Use the mass moment rather than the cross-sectional area moment, and specify the axis before calculating.",
+              "I=∫r²dm; I_O=I_G+md²; I_G of uniform slender rod=mL²/12"
+            ],
+            "answer": "Use the mass moment rather than the cross-sectional area moment, and specify the axis before calculating. I=∫r²dm; I_O=I_G+md²; I_G of uniform slender rod=mL²/12"
+          },
+          {
+            "id": "mech02-03-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod.",
+            "image": {
+              "path": "images/mech02-03.png",
+              "alt": "Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "I=∫r²dm; I_O=I_G+md²; I_G of uniform slender rod=mL²/12",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Use the mass moment rather than the cross-sectional area moment, and specify the axis before calculating."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "I=∫r²dm; I_O=I_G+md²; I_G of uniform slender rod=mL²/12"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Compute centroidal inertia 2 kg·m², then add 6(1²)."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "8 kg·m²"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Find inertia about the end of a uniform 6 kg, 2 m rod, axis perpendicular to rod.",
+              "Choose the model — Use the mass moment rather than the cross-sectional area moment, and specify the axis before calculating.",
+              "Choose the relationship — I=∫r²dm; I_O=I_G+md²; I_G of uniform slender rod=mL²/12",
+              "Calculate — Compute centroidal inertia 2 kg·m², then add 6(1²).",
+              "Report the result — 8 kg·m²"
+            ],
+            "answer": "8 kg·m²"
+          },
+          {
+            "id": "mech02-03-q01",
+            "mode": "guided",
+            "prompt": "Find end inertia of a uniform 3 kg, 4 m rod about a perpendicular axis.",
+            "hint": "I=∫r²dm; I_O=I_G+md²; I_G of uniform slender rod=mL²/12",
+            "solutionSteps": [
+              "I_G=3×4²/12=4 and md²=3×2²=12."
+            ],
+            "answer": "16 kg·m²",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Find end inertia of a uniform 3 kg, 4 m rod about a perpendicular axis."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "I_G=3×4²/12=4 and md²=3×2²=12."
+              },
+              {
+                "title": "Answer",
+                "explanation": "16 kg·m²"
+              }
+            ]
+          },
+          {
+            "id": "mech02-03-q02",
+            "mode": "independent",
+            "prompt": "Two point masses of 2 kg are each 3 m from an axis. Find I.",
+            "solutionSteps": [
+              "Sum mr² over both particles: 2×(2×3²)."
+            ],
+            "answer": "36 kg·m²",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Two point masses of 2 kg are each 3 m from an axis. Find I."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Sum mr² over both particles: 2×(2×3²)."
+              },
+              {
+                "title": "Answer",
+                "explanation": "36 kg·m²"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "mech02-04",
+      "title": "Force and acceleration",
+      "whatItIs": "Draw the free-body diagram, identify the mass center, and apply translational and rotational equations with consistent signs.",
+      "whatItSolves": "Find translation and rotation from applied forces and moments.",
+      "formulas": [
+        {
+          "expression": "ΣF=m aG"
+        },
+        {
+          "expression": "ΣM_G=I_G α"
+        },
+        {
+          "expression": "for a fixed inertial pivot ΣM_O=I_O α"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α.",
+        "steps": [
+          "Read the problem — A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α.",
+          "Choose the model — Draw the free-body diagram, identify the mass center, and apply translational and rotational equations with consistent signs.",
+          "Choose the relationship — ΣF=m aG; ΣM_G=I_G α; for a fixed inertial pivot ΣM_O=I_O α",
+          "Calculate — Divide net moment by I_O and retain clockwise direction.",
+          "Report the result — 3 rad/s² clockwise"
+        ],
+        "answer": "3 rad/s² clockwise",
+        "image": {
+          "path": "images/mech02-04.png",
+          "alt": "A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Draw the free-body diagram, identify the mass center, and apply translational and rotational equations with consistent signs."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "ΣF=m aG; ΣM_G=I_G α; for a fixed inertial pivot ΣM_O=I_O α"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Divide net moment by I_O and retain clockwise direction."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "3 rad/s² clockwise"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "mech02-04-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Force and acceleration” help with?",
+          "back": "Find translation and rotation from applied forces and moments."
+        },
+        {
+          "id": "mech02-04-c02",
+          "kind": "procedure",
+          "front": "A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α. Before calculating, recall the setup.",
+          "back": "Divide net moment by I_O and retain clockwise direction."
+        },
+        {
+          "id": "mech02-04-c03",
+          "kind": "application",
+          "front": "Net moment about G is −9 N·m and I_G=3 kg·m². Find α.",
+          "back": "Divide −9 by 3. The sign indicates clockwise if counterclockwise is positive. Answer: −3 rad/s²"
+        }
+      ],
+      "practiceSet": {
+        "id": "mech02-04-set",
+        "title": "Force and acceleration Practice",
+        "questions": [
+          {
+            "id": "mech02-04-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/mech02-04.png",
+              "alt": "A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Draw the free-body diagram, identify the mass center, and apply translational and rotational equations with consistent signs. ΣF=m aG; ΣM_G=I_G α; for a fixed inertial pivot ΣM_O=I_O α"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Draw the free-body diagram, identify the mass center, and apply translational and rotational equations with consistent signs.",
+              "ΣF=m aG; ΣM_G=I_G α; for a fixed inertial pivot ΣM_O=I_O α"
+            ],
+            "answer": "Draw the free-body diagram, identify the mass center, and apply translational and rotational equations with consistent signs. ΣF=m aG; ΣM_G=I_G α; for a fixed inertial pivot ΣM_O=I_O α"
+          },
+          {
+            "id": "mech02-04-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α.",
+            "image": {
+              "path": "images/mech02-04.png",
+              "alt": "A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "ΣF=m aG; ΣM_G=I_G α; for a fixed inertial pivot ΣM_O=I_O α",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Draw the free-body diagram, identify the mass center, and apply translational and rotational equations with consistent signs."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "ΣF=m aG; ΣM_G=I_G α; for a fixed inertial pivot ΣM_O=I_O α"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Divide net moment by I_O and retain clockwise direction."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "3 rad/s² clockwise"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A stationary pivot supports a body with I_O=4 kg·m². Net moment is 12 N·m clockwise. Find α.",
+              "Choose the model — Draw the free-body diagram, identify the mass center, and apply translational and rotational equations with consistent signs.",
+              "Choose the relationship — ΣF=m aG; ΣM_G=I_G α; for a fixed inertial pivot ΣM_O=I_O α",
+              "Calculate — Divide net moment by I_O and retain clockwise direction.",
+              "Report the result — 3 rad/s² clockwise"
+            ],
+            "answer": "3 rad/s² clockwise"
+          },
+          {
+            "id": "mech02-04-q01",
+            "mode": "guided",
+            "prompt": "A 10 kg body has a net horizontal force of 35 N right. Find aG.",
+            "hint": "ΣF=m aG; ΣM_G=I_G α; for a fixed inertial pivot ΣM_O=I_O α",
+            "solutionSteps": [
+              "Divide signed net force by mass."
+            ],
+            "answer": "3.5 m/s² right",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A 10 kg body has a net horizontal force of 35 N right. Find aG."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Divide signed net force by mass."
+              },
+              {
+                "title": "Answer",
+                "explanation": "3.5 m/s² right"
+              }
+            ]
+          },
+          {
+            "id": "mech02-04-q02",
+            "mode": "independent",
+            "prompt": "Net moment about G is −9 N·m and I_G=3 kg·m². Find α.",
+            "solutionSteps": [
+              "Divide −9 by 3. The sign indicates clockwise if counterclockwise is positive."
+            ],
+            "answer": "−3 rad/s²",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Net moment about G is −9 N·m and I_G=3 kg·m². Find α."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Divide −9 by 3. The sign indicates clockwise if counterclockwise is positive."
+              },
+              {
+                "title": "Answer",
+                "explanation": "−3 rad/s²"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "mech02-05",
+      "title": "Work and energy",
+      "whatItIs": "Account for translational and rotational kinetic energy. Include gravity either in potential energy or as external work once.",
+      "whatItSolves": "Find speed after force, torque, or elevation changes.",
+      "formulas": [
+        {
+          "expression": "T=½mvG²+½I_Gω²"
+        },
+        {
+          "expression": "T₂−T₁=ΣU₁→₂"
+        },
+        {
+          "expression": "U=τΔθ for constant torque"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω.",
+        "steps": [
+          "Read the problem — A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω.",
+          "Choose the model — Account for translational and rotational kinetic energy. Include gravity either in potential energy or as external work once.",
+          "Choose the relationship — T=½mvG²+½I_Gω²; T₂−T₁=ΣU₁→₂; U=τΔθ for constant torque",
+          "Calculate — Work=16 J",
+          "Calculate — set it equal to ½Iω².",
+          "Report the result — 4 rad/s"
+        ],
+        "answer": "4 rad/s",
+        "image": {
+          "path": "images/mech02-05.png",
+          "alt": "A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Account for translational and rotational kinetic energy. Include gravity either in potential energy or as external work once."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "T=½mvG²+½I_Gω²; T₂−T₁=ΣU₁→₂; U=τΔθ for constant torque"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Work=16 J"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "set it equal to ½Iω²."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "4 rad/s"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "mech02-05-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Work and energy” help with?",
+          "back": "Find speed after force, torque, or elevation changes."
+        },
+        {
+          "id": "mech02-05-c02",
+          "kind": "procedure",
+          "front": "A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω. Before calculating, recall the setup.",
+          "back": "Work=16 J; set it equal to ½Iω²."
+        },
+        {
+          "id": "mech02-05-c03",
+          "kind": "application",
+          "front": "A 4 kg body translates at 3 m/s while I_G=.5 kg·m² and ω=4 rad/s. Find total T.",
+          "back": "Translation contributes 18 J and rotation contributes 4 J. Answer: 22 J"
+        }
+      ],
+      "practiceSet": {
+        "id": "mech02-05-set",
+        "title": "Work and energy Practice",
+        "questions": [
+          {
+            "id": "mech02-05-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/mech02-05.png",
+              "alt": "A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Account for translational and rotational kinetic energy. Include gravity either in potential energy or as external work once. T=½mvG²+½I_Gω²; T₂−T₁=ΣU₁→₂; U=τΔθ for constant torque"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Account for translational and rotational kinetic energy. Include gravity either in potential energy or as external work once.",
+              "T=½mvG²+½I_Gω²; T₂−T₁=ΣU₁→₂; U=τΔθ for constant torque"
+            ],
+            "answer": "Account for translational and rotational kinetic energy. Include gravity either in potential energy or as external work once. T=½mvG²+½I_Gω²; T₂−T₁=ΣU₁→₂; U=τΔθ for constant torque"
+          },
+          {
+            "id": "mech02-05-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω.",
+            "image": {
+              "path": "images/mech02-05.png",
+              "alt": "A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "T=½mvG²+½I_Gω²; T₂−T₁=ΣU₁→₂; U=τΔθ for constant torque",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Account for translational and rotational kinetic energy. Include gravity either in potential energy or as external work once."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "T=½mvG²+½I_Gω²; T₂−T₁=ΣU₁→₂; U=τΔθ for constant torque"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Work=16 J"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "set it equal to ½Iω²."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "4 rad/s"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A rotor at rest with I=2 kg·m² receives constant net torque 4 N·m through 4 rad. Find ω.",
+              "Choose the model — Account for translational and rotational kinetic energy. Include gravity either in potential energy or as external work once.",
+              "Choose the relationship — T=½mvG²+½I_Gω²; T₂−T₁=ΣU₁→₂; U=τΔθ for constant torque",
+              "Calculate — Work=16 J",
+              "Calculate — set it equal to ½Iω².",
+              "Report the result — 4 rad/s"
+            ],
+            "answer": "4 rad/s"
+          },
+          {
+            "id": "mech02-05-q01",
+            "mode": "guided",
+            "prompt": "I=1 kg·m², starts at rest, net torque 3 N·m through 6 rad. Find ω.",
+            "hint": "T=½mvG²+½I_Gω²; T₂−T₁=ΣU₁→₂; U=τΔθ for constant torque",
+            "solutionSteps": [
+              "3×6=18 J=½ω²."
+            ],
+            "answer": "6 rad/s",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "I=1 kg·m², starts at rest, net torque 3 N·m through 6 rad. Find ω."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "3×6=18 J=½ω²."
+              },
+              {
+                "title": "Answer",
+                "explanation": "6 rad/s"
+              }
+            ]
+          },
+          {
+            "id": "mech02-05-q02",
+            "mode": "independent",
+            "prompt": "A 4 kg body translates at 3 m/s while I_G=.5 kg·m² and ω=4 rad/s. Find total T.",
+            "solutionSteps": [
+              "Translation contributes 18 J and rotation contributes 4 J."
+            ],
+            "answer": "22 J",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A 4 kg body translates at 3 m/s while I_G=.5 kg·m² and ω=4 rad/s. Find total T."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Translation contributes 18 J and rotation contributes 4 J."
+              },
+              {
+                "title": "Answer",
+                "explanation": "22 J"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "mech02-06",
+      "title": "Impulse and momentum",
+      "whatItIs": "Choose the time interval and check which impulses are negligible. Angular momentum about a fixed axis changes by the net angular impulse.",
+      "whatItSolves": "Find changes in velocity due to brief forces or torque.",
+      "formulas": [
+        {
+          "expression": "∫ΣFdt=m(vG₂−vG₁)"
+        },
+        {
+          "expression": "∫ΣM_Odt=I_O(ω₂−ω₁) for fixed-axis rotation"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω.",
+        "steps": [
+          "Read the problem — A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω.",
+          "Choose the model — Choose the time interval and check which impulses are negligible. Angular momentum about a fixed axis changes by the net angular impulse.",
+          "Choose the relationship — ∫ΣFdt=m(vG₂−vG₁); ∫ΣM_Odt=I_O(ω₂−ω₁) for fixed-axis rotation",
+          "Calculate — Angular impulse is 6 N·m·s.",
+          "Calculate — Divide by I for +3 rad/s and add initial speed.",
+          "Report the result — 5 rad/s"
+        ],
+        "answer": "5 rad/s",
+        "image": {
+          "path": "images/mech02-06.png",
+          "alt": "A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Choose the time interval and check which impulses are negligible. Angular momentum about a fixed axis changes by the net angular impulse."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "∫ΣFdt=m(vG₂−vG₁); ∫ΣM_Odt=I_O(ω₂−ω₁) for fixed-axis rotation"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Angular impulse is 6 N·m·s."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Divide by I for +3 rad/s and add initial speed."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "5 rad/s"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "mech02-06-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Impulse and momentum” help with?",
+          "back": "Find changes in velocity due to brief forces or torque."
+        },
+        {
+          "id": "mech02-06-c02",
+          "kind": "procedure",
+          "front": "A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω. Before calculating, recall the setup.",
+          "back": "Angular impulse is 6 N·m·s. Divide by I for +3 rad/s and add initial speed."
+        },
+        {
+          "id": "mech02-06-c03",
+          "kind": "application",
+          "front": "For a fixed-axis rotor with I=4 and initial ω=5, a braking angular impulse of 12 N·m·s acts. Find final ω.",
+          "back": "Δω=−12/4=−3 rad/s; add to the initial +5. Answer: 2 rad/s in the initial direction."
+        }
+      ],
+      "practiceSet": {
+        "id": "mech02-06-set",
+        "title": "Impulse and momentum Practice",
+        "questions": [
+          {
+            "id": "mech02-06-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/mech02-06.png",
+              "alt": "A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Choose the time interval and check which impulses are negligible. Angular momentum about a fixed axis changes by the net angular impulse. ∫ΣFdt=m(vG₂−vG₁); ∫ΣM_Odt=I_O(ω₂−ω₁) for fixed-axis rotation"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Choose the time interval and check which impulses are negligible. Angular momentum about a fixed axis changes by the net angular impulse.",
+              "∫ΣFdt=m(vG₂−vG₁); ∫ΣM_Odt=I_O(ω₂−ω₁) for fixed-axis rotation"
+            ],
+            "answer": "Choose the time interval and check which impulses are negligible. Angular momentum about a fixed axis changes by the net angular impulse. ∫ΣFdt=m(vG₂−vG₁); ∫ΣM_Odt=I_O(ω₂−ω₁) for fixed-axis rotation"
+          },
+          {
+            "id": "mech02-06-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω.",
+            "image": {
+              "path": "images/mech02-06.png",
+              "alt": "A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "∫ΣFdt=m(vG₂−vG₁); ∫ΣM_Odt=I_O(ω₂−ω₁) for fixed-axis rotation",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Choose the time interval and check which impulses are negligible. Angular momentum about a fixed axis changes by the net angular impulse."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "∫ΣFdt=m(vG₂−vG₁); ∫ΣM_Odt=I_O(ω₂−ω₁) for fixed-axis rotation"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Angular impulse is 6 N·m·s."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Divide by I for +3 rad/s and add initial speed."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "5 rad/s"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A 2 kg·m² rotor at 2 rad/s experiences 6 N·m in its direction for 1 s. Find final ω.",
+              "Choose the model — Choose the time interval and check which impulses are negligible. Angular momentum about a fixed axis changes by the net angular impulse.",
+              "Choose the relationship — ∫ΣFdt=m(vG₂−vG₁); ∫ΣM_Odt=I_O(ω₂−ω₁) for fixed-axis rotation",
+              "Calculate — Angular impulse is 6 N·m·s.",
+              "Calculate — Divide by I for +3 rad/s and add initial speed.",
+              "Report the result — 5 rad/s"
+            ],
+            "answer": "5 rad/s"
+          },
+          {
+            "id": "mech02-06-q01",
+            "mode": "guided",
+            "prompt": "A 5 kg cart receives 15 N·s to the right. Find change in velocity.",
+            "hint": "∫ΣFdt=m(vG₂−vG₁); ∫ΣM_Odt=I_O(ω₂−ω₁) for fixed-axis rotation",
+            "solutionSteps": [
+              "Δv=impulse/m=15/5."
+            ],
+            "answer": "3 m/s right",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A 5 kg cart receives 15 N·s to the right. Find change in velocity."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Δv=impulse/m=15/5."
+              },
+              {
+                "title": "Answer",
+                "explanation": "3 m/s right"
+              }
+            ]
+          },
+          {
+            "id": "mech02-06-q02",
+            "mode": "independent",
+            "prompt": "For a fixed-axis rotor with I=4 and initial ω=5, a braking angular impulse of 12 N·m·s acts. Find final ω.",
+            "solutionSteps": [
+              "Δω=−12/4=−3 rad/s; add to the initial +5."
+            ],
+            "answer": "2 rad/s in the initial direction.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "For a fixed-axis rotor with I=4 and initial ω=5, a braking angular impulse of 12 N·m·s acts. Find final ω."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Δω=−12/4=−3 rad/s; add to the initial +5."
+              },
+              {
+                "title": "Answer",
+                "explanation": "2 rad/s in the initial direction."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    }
+  ]
+}

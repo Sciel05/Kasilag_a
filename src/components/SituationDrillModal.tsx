@@ -13,6 +13,18 @@ import { WebView } from 'react-native-webview';
 import { colors, typography, radii, spacing } from '../theme';
 import { Situation, Formula, Cluster } from '../types';
 import { mockTemplates } from '../data/mock/templates';
+import { practiceService } from '../services/practiceService';
+import {
+  practiceTimerService,
+  PracticeTimerSnapshot,
+} from '../services/practiceTimerService';
+import {
+  PracticeTimerBar,
+  PracticeTimerExpiredModal,
+  PracticeTimerSelector,
+} from './PracticeTimerUI';
+import { BeamDiagram } from './BeamDiagram';
+import { FormulaText } from './FormulaText';
 import {
   CloseIcon,
   ClockIcon,
@@ -38,6 +50,14 @@ interface SituationDrillModalProps {
     mistakeType?: string
   ) => Promise<any>;
   onOpenSource?: (sourceId: string) => void;
+  initialConfig?: {
+    clusters?: Cluster[];
+    timerEnabled?: boolean;
+    questionCount?: number;
+    targetSituationIds?: string[];
+    hideMethodDisclosure?: boolean;
+    resumeSaved?: boolean;
+  } | null;
 }
 
 type DrillPhase = 'setup' | 'drill' | 'review';
@@ -48,6 +68,7 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
   onClose,
   onRecordAttempt,
   onOpenSource,
+  initialConfig,
 }) => {
   // Phase
   const [phase, setPhase] = useState<DrillPhase>('setup');
@@ -55,15 +76,86 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
   // Setup options
   const [selectedCluster, setSelectedCluster] = useState<string>('All');
   const [situationCount, setSituationCount] = useState<number>(1);
-  const [timerSeconds, setTimerSeconds] = useState<number>(300); // 5 min default
+  const [timerMode, setTimerMode] = useState<'untimed' | 'timed'>(() =>
+    practiceTimerService.getLastPreference().mode
+  );
+  const [timerMinutes, setTimerMinutes] = useState<number>(() =>
+    practiceTimerService.getLastPreference().minutes || 10
+  );
+  const [timerSnapshot, setTimerSnapshot] = useState<PracticeTimerSnapshot | null>(null);
   const [isExamMode, setIsExamMode] = useState<boolean>(false);
+  const [mixedMethodHidden, setMixedMethodHidden] = useState<boolean>(false);
 
   // Active drill states
   const [activeSituations, setActiveSituations] = useState<Situation[]>([]);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
-  const [timeRemaining, setTimeRemaining] = useState<number>(300);
   const [formulaDrawerOpen, setFormulaDrawerOpen] = useState<boolean>(false);
   const [wasAssisted, setWasAssisted] = useState<boolean>(false);
+
+  // Sync setup options when launched from Custom Set, Saved Resume, or targeted Rework
+  useEffect(() => {
+    if (visible) {
+      const pref = practiceTimerService.getLastPreference();
+      if (initialConfig) {
+        if (initialConfig.resumeSaved) {
+          const saved = practiceService.getSavedUnfinishedDrill();
+          if (saved) {
+            const restored = situations.filter((s) =>
+              saved.activeSituationIds.includes(s.id)
+            );
+            if (restored.length > 0) {
+              setActiveSituations(restored);
+              setSelectedAnswers(saved.selectedAnswers || {});
+              const existingTimer = practiceTimerService.getSnapshot('situation_drill');
+              if (existingTimer && !existingTimer.finished) {
+                setTimerSnapshot(existingTimer);
+              } else {
+                practiceTimerService.startTimer(
+                  'situation_drill',
+                  saved.timerEnabled ? Math.max(1, Math.round((saved.timeRemaining || 300) / 60)) : null
+                );
+                setTimerSnapshot(practiceTimerService.getSnapshot('situation_drill'));
+              }
+              setWasAssisted(Boolean(saved.wasAssisted));
+              setMixedMethodHidden(Boolean(saved.hideMethodDisclosure));
+              setFormulaDrawerOpen(false);
+              setPhase('drill');
+              return;
+            }
+          }
+        }
+        if (initialConfig.targetSituationIds && initialConfig.targetSituationIds.length > 0) {
+          const targeted = situations.filter((s) =>
+            initialConfig.targetSituationIds!.includes(s.id)
+          );
+          if (targeted.length > 0) {
+            setSelectedCluster('All');
+            setActiveSituations(targeted);
+            setSelectedAnswers({});
+            const mins = initialConfig.timerEnabled === false ? null : pref.mode === 'untimed' ? null : pref.minutes;
+            practiceTimerService.startTimer('situation_drill', mins);
+            setTimerSnapshot(practiceTimerService.getSnapshot('situation_drill'));
+            setMixedMethodHidden(Boolean(initialConfig.hideMethodDisclosure));
+            setFormulaDrawerOpen(false);
+            setWasAssisted(false);
+            setPhase('drill');
+            return;
+          }
+        }
+        setSelectedCluster(initialConfig.clusters?.[0] || 'All');
+        setTimerMode(initialConfig.timerEnabled === false ? 'untimed' : pref.mode);
+        setTimerMinutes(pref.minutes || 10);
+        setSituationCount(initialConfig.questionCount && initialConfig.questionCount >= 10 ? 2 : 1);
+        setMixedMethodHidden(Boolean(initialConfig.hideMethodDisclosure));
+        setPhase('setup');
+      } else {
+        setTimerMode(pref.mode);
+        setTimerMinutes(pref.minutes || 10);
+      }
+    } else if (!visible) {
+      setPhase('setup');
+    }
+  }, [visible, initialConfig, situations]);
 
   // Timer interval
   const timerRef = useRef<any>(null);
@@ -94,34 +186,37 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
   }, [currentTopicTemplate]);
 
   const handleStartDrill = () => {
-    const list = filteredSituations.slice(0, situationCount);
+    // Prioritize fresh (previously unseen) problems first
+    const sortedByFreshness = [...filteredSituations].sort((a, b) => {
+      const aSeen = practiceService.hasAttemptedProblem(a.id) ? 1 : 0;
+      const bSeen = practiceService.hasAttemptedProblem(b.id) ? 1 : 0;
+      return aSeen - bSeen;
+    });
+    const list = sortedByFreshness.slice(0, situationCount);
     if (list.length === 0) return;
     setActiveSituations(list);
     setSelectedAnswers({});
-    setTimeRemaining(timerSeconds);
+    practiceTimerService.startTimer(
+      'situation_drill',
+      timerMode === 'untimed' ? null : timerMinutes
+    );
+    setTimerSnapshot(practiceTimerService.getSnapshot('situation_drill'));
     setFormulaDrawerOpen(false);
     setWasAssisted(false);
     setPhase('drill');
   };
 
-  // Timer countdown
+  // Timestamp-backed timer sync
   useEffect(() => {
-    if (phase === 'drill' && timerSeconds > 0) {
-      timerRef.current = setInterval(() => {
-        setTimeRemaining((prev) => {
-          if (prev <= 1) {
-            clearInterval(timerRef.current);
-            handleSubmitDrill();
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    }
+    if (!visible || phase !== 'drill') return;
+    setTimerSnapshot(practiceTimerService.getSnapshot('situation_drill'));
+    timerRef.current = setInterval(() => {
+      setTimerSnapshot(practiceTimerService.getSnapshot('situation_drill'));
+    }, 500);
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [phase, timerSeconds]);
+  }, [visible, phase]);
 
   const handleOpenFormulaDrawer = () => {
     setFormulaDrawerOpen(true);
@@ -138,15 +233,37 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
 
   const handleSubmitDrill = () => {
     if (timerRef.current) clearInterval(timerRef.current);
+    const finishedSnap = practiceTimerService.finishTimer('situation_drill');
+    setTimerSnapshot(finishedSnap);
 
-    // Calculate correctness
+    // Calculate correctness and track unseen/fresh problem status
     activeSituations.forEach((sit) => {
+      const wasUnseen = !practiceService.hasAttemptedProblem(sit.id);
+      practiceService.markProblemAttempted(sit.id);
       const allCorrect = sit.questions.every(
         (q) => selectedAnswers[q.id] === q.correctLabel
       );
       const mistakeType = allCorrect
         ? undefined
-        : 'Board drill multiple choice error';
+        : 'Incorrect response on connected problem';
+
+      practiceService.recordPracticeActivity({
+        source: 'situation',
+        itemId: sit.id,
+        title: sit.topic,
+        cluster: sit.cluster,
+        responseType: 'mcq',
+        isCorrect: allCorrect,
+        isAssisted: wasAssisted,
+        hintsUsed: wasAssisted ? 1 : 0,
+        isFirstAttempt: wasUnseen,
+        wasPreviouslyUnseen: wasUnseen,
+        durationSeconds: finishedSnap?.activeTimeSpentSeconds,
+        selectedDurationSeconds: finishedSnap?.selectedDurationSeconds,
+        activeTimeSpentSeconds: finishedSnap?.activeTimeSpentSeconds,
+        extraTimeAddedSeconds: finishedSnap?.extraTimeAddedSeconds,
+        mistakeLabel: mistakeType,
+      });
 
       onRecordAttempt(
         sit.id,
@@ -158,7 +275,27 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
       );
     });
 
+    practiceService.clearUnfinishedDrill();
     setPhase('review');
+  };
+
+  const handleSaveAndClose = () => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    const pausedSnap = practiceTimerService.pauseTimer('situation_drill');
+    if (phase === 'drill' && activeSituations.length > 0) {
+      practiceService.saveUnfinishedDrill({
+        activeSituationIds: activeSituations.map((s) => s.id),
+        selectedAnswers,
+        timeRemaining: pausedSnap?.remainingSeconds || 0,
+        timerEnabled: !(pausedSnap?.isUntimed ?? true),
+        wasAssisted,
+        hideMethodDisclosure: mixedMethodHidden,
+        updatedAt: new Date().toISOString(),
+      });
+    }
+    setPhase('setup');
+    setSelectedAnswers({});
+    onClose();
   };
 
   const handleCloseAll = () => {
@@ -167,8 +304,6 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
     setSelectedAnswers({});
     onClose();
   };
-
-  if (!visible) return null;
 
   // Single KaTeX WebView HTML for the Solution Review Screen
   const reviewKaTexHtml = useMemo(() => {
@@ -277,6 +412,8 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
     `;
   }, [phase, activeSituations, selectedAnswers]);
 
+  if (!visible) return null;
+
   return (
     <Modal
       visible={visible}
@@ -297,7 +434,7 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
 
             <ScrollView contentContainerStyle={styles.setupScroll} showsVerticalScrollIndicator={false}>
               <Text style={styles.setupDesc}>
-                Board-exam style situation problem sets with multiple connected sub-questions.
+                Connected multi-question drills from Kasilag starter materials. Not yet aligned to an official board exam syllabus.
               </Text>
 
               {/* Cluster selector */}
@@ -342,30 +479,16 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
                 </View>
               </View>
 
-              {/* Timer selection */}
+              {/* Unified Set-Level Timer Setup */}
               <View style={styles.setupSection}>
-                <Text style={styles.sectionLabel}>Timer</Text>
-                <View style={styles.pillsRow}>
-                  {[
-                    { label: '3 min', val: 180 },
-                    { label: '5 min', val: 300 },
-                    { label: '10 min', val: 600 },
-                    { label: 'Untimed', val: 0 },
-                  ].map((t) => {
-                    const isSelected = timerSeconds === t.val;
-                    return (
-                      <TouchableOpacity
-                        key={t.label}
-                        style={[styles.setupPill, isSelected && styles.setupPillActive]}
-                        onPress={() => setTimerSeconds(t.val)}
-                      >
-                        <Text style={[styles.setupPillText, isSelected && styles.setupPillTextActive]}>
-                          {t.label}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  })}
-                </View>
+                <PracticeTimerSelector
+                  selectedMode={timerMode}
+                  selectedMinutes={timerMinutes}
+                  onChange={(m, mins) => {
+                    setTimerMode(m);
+                    setTimerMinutes(mins);
+                  }}
+                />
               </View>
 
               {/* Practice Mode / Exam Mode Toggle */}
@@ -387,16 +510,40 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
                     onPress={() => setIsExamMode(true)}
                   >
                     <Text style={[styles.modeToggleText, isExamMode && styles.modeToggleTextActive]}>
-                      Exam Mode
+                      Unassisted Mode
                     </Text>
                     <Text style={styles.modeToggleSub}>No formula drawer</Text>
                   </TouchableOpacity>
                 </View>
               </View>
 
+              {/* Mixed / Hide Method Disclosure Toggle */}
+              <View style={styles.setupSection}>
+                <Text style={styles.sectionLabel}>Mixed-Topic Challenge</Text>
+                <TouchableOpacity
+                  style={[
+                    styles.setupPill,
+                    mixedMethodHidden && styles.setupPillActive,
+                    { alignSelf: 'flex-start' },
+                  ]}
+                  onPress={() => setMixedMethodHidden((v) => !v)}
+                >
+                  <Text
+                    style={[
+                      styles.setupPillText,
+                      mixedMethodHidden && styles.setupPillTextActive,
+                    ]}
+                  >
+                    {mixedMethodHidden
+                      ? '✓ Hide required topic / method until review'
+                      : 'Hide required topic / method (Mixed set)'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+
               {/* Start Button */}
               <TouchableOpacity style={styles.startBtn} activeOpacity={0.85} onPress={handleStartDrill}>
-                <Text style={styles.startBtnText}>Start Board Drill</Text>
+                <Text style={styles.startBtnText}>Start Practice Set</Text>
               </TouchableOpacity>
             </ScrollView>
           </View>
@@ -405,15 +552,9 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
         {/* ================= PHASE 2: DRILL EXECUTION ================= */}
         {phase === 'drill' && (
           <View style={styles.drillContainer}>
-            {/* Top Bar with Timer and Formula Drawer Trigger */}
+            {/* Top Bar with Navigation Actions */}
             <View style={styles.topNavbar}>
-              <View style={styles.timerWrap}>
-                <ClockIcon color={colors.roseText} size={16} />
-                <Text style={styles.timerText}>
-                  {timerSeconds > 0 ? formatSecondsToTimer(timeRemaining) : 'Untimed'}
-                </Text>
-              </View>
-
+              <Text style={styles.navTitle}>Active Practice Set</Text>
               <View style={styles.navRightWrap}>
                 {!isExamMode && (
                   <TouchableOpacity
@@ -426,11 +567,43 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
                     </Text>
                   </TouchableOpacity>
                 )}
+                <TouchableOpacity
+                  style={styles.formulaDrawerBtn}
+                  onPress={handleSaveAndClose}
+                >
+                  <Text style={styles.formulaDrawerBtnText}>Save & Exit</Text>
+                </TouchableOpacity>
                 <TouchableOpacity style={styles.closeBtn} onPress={handleCloseAll}>
                   <CloseIcon color={colors.ink} size={18} strokeWidth={2.5} />
                 </TouchableOpacity>
               </View>
             </View>
+
+            {/* Non-overlapping Set Timer Bar */}
+            <PracticeTimerBar
+              snapshot={timerSnapshot}
+              allowPauseResume={!isExamMode}
+              onPauseToggle={() => {
+                if (!timerSnapshot) return;
+                const next = timerSnapshot.isPaused
+                  ? practiceTimerService.resumeTimer('situation_drill')
+                  : practiceTimerService.pauseTimer('situation_drill');
+                setTimerSnapshot(next);
+              }}
+            />
+
+            <PracticeTimerExpiredModal
+              visible={Boolean(timerSnapshot?.isExpired)}
+              setTitle="Mixed / Situation Set"
+              activeTimeSpentSeconds={timerSnapshot?.activeTimeSpentSeconds || 0}
+              onContinueUntimed={() => {
+                setTimerSnapshot(practiceTimerService.continueUntimed('situation_drill'));
+              }}
+              onAddTime={(mins) => {
+                setTimerSnapshot(practiceTimerService.addExtraTime('situation_drill', mins));
+              }}
+              onFinishAndReview={handleSubmitDrill}
+            />
 
             {/* Drill Questions Scroll */}
             <ScrollView contentContainerStyle={styles.drillScroll} showsVerticalScrollIndicator={false}>
@@ -439,12 +612,23 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
                   {/* Shared Given Scenario */}
                   <View style={styles.givenBox}>
                     <View style={styles.givenHeader}>
-                      <View style={styles.clusterBadge}>
-                        <Text style={styles.clusterBadgeText}>{sit.cluster}</Text>
-                      </View>
-                      <Text style={styles.givenTitle}>SITUATION {sitIdx + 1}: {sit.topic.toUpperCase()}</Text>
+                      {!mixedMethodHidden && (
+                        <View style={styles.clusterBadge}>
+                          <Text style={styles.clusterBadgeText}>{sit.cluster}</Text>
+                        </View>
+                      )}
+                      <Text style={styles.givenTitle}>
+                        {mixedMethodHidden
+                          ? `PROBLEM SET ${sitIdx + 1} · IDENTIFY METHOD`
+                          : `SITUATION ${sitIdx + 1}: ${sit.topic.toUpperCase()}`}
+                      </Text>
                     </View>
                     <Text style={styles.givenText}>{sit.given}</Text>
+                    {sit.diagram === 'beam_simply_supported' && (
+                      <View style={{ marginTop: 10 }}>
+                        <BeamDiagram distance={2} load={12} />
+                      </View>
+                    )}
                   </View>
 
                   {/* Connected MCQ Questions */}
@@ -552,15 +736,39 @@ export const SituationDrillModal: React.FC<SituationDrillModalProps> = ({
                 </Text>
               </View>
 
-              {/* All math solutions rendered in ONE single WebView */}
-              <View style={styles.singleWebviewContainer}>
-                <WebView
-                  originWhitelist={['*']}
-                  source={{ html: reviewKaTexHtml }}
-                  style={styles.reviewWebview}
-                  scrollEnabled={false}
-                />
-              </View>
+              {/* Math solutions: native KaTeX WebView or readable web fallback */}
+              {Platform.OS === 'web' ? (
+                <View style={{ gap: 12 }}>
+                  {activeSituations.flatMap((sit) => sit.questions).map((q, idx) => {
+                    const isCorrect = selectedAnswers[q.id] === q.correctLabel;
+                    return (
+                      <View key={q.id} style={styles.reviewStepsCard}>
+                        <Text
+                          style={[
+                            styles.reviewQuestionHeading,
+                            { color: isCorrect ? '#15803D' : colors.roseText },
+                          ]}
+                        >
+                          Question {idx + 1}: {isCorrect ? 'CORRECT' : `INCORRECT (Your choice: ${selectedAnswers[q.id] || 'None'})`}
+                        </Text>
+                        <Text style={styles.questionPrompt}>{q.prompt}</Text>
+                        {q.equationUsed && <FormulaText value={q.equationUsed} />}
+                        {q.substitution && <FormulaText value={q.substitution} />}
+                        {q.finalAnswer && <FormulaText value={q.finalAnswer} />}
+                      </View>
+                    );
+                  })}
+                </View>
+              ) : (
+                <View style={styles.singleWebviewContainer}>
+                  <WebView
+                    originWhitelist={['*']}
+                    source={{ html: reviewKaTexHtml }}
+                    style={styles.reviewWebview}
+                    scrollEnabled={false}
+                  />
+                </View>
+              )}
 
               {/* Step-by-step text solutions & Review Source links */}
               {activeSituations.map((sit) => (

@@ -147,3 +147,17 @@ export const theme = {
 
 export type Theme = typeof theme;
 export default theme;
+
+// Learning surfaces share a quieter palette while retaining rose for actions.
+export const learningColors = {
+  ...colors,
+  bg: '#F8F7F4',
+  pinkLine: '#E7E3DF',
+  pinkInput: '#D5CBCF',
+  pinkSoft: '#F5E9EF',
+  pinkTrack: '#EEE8EC',
+  ink: '#29252D',
+  muted: '#736D77',
+  rose: '#A73D66',
+  roseText: '#913456',
+} as const;

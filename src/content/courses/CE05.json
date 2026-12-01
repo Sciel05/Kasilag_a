@@ -1,0 +1,1225 @@
+{
+  "id": "CE05",
+  "title": "Construction Materials & Testing (Lecture)",
+  "kind": "lecture",
+  "references": [
+    {
+      "title": "FHWA Field Materials Manual",
+      "url": "https://highways.dot.gov/federal-lands/materials/field-materials-manual.pdf"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ce05-01",
+      "title": "Material properties and specifications",
+      "whatItIs": "Distinguish stiffness, strength, toughness and durability. Compare tests with the same specimen geometry, conditioning and loading definitions.",
+      "whatItSolves": "Compare materials using measured properties, service requirements and test conditions.",
+      "formulas": [
+        {
+          "expression": "ρ=m/V"
+        },
+        {
+          "expression": "E=Δσ/Δε in the linear elastic range"
+        },
+        {
+          "expression": "σ=P/A"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A sample weighs 4.8 kg and occupies .002 m³. Find density.",
+        "steps": [
+          "Read the problem — A sample weighs 4.8 kg and occupies .002 m³. Find density.",
+          "Choose the model — Distinguish stiffness, strength, toughness and durability. Compare tests with the same specimen geometry, conditioning and loading definitions.",
+          "Choose the relationship — ρ=m/V; E=Δσ/Δε in the linear elastic range; σ=P/A",
+          "Calculate — Divide mass by volume.",
+          "Report the result — 2400 kg/m³"
+        ],
+        "answer": "2400 kg/m³",
+        "image": {
+          "path": "images/ce05-01.png",
+          "alt": "A sample weighs 4.8 kg and occupies .002 m³. Find density.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A sample weighs 4.8 kg and occupies .002 m³. Find density."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Distinguish stiffness, strength, toughness and durability. Compare tests with the same specimen geometry, conditioning and loading definitions."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "ρ=m/V; E=Δσ/Δε in the linear elastic range; σ=P/A"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Divide mass by volume."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "2400 kg/m³"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05-01-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Material properties and specifications” help with?",
+          "back": "Compare materials using measured properties, service requirements and test conditions."
+        },
+        {
+          "id": "ce05-01-c02",
+          "kind": "procedure",
+          "front": "A sample weighs 4.8 kg and occupies .002 m³. Find density. Before calculating, recall the setup.",
+          "back": "Divide mass by volume."
+        },
+        {
+          "id": "ce05-01-c03",
+          "kind": "application",
+          "front": "Which property describes energy absorbed per unit volume up to fracture?",
+          "back": "Integrate stress with respect to strain through fracture. Answer: Toughness, represented by area under the stress-strain curve."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05-01-set",
+        "title": "Material properties and specifications Practice",
+        "questions": [
+          {
+            "id": "ce05-01-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A sample weighs 4.8 kg and occupies .002 m³. Find density. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05-01.png",
+              "alt": "A sample weighs 4.8 kg and occupies .002 m³. Find density.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A sample weighs 4.8 kg and occupies .002 m³. Find density."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Distinguish stiffness, strength, toughness and durability. Compare tests with the same specimen geometry, conditioning and loading definitions. ρ=m/V; E=Δσ/Δε in the linear elastic range; σ=P/A"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Distinguish stiffness, strength, toughness and durability. Compare tests with the same specimen geometry, conditioning and loading definitions.",
+              "ρ=m/V; E=Δσ/Δε in the linear elastic range; σ=P/A"
+            ],
+            "answer": "Distinguish stiffness, strength, toughness and durability. Compare tests with the same specimen geometry, conditioning and loading definitions. ρ=m/V; E=Δσ/Δε in the linear elastic range; σ=P/A"
+          },
+          {
+            "id": "ce05-01-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A sample weighs 4.8 kg and occupies .002 m³. Find density.",
+            "image": {
+              "path": "images/ce05-01.png",
+              "alt": "A sample weighs 4.8 kg and occupies .002 m³. Find density.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "ρ=m/V; E=Δσ/Δε in the linear elastic range; σ=P/A",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A sample weighs 4.8 kg and occupies .002 m³. Find density."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Distinguish stiffness, strength, toughness and durability. Compare tests with the same specimen geometry, conditioning and loading definitions."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "ρ=m/V; E=Δσ/Δε in the linear elastic range; σ=P/A"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Divide mass by volume."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "2400 kg/m³"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A sample weighs 4.8 kg and occupies .002 m³. Find density.",
+              "Choose the model — Distinguish stiffness, strength, toughness and durability. Compare tests with the same specimen geometry, conditioning and loading definitions.",
+              "Choose the relationship — ρ=m/V; E=Δσ/Δε in the linear elastic range; σ=P/A",
+              "Calculate — Divide mass by volume.",
+              "Report the result — 2400 kg/m³"
+            ],
+            "answer": "2400 kg/m³"
+          },
+          {
+            "id": "ce05-01-q01",
+            "mode": "guided",
+            "prompt": "Stress rises 100 MPa over a strain increase of .0005 in a linear range. Find E.",
+            "hint": "ρ=m/V; E=Δσ/Δε in the linear elastic range; σ=P/A",
+            "solutionSteps": [
+              "E=100/.0005=200000 MPa."
+            ],
+            "answer": "200 GPa",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Stress rises 100 MPa over a strain increase of .0005 in a linear range. Find E."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "E=100/.0005=200000 MPa."
+              },
+              {
+                "title": "Answer",
+                "explanation": "200 GPa"
+              }
+            ]
+          },
+          {
+            "id": "ce05-01-q02",
+            "mode": "independent",
+            "prompt": "Which property describes energy absorbed per unit volume up to fracture?",
+            "solutionSteps": [
+              "Integrate stress with respect to strain through fracture."
+            ],
+            "answer": "Toughness, represented by area under the stress-strain curve.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Which property describes energy absorbed per unit volume up to fracture?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Integrate stress with respect to strain through fracture."
+              },
+              {
+                "title": "Answer",
+                "explanation": "Toughness, represented by area under the stress-strain curve."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce05-02",
+      "title": "Aggregates and gradation",
+      "whatItIs": "Use dry sieve masses for gradation. Distinguish moisture content from absorption on an oven-dry mass basis.",
+      "whatItSolves": "Evaluate aggregate size distribution and moisture correction.",
+      "formulas": [
+        {
+          "expression": "%passing=100−%cumulative retained"
+        },
+        {
+          "expression": "surface moisture fraction=total moisture fraction−absorption fraction"
+        }
+      ],
+      "workedExample": {
+        "prompt": "An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water.",
+        "steps": [
+          "Read the problem — An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water.",
+          "Choose the model — Use dry sieve masses for gradation. Distinguish moisture content from absorption on an oven-dry mass basis.",
+          "Choose the relationship — %passing=100−%cumulative retained; surface moisture fraction=total moisture fraction−absorption fraction",
+          "Calculate — Wet mass=500×1.04",
+          "Calculate — free water=500×.03.",
+          "Report the result — 520 kg wet aggregate and 15 kg free water."
+        ],
+        "answer": "520 kg wet aggregate and 15 kg free water.",
+        "image": {
+          "path": "images/ce05-02.png",
+          "alt": "An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Use dry sieve masses for gradation. Distinguish moisture content from absorption on an oven-dry mass basis."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "%passing=100−%cumulative retained; surface moisture fraction=total moisture fraction−absorption fraction"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Wet mass=500×1.04"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "free water=500×.03."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "520 kg wet aggregate and 15 kg free water."
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05-02-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Aggregates and gradation” help with?",
+          "back": "Evaluate aggregate size distribution and moisture correction."
+        },
+        {
+          "id": "ce05-02-c02",
+          "kind": "procedure",
+          "front": "An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water. Before calculating, recall the setup.",
+          "back": "Wet mass=500×1.04; free water=500×.03."
+        },
+        {
+          "id": "ce05-02-c03",
+          "kind": "application",
+          "front": "For 800 kg oven-dry aggregate at 3% moisture and 1% absorption, find free water.",
+          "back": "Free surface moisture is 2% of oven-dry mass. Answer: 16 kg"
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05-02-set",
+        "title": "Aggregates and gradation Practice",
+        "questions": [
+          {
+            "id": "ce05-02-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05-02.png",
+              "alt": "An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Use dry sieve masses for gradation. Distinguish moisture content from absorption on an oven-dry mass basis. %passing=100−%cumulative retained; surface moisture fraction=total moisture fraction−absorption fraction"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Use dry sieve masses for gradation. Distinguish moisture content from absorption on an oven-dry mass basis.",
+              "%passing=100−%cumulative retained; surface moisture fraction=total moisture fraction−absorption fraction"
+            ],
+            "answer": "Use dry sieve masses for gradation. Distinguish moisture content from absorption on an oven-dry mass basis. %passing=100−%cumulative retained; surface moisture fraction=total moisture fraction−absorption fraction"
+          },
+          {
+            "id": "ce05-02-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water.",
+            "image": {
+              "path": "images/ce05-02.png",
+              "alt": "An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "%passing=100−%cumulative retained; surface moisture fraction=total moisture fraction−absorption fraction",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Use dry sieve masses for gradation. Distinguish moisture content from absorption on an oven-dry mass basis."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "%passing=100−%cumulative retained; surface moisture fraction=total moisture fraction−absorption fraction"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Wet mass=500×1.04"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "free water=500×.03."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "520 kg wet aggregate and 15 kg free water."
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — An oven-dry aggregate requirement is 500 kg, total moisture 4% and absorption 1%. Find wet mass and free water.",
+              "Choose the model — Use dry sieve masses for gradation. Distinguish moisture content from absorption on an oven-dry mass basis.",
+              "Choose the relationship — %passing=100−%cumulative retained; surface moisture fraction=total moisture fraction−absorption fraction",
+              "Calculate — Wet mass=500×1.04",
+              "Calculate — free water=500×.03.",
+              "Report the result — 520 kg wet aggregate and 15 kg free water."
+            ],
+            "answer": "520 kg wet aggregate and 15 kg free water."
+          },
+          {
+            "id": "ce05-02-q01",
+            "mode": "guided",
+            "prompt": "From 1000 g, cumulative retained on a sieve is 350 g. Find percent passing.",
+            "hint": "%passing=100−%cumulative retained; surface moisture fraction=total moisture fraction−absorption fraction",
+            "solutionSteps": [
+              "Retained percentage is 35%; subtract it from 100%."
+            ],
+            "answer": "65%",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "From 1000 g, cumulative retained on a sieve is 350 g. Find percent passing."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Retained percentage is 35%; subtract it from 100%."
+              },
+              {
+                "title": "Answer",
+                "explanation": "65%"
+              }
+            ]
+          },
+          {
+            "id": "ce05-02-q02",
+            "mode": "independent",
+            "prompt": "For 800 kg oven-dry aggregate at 3% moisture and 1% absorption, find free water.",
+            "solutionSteps": [
+              "Free surface moisture is 2% of oven-dry mass."
+            ],
+            "answer": "16 kg",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "For 800 kg oven-dry aggregate at 3% moisture and 1% absorption, find free water."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Free surface moisture is 2% of oven-dry mass."
+              },
+              {
+                "title": "Answer",
+                "explanation": "16 kg"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce05-03",
+      "title": "Cement and cementitious materials",
+      "whatItIs": "Hydration develops the binder microstructure. Curing controls moisture and temperature. Workability changes do not alone quantify strength.",
+      "whatItSolves": "Understand hydration, setting, curing and binder proportions.",
+      "formulas": [
+        {
+          "expression": "w/cm=mass of effective mixing water/mass of total cementitious material"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm.",
+        "steps": [
+          "Read the problem — A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm.",
+          "Choose the model — Hydration develops the binder microstructure. Curing controls moisture and temperature. Workability changes do not alone quantify strength.",
+          "Choose the relationship — w/cm=mass of effective mixing water/mass of total cementitious material",
+          "Calculate — Sum cementitious masses and divide water by 360 kg.",
+          "Report the result — .50"
+        ],
+        "answer": ".50",
+        "image": {
+          "path": "images/ce05-03.png",
+          "alt": "A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Hydration develops the binder microstructure. Curing controls moisture and temperature. Workability changes do not alone quantify strength."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "w/cm=mass of effective mixing water/mass of total cementitious material"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Sum cementitious masses and divide water by 360 kg."
+          },
+          {
+            "title": "Report the result",
+            "explanation": ".50"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05-03-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Cement and cementitious materials” help with?",
+          "back": "Understand hydration, setting, curing and binder proportions."
+        },
+        {
+          "id": "ce05-03-c02",
+          "kind": "procedure",
+          "front": "A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm. Before calculating, recall the setup.",
+          "back": "Sum cementitious masses and divide water by 360 kg."
+        },
+        {
+          "id": "ce05-03-c03",
+          "kind": "application",
+          "front": "At constant binder mass, what happens to w/cm when effective water increases?",
+          "back": "The numerator rises while the denominator stays fixed. Answer: It increases."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05-03-set",
+        "title": "Cement and cementitious materials Practice",
+        "questions": [
+          {
+            "id": "ce05-03-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05-03.png",
+              "alt": "A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Hydration develops the binder microstructure. Curing controls moisture and temperature. Workability changes do not alone quantify strength. w/cm=mass of effective mixing water/mass of total cementitious material"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Hydration develops the binder microstructure. Curing controls moisture and temperature. Workability changes do not alone quantify strength.",
+              "w/cm=mass of effective mixing water/mass of total cementitious material"
+            ],
+            "answer": "Hydration develops the binder microstructure. Curing controls moisture and temperature. Workability changes do not alone quantify strength. w/cm=mass of effective mixing water/mass of total cementitious material"
+          },
+          {
+            "id": "ce05-03-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm.",
+            "image": {
+              "path": "images/ce05-03.png",
+              "alt": "A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "w/cm=mass of effective mixing water/mass of total cementitious material",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Hydration develops the binder microstructure. Curing controls moisture and temperature. Workability changes do not alone quantify strength."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "w/cm=mass of effective mixing water/mass of total cementitious material"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Sum cementitious masses and divide water by 360 kg."
+              },
+              {
+                "title": "Report the result",
+                "explanation": ".50"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A mix uses 180 kg effective water, 300 kg cement and 60 kg supplementary cementitious material. Find w/cm.",
+              "Choose the model — Hydration develops the binder microstructure. Curing controls moisture and temperature. Workability changes do not alone quantify strength.",
+              "Choose the relationship — w/cm=mass of effective mixing water/mass of total cementitious material",
+              "Calculate — Sum cementitious masses and divide water by 360 kg.",
+              "Report the result — .50"
+            ],
+            "answer": ".50"
+          },
+          {
+            "id": "ce05-03-q01",
+            "mode": "guided",
+            "prompt": "A mix contains 165 kg effective water and 330 kg cementitious material. Find the ratio.",
+            "hint": "w/cm=mass of effective mixing water/mass of total cementitious material",
+            "solutionSteps": [
+              "165/330=.50."
+            ],
+            "answer": ".50",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A mix contains 165 kg effective water and 330 kg cementitious material. Find the ratio."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "165/330=.50."
+              },
+              {
+                "title": "Answer",
+                "explanation": ".50"
+              }
+            ]
+          },
+          {
+            "id": "ce05-03-q02",
+            "mode": "independent",
+            "prompt": "At constant binder mass, what happens to w/cm when effective water increases?",
+            "solutionSteps": [
+              "The numerator rises while the denominator stays fixed."
+            ],
+            "answer": "It increases.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "At constant binder mass, what happens to w/cm when effective water increases?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "The numerator rises while the denominator stays fixed."
+              },
+              {
+                "title": "Answer",
+                "explanation": "It increases."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce05-04",
+      "title": "Fresh and hardened concrete",
+      "whatItIs": "A slump result measures consistency under the test procedure. Compression strength depends on specimen type, age, preparation and loading history.",
+      "whatItSolves": "Interpret fresh-state observations, density and compressive strength.",
+      "formulas": [
+        {
+          "expression": "f_c=P_max/A"
+        },
+        {
+          "expression": "cylinder area=πd²/4"
+        },
+        {
+          "expression": "fresh density=net sample mass/container volume"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A 150 mm cylinder fails under 530 kN. Find compressive strength.",
+        "steps": [
+          "Read the problem — A 150 mm cylinder fails under 530 kN. Find compressive strength.",
+          "Choose the model — A slump result measures consistency under the test procedure. Compression strength depends on specimen type, age, preparation and loading history.",
+          "Choose the relationship — f_c=P_max/A; cylinder area=πd²/4; fresh density=net sample mass/container volume",
+          "Calculate — Area≈17671.46 mm².",
+          "Calculate — Divide 530,000 N by area.",
+          "Report the result — 29.99 MPa"
+        ],
+        "answer": "29.99 MPa",
+        "image": {
+          "path": "images/ce05-04.png",
+          "alt": "A 150 mm cylinder fails under 530 kN. Find compressive strength.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A 150 mm cylinder fails under 530 kN. Find compressive strength."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "A slump result measures consistency under the test procedure. Compression strength depends on specimen type, age, preparation and loading history."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "f_c=P_max/A; cylinder area=πd²/4; fresh density=net sample mass/container volume"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Area≈17671.46 mm²."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Divide 530,000 N by area."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "29.99 MPa"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05-04-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Fresh and hardened concrete” help with?",
+          "back": "Interpret fresh-state observations, density and compressive strength."
+        },
+        {
+          "id": "ce05-04-c02",
+          "kind": "procedure",
+          "front": "A 150 mm cylinder fails under 530 kN. Find compressive strength. Before calculating, recall the setup.",
+          "back": "Area≈17671.46 mm². Divide 530,000 N by area."
+        },
+        {
+          "id": "ce05-04-c03",
+          "kind": "application",
+          "front": "Can two mixes with the same slump have different compressive strengths?",
+          "back": "Strength is influenced by composition, curing and age even at the same consistency. Answer: Yes. Slump alone does not determine strength."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05-04-set",
+        "title": "Fresh and hardened concrete Practice",
+        "questions": [
+          {
+            "id": "ce05-04-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A 150 mm cylinder fails under 530 kN. Find compressive strength. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05-04.png",
+              "alt": "A 150 mm cylinder fails under 530 kN. Find compressive strength.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A 150 mm cylinder fails under 530 kN. Find compressive strength."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "A slump result measures consistency under the test procedure. Compression strength depends on specimen type, age, preparation and loading history. f_c=P_max/A; cylinder area=πd²/4; fresh density=net sample mass/container volume"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "A slump result measures consistency under the test procedure. Compression strength depends on specimen type, age, preparation and loading history.",
+              "f_c=P_max/A; cylinder area=πd²/4; fresh density=net sample mass/container volume"
+            ],
+            "answer": "A slump result measures consistency under the test procedure. Compression strength depends on specimen type, age, preparation and loading history. f_c=P_max/A; cylinder area=πd²/4; fresh density=net sample mass/container volume"
+          },
+          {
+            "id": "ce05-04-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A 150 mm cylinder fails under 530 kN. Find compressive strength.",
+            "image": {
+              "path": "images/ce05-04.png",
+              "alt": "A 150 mm cylinder fails under 530 kN. Find compressive strength.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "f_c=P_max/A; cylinder area=πd²/4; fresh density=net sample mass/container volume",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A 150 mm cylinder fails under 530 kN. Find compressive strength."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "A slump result measures consistency under the test procedure. Compression strength depends on specimen type, age, preparation and loading history."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "f_c=P_max/A; cylinder area=πd²/4; fresh density=net sample mass/container volume"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Area≈17671.46 mm²."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Divide 530,000 N by area."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "29.99 MPa"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A 150 mm cylinder fails under 530 kN. Find compressive strength.",
+              "Choose the model — A slump result measures consistency under the test procedure. Compression strength depends on specimen type, age, preparation and loading history.",
+              "Choose the relationship — f_c=P_max/A; cylinder area=πd²/4; fresh density=net sample mass/container volume",
+              "Calculate — Area≈17671.46 mm².",
+              "Calculate — Divide 530,000 N by area.",
+              "Report the result — 29.99 MPa"
+            ],
+            "answer": "29.99 MPa"
+          },
+          {
+            "id": "ce05-04-q01",
+            "mode": "guided",
+            "prompt": "A 100 mm cylinder fails under 200 kN. Find strength.",
+            "hint": "f_c=P_max/A; cylinder area=πd²/4; fresh density=net sample mass/container volume",
+            "solutionSteps": [
+              "Area=π×100²/4; divide 200000 N by area."
+            ],
+            "answer": "25.46 MPa",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A 100 mm cylinder fails under 200 kN. Find strength."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Area=π×100²/4; divide 200000 N by area."
+              },
+              {
+                "title": "Answer",
+                "explanation": "25.46 MPa"
+              }
+            ]
+          },
+          {
+            "id": "ce05-04-q02",
+            "mode": "independent",
+            "prompt": "Can two mixes with the same slump have different compressive strengths?",
+            "solutionSteps": [
+              "Strength is influenced by composition, curing and age even at the same consistency."
+            ],
+            "answer": "Yes. Slump alone does not determine strength.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Can two mixes with the same slump have different compressive strengths?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Strength is influenced by composition, curing and age even at the same consistency."
+              },
+              {
+                "title": "Answer",
+                "explanation": "Yes. Slump alone does not determine strength."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce05-05",
+      "title": "Metals, timber, and masonry",
+      "whatItIs": "Steel commonly exhibits elastic response followed by yielding. Timber behavior depends on grain direction and moisture. Masonry assemblage behavior depends on its units, mortar and workmanship.",
+      "whatItSolves": "Interpret test responses and select the relevant material behavior for review.",
+      "formulas": [
+        {
+          "expression": "engineering strain=ΔL/L₀"
+        },
+        {
+          "expression": "percent elongation=100(Lf−L₀)/L₀"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation.",
+        "steps": [
+          "Read the problem — A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation.",
+          "Choose the model — Steel commonly exhibits elastic response followed by yielding. Timber behavior depends on grain direction and moisture. Masonry assemblage behavior depends on its units, mortar and workmanship.",
+          "Choose the relationship — engineering strain=ΔL/L₀; percent elongation=100(Lf−L₀)/L₀",
+          "Calculate — Extension is 10 mm.",
+          "Calculate — Divide by 50 mm and multiply by 100.",
+          "Report the result — 20%"
+        ],
+        "answer": "20%",
+        "image": {
+          "path": "images/ce05-05.png",
+          "alt": "A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Steel commonly exhibits elastic response followed by yielding. Timber behavior depends on grain direction and moisture. Masonry assemblage behavior depends on its units, mortar and workmanship."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "engineering strain=ΔL/L₀; percent elongation=100(Lf−L₀)/L₀"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Extension is 10 mm."
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Divide by 50 mm and multiply by 100."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "20%"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05-05-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Metals, timber, and masonry” help with?",
+          "back": "Interpret test responses and select the relevant material behavior for review."
+        },
+        {
+          "id": "ce05-05-c02",
+          "kind": "procedure",
+          "front": "A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation. Before calculating, recall the setup.",
+          "back": "Extension is 10 mm. Divide by 50 mm and multiply by 100."
+        },
+        {
+          "id": "ce05-05-c03",
+          "kind": "application",
+          "front": "What grain direction must you record when interpreting a timber test?",
+          "back": "Timber is direction dependent, so record whether the load acts parallel, perpendicular or at an angle to the grain. Answer: The orientation of the load relative to the grain."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05-05-set",
+        "title": "Metals, timber, and masonry Practice",
+        "questions": [
+          {
+            "id": "ce05-05-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05-05.png",
+              "alt": "A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Steel commonly exhibits elastic response followed by yielding. Timber behavior depends on grain direction and moisture. Masonry assemblage behavior depends on its units, mortar and workmanship. engineering strain=ΔL/L₀; percent elongation=100(Lf−L₀)/L₀"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Steel commonly exhibits elastic response followed by yielding. Timber behavior depends on grain direction and moisture. Masonry assemblage behavior depends on its units, mortar and workmanship.",
+              "engineering strain=ΔL/L₀; percent elongation=100(Lf−L₀)/L₀"
+            ],
+            "answer": "Steel commonly exhibits elastic response followed by yielding. Timber behavior depends on grain direction and moisture. Masonry assemblage behavior depends on its units, mortar and workmanship. engineering strain=ΔL/L₀; percent elongation=100(Lf−L₀)/L₀"
+          },
+          {
+            "id": "ce05-05-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation.",
+            "image": {
+              "path": "images/ce05-05.png",
+              "alt": "A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "engineering strain=ΔL/L₀; percent elongation=100(Lf−L₀)/L₀",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Steel commonly exhibits elastic response followed by yielding. Timber behavior depends on grain direction and moisture. Masonry assemblage behavior depends on its units, mortar and workmanship."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "engineering strain=ΔL/L₀; percent elongation=100(Lf−L₀)/L₀"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Extension is 10 mm."
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Divide by 50 mm and multiply by 100."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "20%"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A 50 mm tensile gauge length becomes 60 mm after fracture. Find percent elongation.",
+              "Choose the model — Steel commonly exhibits elastic response followed by yielding. Timber behavior depends on grain direction and moisture. Masonry assemblage behavior depends on its units, mortar and workmanship.",
+              "Choose the relationship — engineering strain=ΔL/L₀; percent elongation=100(Lf−L₀)/L₀",
+              "Calculate — Extension is 10 mm.",
+              "Calculate — Divide by 50 mm and multiply by 100.",
+              "Report the result — 20%"
+            ],
+            "answer": "20%"
+          },
+          {
+            "id": "ce05-05-q01",
+            "mode": "guided",
+            "prompt": "A component with net area 250 mm² reaches 75 kN. Find average engineering stress on that area.",
+            "hint": "engineering strain=ΔL/L₀; percent elongation=100(Lf−L₀)/L₀",
+            "solutionSteps": [
+              "75000/250=300 N/mm²."
+            ],
+            "answer": "300 MPa",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A component with net area 250 mm² reaches 75 kN. Find average engineering stress on that area."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "75000/250=300 N/mm²."
+              },
+              {
+                "title": "Answer",
+                "explanation": "300 MPa"
+              }
+            ]
+          },
+          {
+            "id": "ce05-05-q02",
+            "mode": "independent",
+            "prompt": "What grain direction must you record when interpreting a timber test?",
+            "solutionSteps": [
+              "Timber is direction dependent, so record whether the load acts parallel, perpendicular or at an angle to the grain."
+            ],
+            "answer": "The orientation of the load relative to the grain.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "What grain direction must you record when interpreting a timber test?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Timber is direction dependent, so record whether the load acts parallel, perpendicular or at an angle to the grain."
+              },
+              {
+                "title": "Answer",
+                "explanation": "The orientation of the load relative to the grain."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce05-06",
+      "title": "Asphalt and durability",
+      "whatItIs": "Distinguish binder from compacted mixture properties. Consider moisture damage, corrosion, chemical attack and exposure when interpreting durability.",
+      "whatItSolves": "Read asphalt mix volumetrics and identify common deterioration mechanisms.",
+      "formulas": [
+        {
+          "expression": "V_a=100(1−G_mb/G_mm) for compacted asphalt mixture air voids"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids.",
+        "steps": [
+          "Read the problem — Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids.",
+          "Choose the model — Distinguish binder from compacted mixture properties. Consider moisture damage, corrosion, chemical attack and exposure when interpreting durability.",
+          "Choose the relationship — V_a=100(1−G_mb/G_mm) for compacted asphalt mixture air voids",
+          "Calculate — Divide 2.30 by 2.50, subtract from one and convert to percent.",
+          "Report the result — 8%"
+        ],
+        "answer": "8%",
+        "image": {
+          "path": "images/ce05-06.png",
+          "alt": "Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Distinguish binder from compacted mixture properties. Consider moisture damage, corrosion, chemical attack and exposure when interpreting durability."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "V_a=100(1−G_mb/G_mm) for compacted asphalt mixture air voids"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Divide 2.30 by 2.50, subtract from one and convert to percent."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "8%"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05-06-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Asphalt and durability” help with?",
+          "back": "Read asphalt mix volumetrics and identify common deterioration mechanisms."
+        },
+        {
+          "id": "ce05-06-c02",
+          "kind": "procedure",
+          "front": "Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids. Before calculating, recall the setup.",
+          "back": "Divide 2.30 by 2.50, subtract from one and convert to percent."
+        },
+        {
+          "id": "ce05-06-c03",
+          "kind": "application",
+          "front": "Why document curing and exposure before comparing concrete durability observations?",
+          "back": "Exposure and curing influence moisture availability and rates of deterioration. Answer: They affect moisture, reaction progress and deterioration mechanisms."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05-06-set",
+        "title": "Asphalt and durability Practice",
+        "questions": [
+          {
+            "id": "ce05-06-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05-06.png",
+              "alt": "Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Distinguish binder from compacted mixture properties. Consider moisture damage, corrosion, chemical attack and exposure when interpreting durability. V_a=100(1−G_mb/G_mm) for compacted asphalt mixture air voids"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Distinguish binder from compacted mixture properties. Consider moisture damage, corrosion, chemical attack and exposure when interpreting durability.",
+              "V_a=100(1−G_mb/G_mm) for compacted asphalt mixture air voids"
+            ],
+            "answer": "Distinguish binder from compacted mixture properties. Consider moisture damage, corrosion, chemical attack and exposure when interpreting durability. V_a=100(1−G_mb/G_mm) for compacted asphalt mixture air voids"
+          },
+          {
+            "id": "ce05-06-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids.",
+            "image": {
+              "path": "images/ce05-06.png",
+              "alt": "Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "V_a=100(1−G_mb/G_mm) for compacted asphalt mixture air voids",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Distinguish binder from compacted mixture properties. Consider moisture damage, corrosion, chemical attack and exposure when interpreting durability."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "V_a=100(1−G_mb/G_mm) for compacted asphalt mixture air voids"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Divide 2.30 by 2.50, subtract from one and convert to percent."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "8%"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Given bulk specific gravity 2.30 and theoretical maximum 2.50, find air voids.",
+              "Choose the model — Distinguish binder from compacted mixture properties. Consider moisture damage, corrosion, chemical attack and exposure when interpreting durability.",
+              "Choose the relationship — V_a=100(1−G_mb/G_mm) for compacted asphalt mixture air voids",
+              "Calculate — Divide 2.30 by 2.50, subtract from one and convert to percent.",
+              "Report the result — 8%"
+            ],
+            "answer": "8%"
+          },
+          {
+            "id": "ce05-06-q01",
+            "mode": "guided",
+            "prompt": "For G_mb=2.40 and G_mm=2.50, find air voids.",
+            "hint": "V_a=100(1−G_mb/G_mm) for compacted asphalt mixture air voids",
+            "solutionSteps": [
+              "100(1−2.40/2.50)=4%."
+            ],
+            "answer": "4%",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "For G_mb=2.40 and G_mm=2.50, find air voids."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "100(1−2.40/2.50)=4%."
+              },
+              {
+                "title": "Answer",
+                "explanation": "4%"
+              }
+            ]
+          },
+          {
+            "id": "ce05-06-q02",
+            "mode": "independent",
+            "prompt": "Why document curing and exposure before comparing concrete durability observations?",
+            "solutionSteps": [
+              "Exposure and curing influence moisture availability and rates of deterioration."
+            ],
+            "answer": "They affect moisture, reaction progress and deterioration mechanisms.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Why document curing and exposure before comparing concrete durability observations?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Exposure and curing influence moisture availability and rates of deterioration."
+              },
+              {
+                "title": "Answer",
+                "explanation": "They affect moisture, reaction progress and deterioration mechanisms."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    }
+  ]
+}

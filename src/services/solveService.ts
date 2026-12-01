@@ -65,14 +65,27 @@ export const solveService = {
       expected = 0.0176; // in radians
     }
 
-    // Handle J scale (if user entered e.g. 1.63e7 or 16.34 x 10^6 or 16.34)
-    if (step.formulaId === 'j_hollow') {
-      if (actual > 1e6) {
-        actual = actual / 1e6; // e.g. 1.634e7 -> 16.34
+    // Handle scaled values in 10^6 mm^4 (if user entered e.g. 1.63e7 or 6.67e7)
+    if (step.formulaId === 'j_hollow' || step.formulaId === 'moment_inertia_rect') {
+      if (actual > 1e5) {
+        actual = actual / 1e6;
       }
-      if (expected > 1e6) {
+      if (expected > 1e5) {
         expected = expected / 1e6;
       }
+    }
+
+    // Axial elongation unit scaling
+    if (step.formulaId === 'delta_axial' && normalizedUserUnit === 'm') {
+      actual = actual * 1000;
+    }
+
+    // Axial / bending stress unit scaling
+    if (
+      (step.formulaId === 'sigma_axial' || step.formulaId === 'bending_stress_rect') &&
+      normalizedUserUnit === 'kpa'
+    ) {
+      actual = actual / 1000;
     }
 
     // Unit conversions for beam reactions
@@ -87,7 +100,8 @@ export const solveService = {
       }
     }
 
-    const diffPct = Math.abs((actual - expected) / expected) * 100;
+    const diffPct =
+      expected === 0 ? Math.abs(actual) * 100 : Math.abs((actual - expected) / expected) * 100;
 
     if (diffPct <= step.tolerancePct) {
       return {
@@ -223,8 +237,7 @@ export const solveService = {
   },
 
   async logStepAttempt(stepAttempt: Omit<StepAttempt, 'id'>): Promise<void> {
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    // Push to latest attempt or create a new attempt entry
+    await new Promise((resolve) => setTimeout(resolve, 30));
     const newSa: StepAttempt = {
       ...stepAttempt,
       id: `sa-${Date.now()}`,

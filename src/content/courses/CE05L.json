@@ -1,0 +1,1280 @@
+{
+  "id": "CE05L",
+  "title": "Construction Materials & Testing Laboratory",
+  "kind": "laboratory",
+  "references": [
+    {
+      "title": "FHWA Field Materials Manual",
+      "url": "https://highways.dot.gov/federal-lands/materials/field-materials-manual.pdf"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ce05l-01",
+      "title": "Sampling and test records",
+      "whatItIs": "Record sample ID, procedure edition, apparatus, calibration status, conditioning, units, raw observations and anomalies.",
+      "whatItSolves": "Turn raw laboratory measurements into traceable reports.",
+      "formulas": [
+        {
+          "expression": "%mass discrepancy=100∣recovered−initial∣/initial"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A class exercise starts with 1000 g and recovers 997 g. Find discrepancy.",
+        "steps": [
+          "Read the problem — A class exercise starts with 1000 g and recovers 997 g. Find discrepancy.",
+          "Choose the model — Record sample ID, procedure edition, apparatus, calibration status, conditioning, units, raw observations and anomalies.",
+          "Choose the relationship — %mass discrepancy=100∣recovered−initial∣/initial",
+          "Calculate — Subtract, take the magnitude and divide by the initial mass.",
+          "Report the result — .30%"
+        ],
+        "answer": ".30%",
+        "image": {
+          "path": "images/ce05l-01.png",
+          "alt": "A class exercise starts with 1000 g and recovers 997 g. Find discrepancy.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A class exercise starts with 1000 g and recovers 997 g. Find discrepancy."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Record sample ID, procedure edition, apparatus, calibration status, conditioning, units, raw observations and anomalies."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "%mass discrepancy=100∣recovered−initial∣/initial"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Subtract, take the magnitude and divide by the initial mass."
+          },
+          {
+            "title": "Report the result",
+            "explanation": ".30%"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05l-01-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Sampling and test records” help with?",
+          "back": "Turn raw laboratory measurements into traceable reports."
+        },
+        {
+          "id": "ce05l-01-c02",
+          "kind": "procedure",
+          "front": "A class exercise starts with 1000 g and recovers 997 g. Find discrepancy. Before calculating, recall the setup.",
+          "back": "Subtract, take the magnitude and divide by the initial mass."
+        },
+        {
+          "id": "ce05l-01-c03",
+          "kind": "application",
+          "front": "Why record results that appear anomalous?",
+          "back": "An auditable record allows a reviewer to distinguish test error from real variability. Answer: So causes can be checked and exclusions documented."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05l-01-set",
+        "title": "Sampling and test records Practice",
+        "questions": [
+          {
+            "id": "ce05l-01-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A class exercise starts with 1000 g and recovers 997 g. Find discrepancy. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05l-01.png",
+              "alt": "A class exercise starts with 1000 g and recovers 997 g. Find discrepancy.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A class exercise starts with 1000 g and recovers 997 g. Find discrepancy."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Record sample ID, procedure edition, apparatus, calibration status, conditioning, units, raw observations and anomalies. %mass discrepancy=100∣recovered−initial∣/initial"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Record sample ID, procedure edition, apparatus, calibration status, conditioning, units, raw observations and anomalies.",
+              "%mass discrepancy=100∣recovered−initial∣/initial"
+            ],
+            "answer": "Record sample ID, procedure edition, apparatus, calibration status, conditioning, units, raw observations and anomalies. %mass discrepancy=100∣recovered−initial∣/initial"
+          },
+          {
+            "id": "ce05l-01-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A class exercise starts with 1000 g and recovers 997 g. Find discrepancy.",
+            "image": {
+              "path": "images/ce05l-01.png",
+              "alt": "A class exercise starts with 1000 g and recovers 997 g. Find discrepancy.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "%mass discrepancy=100∣recovered−initial∣/initial",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A class exercise starts with 1000 g and recovers 997 g. Find discrepancy."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Record sample ID, procedure edition, apparatus, calibration status, conditioning, units, raw observations and anomalies."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "%mass discrepancy=100∣recovered−initial∣/initial"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Subtract, take the magnitude and divide by the initial mass."
+              },
+              {
+                "title": "Report the result",
+                "explanation": ".30%"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A class exercise starts with 1000 g and recovers 997 g. Find discrepancy.",
+              "Choose the model — Record sample ID, procedure edition, apparatus, calibration status, conditioning, units, raw observations and anomalies.",
+              "Choose the relationship — %mass discrepancy=100∣recovered−initial∣/initial",
+              "Calculate — Subtract, take the magnitude and divide by the initial mass.",
+              "Report the result — .30%"
+            ],
+            "answer": ".30%"
+          },
+          {
+            "id": "ce05l-01-q01",
+            "mode": "guided",
+            "prompt": "What is discrepancy for 1500 g initial and 1491 g recovered?",
+            "hint": "%mass discrepancy=100∣recovered−initial∣/initial",
+            "solutionSteps": [
+              "100×9/1500=.60%."
+            ],
+            "answer": ".60%",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "What is discrepancy for 1500 g initial and 1491 g recovered?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "100×9/1500=.60%."
+              },
+              {
+                "title": "Answer",
+                "explanation": ".60%"
+              }
+            ]
+          },
+          {
+            "id": "ce05l-01-q02",
+            "mode": "independent",
+            "prompt": "Why record results that appear anomalous?",
+            "solutionSteps": [
+              "An auditable record allows a reviewer to distinguish test error from real variability."
+            ],
+            "answer": "So causes can be checked and exclusions documented.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Why record results that appear anomalous?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "An auditable record allows a reviewer to distinguish test error from real variability."
+              },
+              {
+                "title": "Answer",
+                "explanation": "So causes can be checked and exclusions documented."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      },
+      "worksheet": {
+        "columns": [
+          "sample_id",
+          "initial_mass_g",
+          "recovered_mass_g",
+          "discrepancy_percent",
+          "observations"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "ce05l-02",
+      "title": "Sieve analysis and aggregate moisture",
+      "whatItIs": "Check mass closure and compute cumulative retention in order from larger openings. Keep oven-dry and saturated surface-dry mass states separate.",
+      "whatItSolves": "Reduce a gradation table and calculate moisture content and absorption.",
+      "formulas": [
+        {
+          "expression": "%retained=100mᵢ/m_total"
+        },
+        {
+          "expression": "%passing=100−cumulative %retained"
+        },
+        {
+          "expression": "MC=100(Mwet−MOD)/MOD"
+        },
+        {
+          "expression": "absorption=100(MSSD−MOD)/MOD"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second.",
+        "steps": [
+          "Read the problem — A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second.",
+          "Choose the model — Check mass closure and compute cumulative retention in order from larger openings. Keep oven-dry and saturated surface-dry mass states separate.",
+          "Choose the relationship — %retained=100mᵢ/m_total; %passing=100−cumulative %retained; MC=100(Mwet−MOD)/MOD; absorption=100(MSSD−MOD)/MOD",
+          "Calculate — Cumulative retained=350 g, or 35%.",
+          "Report the result — 65%"
+        ],
+        "answer": "65%",
+        "image": {
+          "path": "images/ce05l-02.png",
+          "alt": "A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Check mass closure and compute cumulative retention in order from larger openings. Keep oven-dry and saturated surface-dry mass states separate."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "%retained=100mᵢ/m_total; %passing=100−cumulative %retained; MC=100(Mwet−MOD)/MOD; absorption=100(MSSD−MOD)/MOD"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Cumulative retained=350 g, or 35%."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "65%"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05l-02-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Sieve analysis and aggregate moisture” help with?",
+          "back": "Reduce a gradation table and calculate moisture content and absorption."
+        },
+        {
+          "id": "ce05l-02-c02",
+          "kind": "procedure",
+          "front": "A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second. Before calculating, recall the setup.",
+          "back": "Cumulative retained=350 g, or 35%."
+        },
+        {
+          "id": "ce05l-02-c03",
+          "kind": "application",
+          "front": "A 2000 g sample has cumulative retention 520 g. Find percent passing.",
+          "back": "Retention is 26%; subtract it from 100%. Answer: 74%"
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05l-02-set",
+        "title": "Sieve analysis and aggregate moisture Practice",
+        "questions": [
+          {
+            "id": "ce05l-02-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05l-02.png",
+              "alt": "A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Check mass closure and compute cumulative retention in order from larger openings. Keep oven-dry and saturated surface-dry mass states separate. %retained=100mᵢ/m_total; %passing=100−cumulative %retained; MC=100(Mwet−MOD)/MOD; absorption=100(MSSD−MOD)/MOD"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Check mass closure and compute cumulative retention in order from larger openings. Keep oven-dry and saturated surface-dry mass states separate.",
+              "%retained=100mᵢ/m_total; %passing=100−cumulative %retained; MC=100(Mwet−MOD)/MOD; absorption=100(MSSD−MOD)/MOD"
+            ],
+            "answer": "Check mass closure and compute cumulative retention in order from larger openings. Keep oven-dry and saturated surface-dry mass states separate. %retained=100mᵢ/m_total; %passing=100−cumulative %retained; MC=100(Mwet−MOD)/MOD; absorption=100(MSSD−MOD)/MOD"
+          },
+          {
+            "id": "ce05l-02-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second.",
+            "image": {
+              "path": "images/ce05l-02.png",
+              "alt": "A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "%retained=100mᵢ/m_total; %passing=100−cumulative %retained; MC=100(Mwet−MOD)/MOD; absorption=100(MSSD−MOD)/MOD",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Check mass closure and compute cumulative retention in order from larger openings. Keep oven-dry and saturated surface-dry mass states separate."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "%retained=100mᵢ/m_total; %passing=100−cumulative %retained; MC=100(Mwet−MOD)/MOD; absorption=100(MSSD−MOD)/MOD"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Cumulative retained=350 g, or 35%."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "65%"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A 1000 g sample retains 100 g then 250 g on consecutive sieves. Find percent passing the second.",
+              "Choose the model — Check mass closure and compute cumulative retention in order from larger openings. Keep oven-dry and saturated surface-dry mass states separate.",
+              "Choose the relationship — %retained=100mᵢ/m_total; %passing=100−cumulative %retained; MC=100(Mwet−MOD)/MOD; absorption=100(MSSD−MOD)/MOD",
+              "Calculate — Cumulative retained=350 g, or 35%.",
+              "Report the result — 65%"
+            ],
+            "answer": "65%"
+          },
+          {
+            "id": "ce05l-02-q01",
+            "mode": "guided",
+            "prompt": "Mwet=1040 g, MOD=1000 g and MSSD=1015 g. Find moisture and absorption.",
+            "hint": "%retained=100mᵢ/m_total; %passing=100−cumulative %retained; MC=100(Mwet−MOD)/MOD; absorption=100(MSSD−MOD)/MOD",
+            "solutionSteps": [
+              "Use 100(1040−1000)/1000 and 100(1015−1000)/1000."
+            ],
+            "answer": "4%; 1.5%",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Mwet=1040 g, MOD=1000 g and MSSD=1015 g. Find moisture and absorption."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Use 100(1040−1000)/1000 and 100(1015−1000)/1000."
+              },
+              {
+                "title": "Answer",
+                "explanation": "4%; 1.5%"
+              }
+            ]
+          },
+          {
+            "id": "ce05l-02-q02",
+            "mode": "independent",
+            "prompt": "A 2000 g sample has cumulative retention 520 g. Find percent passing.",
+            "solutionSteps": [
+              "Retention is 26%; subtract it from 100%."
+            ],
+            "answer": "74%",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A 2000 g sample has cumulative retention 520 g. Find percent passing."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Retention is 26%; subtract it from 100%."
+              },
+              {
+                "title": "Answer",
+                "explanation": "74%"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      },
+      "worksheet": {
+        "columns": [
+          "sieve_opening_mm",
+          "mass_retained_g",
+          "percent_retained",
+          "cumulative_retained_percent",
+          "passing_percent"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "ce05l-03",
+      "title": "Aggregate specific gravity and absorption",
+      "whatItIs": "Identify dry mass A, SSD mass B, and apparent submerged mass C before selecting a calculation.",
+      "whatItSolves": "Compute bulk relative density and absorbable water for a coarse aggregate worksheet.",
+      "formulas": [
+        {
+          "expression": "G_bulk,OD=A/(B−C)"
+        },
+        {
+          "expression": "G_bulk,SSD=B/(B−C)"
+        },
+        {
+          "expression": "absorption=100(B−A)/A"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption.",
+        "steps": [
+          "Read the problem — A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption.",
+          "Choose the model — Identify dry mass A, SSD mass B, and apparent submerged mass C before selecting a calculation.",
+          "Choose the relationship — G_bulk,OD=A/(B−C); G_bulk,SSD=B/(B−C); absorption=100(B−A)/A",
+          "Calculate — Displaced-water mass equivalent is 400 g",
+          "Calculate — SSD gain is 20 g.",
+          "Report the result — 2.50; 2%"
+        ],
+        "answer": "2.50; 2%",
+        "image": {
+          "path": "images/ce05l-03.png",
+          "alt": "A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Identify dry mass A, SSD mass B, and apparent submerged mass C before selecting a calculation."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "G_bulk,OD=A/(B−C); G_bulk,SSD=B/(B−C); absorption=100(B−A)/A"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Displaced-water mass equivalent is 400 g"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "SSD gain is 20 g."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "2.50; 2%"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05l-03-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Aggregate specific gravity and absorption” help with?",
+          "back": "Compute bulk relative density and absorbable water for a coarse aggregate worksheet."
+        },
+        {
+          "id": "ce05l-03-c02",
+          "kind": "procedure",
+          "front": "A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption. Before calculating, recall the setup.",
+          "back": "Displaced-water mass equivalent is 400 g; SSD gain is 20 g."
+        },
+        {
+          "id": "ce05l-03-c03",
+          "kind": "application",
+          "front": "In the same data, what is absorption?",
+          "back": "100(1530−1500)/1500=2%. Answer: 2%"
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05l-03-set",
+        "title": "Aggregate specific gravity and absorption Practice",
+        "questions": [
+          {
+            "id": "ce05l-03-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05l-03.png",
+              "alt": "A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Identify dry mass A, SSD mass B, and apparent submerged mass C before selecting a calculation. G_bulk,OD=A/(B−C); G_bulk,SSD=B/(B−C); absorption=100(B−A)/A"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Identify dry mass A, SSD mass B, and apparent submerged mass C before selecting a calculation.",
+              "G_bulk,OD=A/(B−C); G_bulk,SSD=B/(B−C); absorption=100(B−A)/A"
+            ],
+            "answer": "Identify dry mass A, SSD mass B, and apparent submerged mass C before selecting a calculation. G_bulk,OD=A/(B−C); G_bulk,SSD=B/(B−C); absorption=100(B−A)/A"
+          },
+          {
+            "id": "ce05l-03-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption.",
+            "image": {
+              "path": "images/ce05l-03.png",
+              "alt": "A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "G_bulk,OD=A/(B−C); G_bulk,SSD=B/(B−C); absorption=100(B−A)/A",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Identify dry mass A, SSD mass B, and apparent submerged mass C before selecting a calculation."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "G_bulk,OD=A/(B−C); G_bulk,SSD=B/(B−C); absorption=100(B−A)/A"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Displaced-water mass equivalent is 400 g"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "SSD gain is 20 g."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "2.50; 2%"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A=1000 g, B=1020 g, C=620 g. Find bulk oven-dry relative density and absorption.",
+              "Choose the model — Identify dry mass A, SSD mass B, and apparent submerged mass C before selecting a calculation.",
+              "Choose the relationship — G_bulk,OD=A/(B−C); G_bulk,SSD=B/(B−C); absorption=100(B−A)/A",
+              "Calculate — Displaced-water mass equivalent is 400 g",
+              "Calculate — SSD gain is 20 g.",
+              "Report the result — 2.50; 2%"
+            ],
+            "answer": "2.50; 2%"
+          },
+          {
+            "id": "ce05l-03-q01",
+            "mode": "guided",
+            "prompt": "A=1500 g, B=1530 g, C=930 g. Find bulk SSD relative density.",
+            "hint": "G_bulk,OD=A/(B−C); G_bulk,SSD=B/(B−C); absorption=100(B−A)/A",
+            "solutionSteps": [
+              "1530/(1530−930)=2.55."
+            ],
+            "answer": "2.55",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A=1500 g, B=1530 g, C=930 g. Find bulk SSD relative density."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "1530/(1530−930)=2.55."
+              },
+              {
+                "title": "Answer",
+                "explanation": "2.55"
+              }
+            ]
+          },
+          {
+            "id": "ce05l-03-q02",
+            "mode": "independent",
+            "prompt": "In the same data, what is absorption?",
+            "solutionSteps": [
+              "100(1530−1500)/1500=2%."
+            ],
+            "answer": "2%",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "In the same data, what is absorption?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "100(1530−1500)/1500=2%."
+              },
+              {
+                "title": "Answer",
+                "explanation": "2%"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      },
+      "worksheet": {
+        "columns": [
+          "sample_id",
+          "dry_mass_g",
+          "ssd_mass_g",
+          "submerged_mass_g",
+          "relative_density",
+          "absorption_percent"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "ce05l-04",
+      "title": "Fresh concrete lab",
+      "whatItIs": "Use the approved slump procedure and record slump shape. Record container tare and calibrated volume for density. Handle fresh concrete with lab-required protection.",
+      "whatItSolves": "Record consistency and reduce a container mass measurement to fresh density.",
+      "formulas": [
+        {
+          "expression": "ρ=(M_full−M_tare)/V"
+        },
+        {
+          "expression": "slump is the vertical difference measured by the adopted procedure"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density.",
+        "steps": [
+          "Read the problem — A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density.",
+          "Choose the model — Use the approved slump procedure and record slump shape. Record container tare and calibrated volume for density. Handle fresh concrete with lab-required protection.",
+          "Choose the relationship — ρ=(M_full−M_tare)/V; slump is the vertical difference measured by the adopted procedure",
+          "Calculate — Subtract tare, then divide net mass by volume.",
+          "Report the result — 2400 kg/m³"
+        ],
+        "answer": "2400 kg/m³",
+        "image": {
+          "path": "images/ce05l-04.png",
+          "alt": "A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Use the approved slump procedure and record slump shape. Record container tare and calibrated volume for density. Handle fresh concrete with lab-required protection."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "ρ=(M_full−M_tare)/V; slump is the vertical difference measured by the adopted procedure"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Subtract tare, then divide net mass by volume."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "2400 kg/m³"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05l-04-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Fresh concrete lab” help with?",
+          "back": "Record consistency and reduce a container mass measurement to fresh density."
+        },
+        {
+          "id": "ce05l-04-c02",
+          "kind": "procedure",
+          "front": "A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density. Before calculating, recall the setup.",
+          "back": "Subtract tare, then divide net mass by volume."
+        },
+        {
+          "id": "ce05l-04-c03",
+          "kind": "application",
+          "front": "What should you record if a specimen shears or collapses during slump testing?",
+          "back": "Atypical shapes are reported and handled under the assigned standard or procedure. Answer: Record the observed shape and follow the procedure’s validity or repeat instructions."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05l-04-set",
+        "title": "Fresh concrete lab Practice",
+        "questions": [
+          {
+            "id": "ce05l-04-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05l-04.png",
+              "alt": "A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Use the approved slump procedure and record slump shape. Record container tare and calibrated volume for density. Handle fresh concrete with lab-required protection. ρ=(M_full−M_tare)/V; slump is the vertical difference measured by the adopted procedure"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Use the approved slump procedure and record slump shape. Record container tare and calibrated volume for density. Handle fresh concrete with lab-required protection.",
+              "ρ=(M_full−M_tare)/V; slump is the vertical difference measured by the adopted procedure"
+            ],
+            "answer": "Use the approved slump procedure and record slump shape. Record container tare and calibrated volume for density. Handle fresh concrete with lab-required protection. ρ=(M_full−M_tare)/V; slump is the vertical difference measured by the adopted procedure"
+          },
+          {
+            "id": "ce05l-04-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density.",
+            "image": {
+              "path": "images/ce05l-04.png",
+              "alt": "A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "ρ=(M_full−M_tare)/V; slump is the vertical difference measured by the adopted procedure",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Use the approved slump procedure and record slump shape. Record container tare and calibrated volume for density. Handle fresh concrete with lab-required protection."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "ρ=(M_full−M_tare)/V; slump is the vertical difference measured by the adopted procedure"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Subtract tare, then divide net mass by volume."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "2400 kg/m³"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A .010 m³ measure has tare 3 kg and full mass 27 kg. Find fresh density.",
+              "Choose the model — Use the approved slump procedure and record slump shape. Record container tare and calibrated volume for density. Handle fresh concrete with lab-required protection.",
+              "Choose the relationship — ρ=(M_full−M_tare)/V; slump is the vertical difference measured by the adopted procedure",
+              "Calculate — Subtract tare, then divide net mass by volume.",
+              "Report the result — 2400 kg/m³"
+            ],
+            "answer": "2400 kg/m³"
+          },
+          {
+            "id": "ce05l-04-q01",
+            "mode": "guided",
+            "prompt": "A .008 m³ measure has tare 4 kg and full mass 22.8 kg. Find density.",
+            "hint": "ρ=(M_full−M_tare)/V; slump is the vertical difference measured by the adopted procedure",
+            "solutionSteps": [
+              "Net mass is 18.8 kg. Divide by .008 m³."
+            ],
+            "answer": "2350 kg/m³",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A .008 m³ measure has tare 4 kg and full mass 22.8 kg. Find density."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Net mass is 18.8 kg. Divide by .008 m³."
+              },
+              {
+                "title": "Answer",
+                "explanation": "2350 kg/m³"
+              }
+            ]
+          },
+          {
+            "id": "ce05l-04-q02",
+            "mode": "independent",
+            "prompt": "What should you record if a specimen shears or collapses during slump testing?",
+            "solutionSteps": [
+              "Atypical shapes are reported and handled under the assigned standard or procedure."
+            ],
+            "answer": "Record the observed shape and follow the procedure’s validity or repeat instructions.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "What should you record if a specimen shears or collapses during slump testing?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Atypical shapes are reported and handled under the assigned standard or procedure."
+              },
+              {
+                "title": "Answer",
+                "explanation": "Record the observed shape and follow the procedure’s validity or repeat instructions."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      },
+      "worksheet": {
+        "columns": [
+          "sample_id",
+          "slump_mm",
+          "slump_shape",
+          "container_volume_m3",
+          "tare_kg",
+          "full_kg",
+          "density_kg_m3"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "ce05l-05",
+      "title": "Concrete specimen preparation and compression",
+      "whatItIs": "Follow the lab manual for sampling, molding, curing, preparation and machine operation. Record age, dimensions, peak load and observed failure pattern.",
+      "whatItSolves": "Reduce ultimate load to strength and document specimen history.",
+      "formulas": [
+        {
+          "expression": "A=πd²/4"
+        },
+        {
+          "expression": "f_c=P_max/A"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A 150 mm cylinder reaches 600 kN. Find its compressive strength.",
+        "steps": [
+          "Read the problem — A 150 mm cylinder reaches 600 kN. Find its compressive strength.",
+          "Choose the model — Follow the lab manual for sampling, molding, curing, preparation and machine operation. Record age, dimensions, peak load and observed failure pattern.",
+          "Choose the relationship — A=πd²/4; f_c=P_max/A",
+          "Calculate — Calculate area in mm² and divide peak load in newtons by that area.",
+          "Report the result — 33.95 MPa"
+        ],
+        "answer": "33.95 MPa",
+        "image": {
+          "path": "images/ce05l-05.png",
+          "alt": "A 150 mm cylinder reaches 600 kN. Find its compressive strength.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A 150 mm cylinder reaches 600 kN. Find its compressive strength."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Follow the lab manual for sampling, molding, curing, preparation and machine operation. Record age, dimensions, peak load and observed failure pattern."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "A=πd²/4; f_c=P_max/A"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Calculate area in mm² and divide peak load in newtons by that area."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "33.95 MPa"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05l-05-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Concrete specimen preparation and compression” help with?",
+          "back": "Reduce ultimate load to strength and document specimen history."
+        },
+        {
+          "id": "ce05l-05-c02",
+          "kind": "procedure",
+          "front": "A 150 mm cylinder reaches 600 kN. Find its compressive strength. Before calculating, recall the setup.",
+          "back": "Calculate area in mm² and divide peak load in newtons by that area."
+        },
+        {
+          "id": "ce05l-05-c03",
+          "kind": "application",
+          "front": "Why keep specimen age and curing conditions in the report?",
+          "back": "Hydration and strength development depend on age and curing history. Answer: They are needed to interpret and compare the measured strengths."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05l-05-set",
+        "title": "Concrete specimen preparation and compression Practice",
+        "questions": [
+          {
+            "id": "ce05l-05-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A 150 mm cylinder reaches 600 kN. Find its compressive strength. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05l-05.png",
+              "alt": "A 150 mm cylinder reaches 600 kN. Find its compressive strength.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A 150 mm cylinder reaches 600 kN. Find its compressive strength."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Follow the lab manual for sampling, molding, curing, preparation and machine operation. Record age, dimensions, peak load and observed failure pattern. A=πd²/4; f_c=P_max/A"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Follow the lab manual for sampling, molding, curing, preparation and machine operation. Record age, dimensions, peak load and observed failure pattern.",
+              "A=πd²/4; f_c=P_max/A"
+            ],
+            "answer": "Follow the lab manual for sampling, molding, curing, preparation and machine operation. Record age, dimensions, peak load and observed failure pattern. A=πd²/4; f_c=P_max/A"
+          },
+          {
+            "id": "ce05l-05-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A 150 mm cylinder reaches 600 kN. Find its compressive strength.",
+            "image": {
+              "path": "images/ce05l-05.png",
+              "alt": "A 150 mm cylinder reaches 600 kN. Find its compressive strength.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "A=πd²/4; f_c=P_max/A",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A 150 mm cylinder reaches 600 kN. Find its compressive strength."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Follow the lab manual for sampling, molding, curing, preparation and machine operation. Record age, dimensions, peak load and observed failure pattern."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "A=πd²/4; f_c=P_max/A"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Calculate area in mm² and divide peak load in newtons by that area."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "33.95 MPa"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A 150 mm cylinder reaches 600 kN. Find its compressive strength.",
+              "Choose the model — Follow the lab manual for sampling, molding, curing, preparation and machine operation. Record age, dimensions, peak load and observed failure pattern.",
+              "Choose the relationship — A=πd²/4; f_c=P_max/A",
+              "Calculate — Calculate area in mm² and divide peak load in newtons by that area.",
+              "Report the result — 33.95 MPa"
+            ],
+            "answer": "33.95 MPa"
+          },
+          {
+            "id": "ce05l-05-q01",
+            "mode": "guided",
+            "prompt": "A 100 mm cylinder reaches 250 kN. Find compressive strength.",
+            "hint": "A=πd²/4; f_c=P_max/A",
+            "solutionSteps": [
+              "250000/(π×100²/4)=31.83 MPa."
+            ],
+            "answer": "31.83 MPa",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A 100 mm cylinder reaches 250 kN. Find compressive strength."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "250000/(π×100²/4)=31.83 MPa."
+              },
+              {
+                "title": "Answer",
+                "explanation": "31.83 MPa"
+              }
+            ]
+          },
+          {
+            "id": "ce05l-05-q02",
+            "mode": "independent",
+            "prompt": "Why keep specimen age and curing conditions in the report?",
+            "solutionSteps": [
+              "Hydration and strength development depend on age and curing history."
+            ],
+            "answer": "They are needed to interpret and compare the measured strengths.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Why keep specimen age and curing conditions in the report?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Hydration and strength development depend on age and curing history."
+              },
+              {
+                "title": "Answer",
+                "explanation": "They are needed to interpret and compare the measured strengths."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      },
+      "worksheet": {
+        "columns": [
+          "specimen_id",
+          "age_days",
+          "diameter_mm",
+          "peak_load_kN",
+          "strength_MPa",
+          "failure_observation"
+        ],
+        "rows": []
+      }
+    },
+    {
+      "id": "ce05l-06",
+      "title": "Mechanical tests and interpretation",
+      "whatItIs": "Record geometry and span before loading. Use a formula appropriate to the fixture, cross section and location of failure. Machine operation requires supervision.",
+      "whatItSolves": "Reduce tensile or flexural readings and describe the failure mode.",
+      "formulas": [
+        {
+          "expression": "σ_eng=P/A₀"
+        },
+        {
+          "expression": "ε_eng=ΔL/L₀"
+        },
+        {
+          "expression": "R=3PL/(2bd²) for one center load on a rectangular beam under the ideal bending setup"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R.",
+        "steps": [
+          "Read the problem — A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R.",
+          "Choose the model — Record geometry and span before loading. Use a formula appropriate to the fixture, cross section and location of failure. Machine operation requires supervision.",
+          "Choose the relationship — σ_eng=P/A₀; ε_eng=ΔL/L₀; R=3PL/(2bd²) for one center load on a rectangular beam under the ideal bending setup",
+          "Calculate — Convert load to N, then substitute in the center-point expression.",
+          "Report the result — 2.40 MPa"
+        ],
+        "answer": "2.40 MPa",
+        "image": {
+          "path": "images/ce05l-06.png",
+          "alt": "A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Record geometry and span before loading. Use a formula appropriate to the fixture, cross section and location of failure. Machine operation requires supervision."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "σ_eng=P/A₀; ε_eng=ΔL/L₀; R=3PL/(2bd²) for one center load on a rectangular beam under the ideal bending setup"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Convert load to N, then substitute in the center-point expression."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "2.40 MPa"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce05l-06-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Mechanical tests and interpretation” help with?",
+          "back": "Reduce tensile or flexural readings and describe the failure mode."
+        },
+        {
+          "id": "ce05l-06-c02",
+          "kind": "procedure",
+          "front": "A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R. Before calculating, recall the setup.",
+          "back": "Convert load to N, then substitute in the center-point expression."
+        },
+        {
+          "id": "ce05l-06-c03",
+          "kind": "application",
+          "front": "Why can the center-load flexural equation not be reused blindly for a third-point fixture?",
+          "back": "For third-point loading, the moment at failure depends on the loading arrangement and failure location. Answer: The moment distribution differs, which changes the relationship between load and bending stress."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce05l-06-set",
+        "title": "Mechanical tests and interpretation Practice",
+        "questions": [
+          {
+            "id": "ce05l-06-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce05l-06.png",
+              "alt": "A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Record geometry and span before loading. Use a formula appropriate to the fixture, cross section and location of failure. Machine operation requires supervision. σ_eng=P/A₀; ε_eng=ΔL/L₀; R=3PL/(2bd²) for one center load on a rectangular beam under the ideal bending setup"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Record geometry and span before loading. Use a formula appropriate to the fixture, cross section and location of failure. Machine operation requires supervision.",
+              "σ_eng=P/A₀; ε_eng=ΔL/L₀; R=3PL/(2bd²) for one center load on a rectangular beam under the ideal bending setup"
+            ],
+            "answer": "Record geometry and span before loading. Use a formula appropriate to the fixture, cross section and location of failure. Machine operation requires supervision. σ_eng=P/A₀; ε_eng=ΔL/L₀; R=3PL/(2bd²) for one center load on a rectangular beam under the ideal bending setup"
+          },
+          {
+            "id": "ce05l-06-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R.",
+            "image": {
+              "path": "images/ce05l-06.png",
+              "alt": "A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "σ_eng=P/A₀; ε_eng=ΔL/L₀; R=3PL/(2bd²) for one center load on a rectangular beam under the ideal bending setup",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Record geometry and span before loading. Use a formula appropriate to the fixture, cross section and location of failure. Machine operation requires supervision."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "σ_eng=P/A₀; ε_eng=ΔL/L₀; R=3PL/(2bd²) for one center load on a rectangular beam under the ideal bending setup"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Convert load to N, then substitute in the center-point expression."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "2.40 MPa"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A center-point flexure specimen has total peak load 12 kN, span 450 mm, width 150 mm and depth 150 mm. Find R.",
+              "Choose the model — Record geometry and span before loading. Use a formula appropriate to the fixture, cross section and location of failure. Machine operation requires supervision.",
+              "Choose the relationship — σ_eng=P/A₀; ε_eng=ΔL/L₀; R=3PL/(2bd²) for one center load on a rectangular beam under the ideal bending setup",
+              "Calculate — Convert load to N, then substitute in the center-point expression.",
+              "Report the result — 2.40 MPa"
+            ],
+            "answer": "2.40 MPa"
+          },
+          {
+            "id": "ce05l-06-q01",
+            "mode": "guided",
+            "prompt": "A tensile coupon of initial area 200 mm² reaches 80 kN. Find engineering stress at that load.",
+            "hint": "σ_eng=P/A₀; ε_eng=ΔL/L₀; R=3PL/(2bd²) for one center load on a rectangular beam under the ideal bending setup",
+            "solutionSteps": [
+              "80000/200=400 N/mm²."
+            ],
+            "answer": "400 MPa",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A tensile coupon of initial area 200 mm² reaches 80 kN. Find engineering stress at that load."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "80000/200=400 N/mm²."
+              },
+              {
+                "title": "Answer",
+                "explanation": "400 MPa"
+              }
+            ]
+          },
+          {
+            "id": "ce05l-06-q02",
+            "mode": "independent",
+            "prompt": "Why can the center-load flexural equation not be reused blindly for a third-point fixture?",
+            "solutionSteps": [
+              "For third-point loading, the moment at failure depends on the loading arrangement and failure location."
+            ],
+            "answer": "The moment distribution differs, which changes the relationship between load and bending stress.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Why can the center-load flexural equation not be reused blindly for a third-point fixture?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "For third-point loading, the moment at failure depends on the loading arrangement and failure location."
+              },
+              {
+                "title": "Answer",
+                "explanation": "The moment distribution differs, which changes the relationship between load and bending stress."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      },
+      "worksheet": {
+        "columns": [
+          "specimen_id",
+          "fixture",
+          "span_mm",
+          "section_dimensions_mm",
+          "peak_load_kN",
+          "reported_stress_MPa",
+          "observations"
+        ],
+        "rows": []
+      }
+    }
+  ]
+}

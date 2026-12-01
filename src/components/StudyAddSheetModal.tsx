@@ -26,6 +26,8 @@ import {
 interface StudyAddSheetModalProps {
   visible: boolean;
   courses: Course[];
+  defaultCourseId?: string;
+  defaultChapterId?: string;
   onClose: () => void;
   onAddSource: (
     courseId: string,
@@ -35,6 +37,10 @@ interface StudyAddSheetModalProps {
       fileExt?: string;
       url?: string;
       noteBody?: string;
+      tags?: string[];
+      fileDataUrl?: string;
+      mimeType?: string;
+      rawHtml?: string;
       companions?: { flashcardCount?: number; hasSummary?: boolean };
     },
     chapterId?: string
@@ -46,18 +52,43 @@ type AddViewMode = 'menu' | 'file' | 'link' | 'photo' | 'note' | 'deck';
 export const StudyAddSheetModal: React.FC<StudyAddSheetModalProps> = ({
   visible,
   courses,
+  defaultCourseId,
+  defaultChapterId,
   onClose,
   onAddSource,
 }) => {
   const [mode, setMode] = useState<AddViewMode>('menu');
-  const [selectedCourseId, setSelectedCourseId] = useState(courses[0]?.id || '');
+  const [selectedCourseId, setSelectedCourseId] = useState(defaultCourseId || courses[0]?.id || '');
   const [subjectChapters, setSubjectChapters] = useState<Chapter[]>([]);
-  const [selectedChapterId, setSelectedChapterId] = useState<string | undefined>(undefined); // undefined = Unsorted
+  const [selectedChapterId, setSelectedChapterId] = useState<string | undefined>(defaultChapterId);
 
   const [titleInput, setTitleInput] = useState('');
   const [urlInput, setUrlInput] = useState('');
   const [noteBodyInput, setNoteBodyInput] = useState('');
+  const [tagsInput, setTagsInput] = useState('');
+  const [uploadedFileMeta, setUploadedFileMeta] = useState<{
+    fileExt: string;
+    mimeType?: string;
+    fileDataUrl?: string;
+    rawHtml?: string;
+    noteBody?: string;
+  } | null>(null);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (visible) {
+      const targetCourse = defaultCourseId || courses[0]?.id || '';
+      setSelectedCourseId(targetCourse);
+      if (targetCourse) {
+        courseService.getChaptersByCourse(targetCourse).then((chs) => {
+          setSubjectChapters(chs);
+          setSelectedChapterId(defaultChapterId);
+        });
+      } else {
+        setSelectedChapterId(undefined);
+      }
+    }
+  }, [visible, defaultCourseId, defaultChapterId]);
 
   useEffect(() => {
     if (courses.length > 0 && !courses.some((c) => c.id === selectedCourseId)) {
@@ -66,10 +97,15 @@ export const StudyAddSheetModal: React.FC<StudyAddSheetModalProps> = ({
   }, [courses, selectedCourseId]);
 
   useEffect(() => {
-    if (selectedCourseId) {
+    if (selectedCourseId && !visible) {
       courseService.getChaptersByCourse(selectedCourseId).then((chs) => {
         setSubjectChapters(chs);
-        setSelectedChapterId(undefined); // default Unsorted
+        setSelectedChapterId(undefined);
+      });
+    } else if (selectedCourseId && selectedCourseId !== defaultCourseId) {
+      courseService.getChaptersByCourse(selectedCourseId).then((chs) => {
+        setSubjectChapters(chs);
+        setSelectedChapterId(undefined);
       });
     }
   }, [selectedCourseId]);
@@ -79,7 +115,49 @@ export const StudyAddSheetModal: React.FC<StudyAddSheetModalProps> = ({
     setTitleInput('');
     setUrlInput('');
     setNoteBodyInput('');
+    setTagsInput('');
+    setUploadedFileMeta(null);
     setSelectedChapterId(undefined);
+  };
+
+  const handlePickWebFile = () => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.pdf,.html,.htm,.txt,.md,.pptx,.docx,.xlsx';
+    input.onchange = () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      const ext = (file.name.split('.').pop() || 'FILE').toUpperCase();
+      if (!titleInput.trim()) setTitleInput(file.name);
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = typeof reader.result === 'string' ? reader.result : undefined;
+        if (ext === 'HTML' || ext === 'HTM' || ext === 'TXT' || ext === 'MD') {
+          const textReader = new FileReader();
+          textReader.onload = () => {
+            const rawText = typeof textReader.result === 'string' ? textReader.result : undefined;
+            setUploadedFileMeta({
+              fileExt: ext === 'HTM' ? 'HTML' : ext,
+              mimeType: file.type,
+              fileDataUrl: dataUrl,
+              rawHtml: ext === 'HTML' || ext === 'HTM' ? rawText : undefined,
+              noteBody: ext === 'TXT' || ext === 'MD' ? rawText : undefined,
+            });
+          };
+          textReader.readAsText(file);
+        } else {
+          setUploadedFileMeta({
+            fileExt: ext,
+            mimeType: file.type,
+            fileDataUrl: dataUrl,
+          });
+        }
+      };
+      reader.readAsDataURL(file);
+    };
+    input.click();
   };
 
   const handleClose = () => {
@@ -94,16 +172,27 @@ export const StudyAddSheetModal: React.FC<StudyAddSheetModalProps> = ({
       return;
     }
 
+    const parsedTags = tagsInput
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
+
     try {
       setSaving(true);
       if (mode === 'file') {
+        const ext = uploadedFileMeta?.fileExt || (title.toLowerCase().endsWith('.html') ? 'HTML' : 'PDF');
         await onAddSource(
           selectedCourseId,
           {
             title,
-            kind: 'file',
-            fileExt: 'PDF',
-            companions: { flashcardCount: 6, hasSummary: true },
+            kind: ext === 'PDF' ? 'pdf' : 'file',
+            fileExt: ext,
+            tags: parsedTags,
+            fileDataUrl: uploadedFileMeta?.fileDataUrl,
+            mimeType: uploadedFileMeta?.mimeType,
+            rawHtml: uploadedFileMeta?.rawHtml,
+            noteBody: uploadedFileMeta?.noteBody,
+            companions: { flashcardCount: 0, hasSummary: Boolean(uploadedFileMeta?.noteBody) },
           },
           selectedChapterId
         );
@@ -114,7 +203,8 @@ export const StudyAddSheetModal: React.FC<StudyAddSheetModalProps> = ({
             title,
             kind: 'photo',
             fileExt: 'JPG',
-            companions: { flashcardCount: 3, hasSummary: false },
+            tags: parsedTags,
+            companions: { flashcardCount: 0, hasSummary: false },
           },
           selectedChapterId
         );
@@ -125,8 +215,9 @@ export const StudyAddSheetModal: React.FC<StudyAddSheetModalProps> = ({
             title,
             kind: 'link',
             fileExt: 'LINK',
+            tags: parsedTags,
             url: urlInput.trim() || 'https://civilengineering.org',
-            companions: { flashcardCount: 4, hasSummary: true },
+            companions: { flashcardCount: 0, hasSummary: false },
           },
           selectedChapterId
         );
@@ -137,8 +228,9 @@ export const StudyAddSheetModal: React.FC<StudyAddSheetModalProps> = ({
             title,
             kind: 'note',
             fileExt: 'NOTE',
+            tags: parsedTags,
             noteBody: noteBodyInput.trim() || 'No additional note content.',
-            companions: { flashcardCount: 5, hasSummary: true },
+            companions: { flashcardCount: 0, hasSummary: true },
           },
           selectedChapterId
         );
@@ -149,7 +241,8 @@ export const StudyAddSheetModal: React.FC<StudyAddSheetModalProps> = ({
             title: `${title} (Flashcard Deck)`,
             kind: 'file',
             fileExt: 'DECK',
-            companions: { flashcardCount: 15, hasSummary: false },
+            tags: parsedTags,
+            companions: { flashcardCount: 0, hasSummary: false },
           },
           selectedChapterId
         );
@@ -417,6 +510,34 @@ export const StudyAddSheetModal: React.FC<StudyAddSheetModalProps> = ({
                   />
                 </View>
               )}
+
+              {/* File upload picker on Web for PDF / HTML / PPTX / TXT */}
+              {mode === 'file' && Platform.OS === 'web' && (
+                <View style={styles.fieldWrap}>
+                  <TouchableOpacity
+                    style={[styles.pill, { alignSelf: 'flex-start', backgroundColor: colors.pinkSoft }]}
+                    onPress={handlePickWebFile}
+                  >
+                    <Text style={[styles.pillText, { color: colors.roseText, fontFamily: typography.fontFamily.bold }]}>
+                      {uploadedFileMeta
+                        ? `Attached (${uploadedFileMeta.fileExt}) · Change file`
+                        : 'Attach PDF, HTML, or Document file'}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              )}
+
+              {/* Custom Tags */}
+              <View style={styles.fieldWrap}>
+                <Text style={styles.fieldLabel}>Tags (comma-separated, optional)</Text>
+                <TextInput
+                  style={styles.textInput}
+                  placeholder="e.g. Midterm, Formulas, Lab"
+                  placeholderTextColor={colors.muted}
+                  value={tagsInput}
+                  onChangeText={setTagsInput}
+                />
+              </View>
 
               {/* Action Buttons */}
               <View style={styles.actionBtnRow}>

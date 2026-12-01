@@ -1,0 +1,1227 @@
+{
+  "id": "CE03",
+  "title": "Fundamentals of Surveying (Lecture)",
+  "kind": "lecture",
+  "references": [
+    {
+      "title": "USACE Topographic Surveying",
+      "url": "https://www.novaregion.org/DocumentView.asp?DID=756"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "ce03-01",
+      "title": "Measurements and error",
+      "whatItIs": "Keep field units, record raw measurements, and use the angular reference specified in each observation.",
+      "whatItSolves": "Convert slope distances and distinguish repeated-reading scatter from bias.",
+      "formulas": [
+        {
+          "expression": "H=S cos θ"
+        },
+        {
+          "expression": "Δh=S sin θ for slope angle from the horizontal"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A 50 m slope distance is inclined 30° above horizontal. Find H and rise.",
+        "steps": [
+          "Read the problem — A 50 m slope distance is inclined 30° above horizontal. Find H and rise.",
+          "Choose the model — Keep field units, record raw measurements, and use the angular reference specified in each observation.",
+          "Choose the relationship — H=S cos θ; Δh=S sin θ for slope angle from the horizontal",
+          "Calculate — Use cosine for the horizontal leg and sine for vertical.",
+          "Report the result — 43.301 m; 25 m"
+        ],
+        "answer": "43.301 m; 25 m",
+        "image": {
+          "path": "images/ce03-01.png",
+          "alt": "A 50 m slope distance is inclined 30° above horizontal. Find H and rise.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A 50 m slope distance is inclined 30° above horizontal. Find H and rise."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Keep field units, record raw measurements, and use the angular reference specified in each observation."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "H=S cos θ; Δh=S sin θ for slope angle from the horizontal"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Use cosine for the horizontal leg and sine for vertical."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "43.301 m; 25 m"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce03-01-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Measurements and error” help with?",
+          "back": "Convert slope distances and distinguish repeated-reading scatter from bias."
+        },
+        {
+          "id": "ce03-01-c02",
+          "kind": "procedure",
+          "front": "A 50 m slope distance is inclined 30° above horizontal. Find H and rise. Before calculating, recall the setup.",
+          "back": "Use cosine for the horizontal leg and sine for vertical."
+        },
+        {
+          "id": "ce03-01-c03",
+          "kind": "application",
+          "front": "A tape reads consistently 0.03 m too long. What error type is this?",
+          "back": "A consistent offset points to bias rather than random scatter. Answer: Systematic bias."
+        }
+      ],
+      "practiceSet": {
+        "id": "ce03-01-set",
+        "title": "Measurements and error Practice",
+        "questions": [
+          {
+            "id": "ce03-01-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A 50 m slope distance is inclined 30° above horizontal. Find H and rise. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce03-01.png",
+              "alt": "A 50 m slope distance is inclined 30° above horizontal. Find H and rise.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A 50 m slope distance is inclined 30° above horizontal. Find H and rise."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Keep field units, record raw measurements, and use the angular reference specified in each observation. H=S cos θ; Δh=S sin θ for slope angle from the horizontal"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Keep field units, record raw measurements, and use the angular reference specified in each observation.",
+              "H=S cos θ; Δh=S sin θ for slope angle from the horizontal"
+            ],
+            "answer": "Keep field units, record raw measurements, and use the angular reference specified in each observation. H=S cos θ; Δh=S sin θ for slope angle from the horizontal"
+          },
+          {
+            "id": "ce03-01-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A 50 m slope distance is inclined 30° above horizontal. Find H and rise.",
+            "image": {
+              "path": "images/ce03-01.png",
+              "alt": "A 50 m slope distance is inclined 30° above horizontal. Find H and rise.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "H=S cos θ; Δh=S sin θ for slope angle from the horizontal",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A 50 m slope distance is inclined 30° above horizontal. Find H and rise."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Keep field units, record raw measurements, and use the angular reference specified in each observation."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "H=S cos θ; Δh=S sin θ for slope angle from the horizontal"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Use cosine for the horizontal leg and sine for vertical."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "43.301 m; 25 m"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A 50 m slope distance is inclined 30° above horizontal. Find H and rise.",
+              "Choose the model — Keep field units, record raw measurements, and use the angular reference specified in each observation.",
+              "Choose the relationship — H=S cos θ; Δh=S sin θ for slope angle from the horizontal",
+              "Calculate — Use cosine for the horizontal leg and sine for vertical.",
+              "Report the result — 43.301 m; 25 m"
+            ],
+            "answer": "43.301 m; 25 m"
+          },
+          {
+            "id": "ce03-01-q01",
+            "mode": "guided",
+            "prompt": "A 40 m slope distance at 60° is measured. Find horizontal distance.",
+            "hint": "H=S cos θ; Δh=S sin θ for slope angle from the horizontal",
+            "solutionSteps": [
+              "40 cos 60°=20 m."
+            ],
+            "answer": "20 m",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A 40 m slope distance at 60° is measured. Find horizontal distance."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "40 cos 60°=20 m."
+              },
+              {
+                "title": "Answer",
+                "explanation": "20 m"
+              }
+            ]
+          },
+          {
+            "id": "ce03-01-q02",
+            "mode": "independent",
+            "prompt": "A tape reads consistently 0.03 m too long. What error type is this?",
+            "solutionSteps": [
+              "A consistent offset points to bias rather than random scatter."
+            ],
+            "answer": "Systematic bias.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A tape reads consistently 0.03 m too long. What error type is this?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "A consistent offset points to bias rather than random scatter."
+              },
+              {
+                "title": "Answer",
+                "explanation": "Systematic bias."
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce03-02",
+      "title": "Differential leveling",
+      "whatItIs": "Add a backsight reading on known elevation to get height of instrument. Subtract a foresight reading to get the next elevation.",
+      "whatItSolves": "Find elevations relative to a benchmark.",
+      "formulas": [
+        {
+          "expression": "HI=RL_known+BS"
+        },
+        {
+          "expression": "RL_next=HI−FS"
+        },
+        {
+          "expression": "ΣBS−ΣFS=RL_end−RL_start"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL.",
+        "steps": [
+          "Read the problem — Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL.",
+          "Choose the model — Add a backsight reading on known elevation to get height of instrument. Subtract a foresight reading to get the next elevation.",
+          "Choose the relationship — HI=RL_known+BS; RL_next=HI−FS; ΣBS−ΣFS=RL_end−RL_start",
+          "Calculate — HI=101.500 m",
+          "Calculate — subtract .850 m.",
+          "Report the result — 100.650 m"
+        ],
+        "answer": "100.650 m",
+        "image": {
+          "path": "images/ce03-02.png",
+          "alt": "Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Add a backsight reading on known elevation to get height of instrument. Subtract a foresight reading to get the next elevation."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "HI=RL_known+BS; RL_next=HI−FS; ΣBS−ΣFS=RL_end−RL_start"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "HI=101.500 m"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "subtract .850 m."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "100.650 m"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce03-02-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Differential leveling” help with?",
+          "back": "Find elevations relative to a benchmark."
+        },
+        {
+          "id": "ce03-02-c02",
+          "kind": "procedure",
+          "front": "Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL. Before calculating, recall the setup.",
+          "back": "HI=101.500 m; subtract .850 m."
+        },
+        {
+          "id": "ce03-02-c03",
+          "kind": "application",
+          "front": "If ΣBS=4.500 and ΣFS=4.475 m, find net change in elevation.",
+          "back": "Subtract the foresight sum from the backsight sum. Answer: +0.025 m"
+        }
+      ],
+      "practiceSet": {
+        "id": "ce03-02-set",
+        "title": "Differential leveling Practice",
+        "questions": [
+          {
+            "id": "ce03-02-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce03-02.png",
+              "alt": "Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Add a backsight reading on known elevation to get height of instrument. Subtract a foresight reading to get the next elevation. HI=RL_known+BS; RL_next=HI−FS; ΣBS−ΣFS=RL_end−RL_start"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Add a backsight reading on known elevation to get height of instrument. Subtract a foresight reading to get the next elevation.",
+              "HI=RL_known+BS; RL_next=HI−FS; ΣBS−ΣFS=RL_end−RL_start"
+            ],
+            "answer": "Add a backsight reading on known elevation to get height of instrument. Subtract a foresight reading to get the next elevation. HI=RL_known+BS; RL_next=HI−FS; ΣBS−ΣFS=RL_end−RL_start"
+          },
+          {
+            "id": "ce03-02-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL.",
+            "image": {
+              "path": "images/ce03-02.png",
+              "alt": "Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "HI=RL_known+BS; RL_next=HI−FS; ΣBS−ΣFS=RL_end−RL_start",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Add a backsight reading on known elevation to get height of instrument. Subtract a foresight reading to get the next elevation."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "HI=RL_known+BS; RL_next=HI−FS; ΣBS−ΣFS=RL_end−RL_start"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "HI=101.500 m"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "subtract .850 m."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "100.650 m"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Benchmark RL=100 m, BS=1.500 m and FS=.850 m. Find target RL.",
+              "Choose the model — Add a backsight reading on known elevation to get height of instrument. Subtract a foresight reading to get the next elevation.",
+              "Choose the relationship — HI=RL_known+BS; RL_next=HI−FS; ΣBS−ΣFS=RL_end−RL_start",
+              "Calculate — HI=101.500 m",
+              "Calculate — subtract .850 m.",
+              "Report the result — 100.650 m"
+            ],
+            "answer": "100.650 m"
+          },
+          {
+            "id": "ce03-02-q01",
+            "mode": "guided",
+            "prompt": "RL=120 m, BS=1.25 m, FS=2 m. Find next RL.",
+            "hint": "HI=RL_known+BS; RL_next=HI−FS; ΣBS−ΣFS=RL_end−RL_start",
+            "solutionSteps": [
+              "HI=121.250 m; subtract 2.000 m."
+            ],
+            "answer": "119.250 m",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "RL=120 m, BS=1.25 m, FS=2 m. Find next RL."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "HI=121.250 m; subtract 2.000 m."
+              },
+              {
+                "title": "Answer",
+                "explanation": "119.250 m"
+              }
+            ]
+          },
+          {
+            "id": "ce03-02-q02",
+            "mode": "independent",
+            "prompt": "If ΣBS=4.500 and ΣFS=4.475 m, find net change in elevation.",
+            "solutionSteps": [
+              "Subtract the foresight sum from the backsight sum."
+            ],
+            "answer": "+0.025 m",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "If ΣBS=4.500 and ΣFS=4.475 m, find net change in elevation."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Subtract the foresight sum from the backsight sum."
+              },
+              {
+                "title": "Answer",
+                "explanation": "+0.025 m"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce03-03",
+      "title": "Azimuths and components",
+      "whatItIs": "Azimuth is measured clockwise from north. Check quadrant signs before adding components.",
+      "whatItSolves": "Convert survey directions into coordinate increments.",
+      "formulas": [
+        {
+          "expression": "ΔN=L cos Az"
+        },
+        {
+          "expression": "ΔE=L sin Az"
+        },
+        {
+          "expression": "back azimuth=(Az+180°) mod 360°"
+        }
+      ],
+      "workedExample": {
+        "prompt": "An 80 m line has azimuth 120°. Find ΔN and ΔE.",
+        "steps": [
+          "Read the problem — An 80 m line has azimuth 120°. Find ΔN and ΔE.",
+          "Choose the model — Azimuth is measured clockwise from north. Check quadrant signs before adding components.",
+          "Choose the relationship — ΔN=L cos Az; ΔE=L sin Az; back azimuth=(Az+180°) mod 360°",
+          "Calculate — Use cosine for northing and sine for easting",
+          "Calculate — the direction is southeast.",
+          "Report the result — −40 m; +69.282 m"
+        ],
+        "answer": "−40 m; +69.282 m",
+        "image": {
+          "path": "images/ce03-03.png",
+          "alt": "An 80 m line has azimuth 120°. Find ΔN and ΔE.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "An 80 m line has azimuth 120°. Find ΔN and ΔE."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Azimuth is measured clockwise from north. Check quadrant signs before adding components."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "ΔN=L cos Az; ΔE=L sin Az; back azimuth=(Az+180°) mod 360°"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Use cosine for northing and sine for easting"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "the direction is southeast."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "−40 m; +69.282 m"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce03-03-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Azimuths and components” help with?",
+          "back": "Convert survey directions into coordinate increments."
+        },
+        {
+          "id": "ce03-03-c02",
+          "kind": "procedure",
+          "front": "An 80 m line has azimuth 120°. Find ΔN and ΔE. Before calculating, recall the setup.",
+          "back": "Use cosine for northing and sine for easting; the direction is southeast."
+        },
+        {
+          "id": "ce03-03-c03",
+          "kind": "application",
+          "front": "Find the back azimuth of 315°.",
+          "back": "Add 180° and subtract 360° to return to the 0–360° range. Answer: 135°"
+        }
+      ],
+      "practiceSet": {
+        "id": "ce03-03-set",
+        "title": "Azimuths and components Practice",
+        "questions": [
+          {
+            "id": "ce03-03-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "An 80 m line has azimuth 120°. Find ΔN and ΔE. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce03-03.png",
+              "alt": "An 80 m line has azimuth 120°. Find ΔN and ΔE.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "An 80 m line has azimuth 120°. Find ΔN and ΔE."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Azimuth is measured clockwise from north. Check quadrant signs before adding components. ΔN=L cos Az; ΔE=L sin Az; back azimuth=(Az+180°) mod 360°"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Azimuth is measured clockwise from north. Check quadrant signs before adding components.",
+              "ΔN=L cos Az; ΔE=L sin Az; back azimuth=(Az+180°) mod 360°"
+            ],
+            "answer": "Azimuth is measured clockwise from north. Check quadrant signs before adding components. ΔN=L cos Az; ΔE=L sin Az; back azimuth=(Az+180°) mod 360°"
+          },
+          {
+            "id": "ce03-03-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "An 80 m line has azimuth 120°. Find ΔN and ΔE.",
+            "image": {
+              "path": "images/ce03-03.png",
+              "alt": "An 80 m line has azimuth 120°. Find ΔN and ΔE.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "ΔN=L cos Az; ΔE=L sin Az; back azimuth=(Az+180°) mod 360°",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "An 80 m line has azimuth 120°. Find ΔN and ΔE."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Azimuth is measured clockwise from north. Check quadrant signs before adding components."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "ΔN=L cos Az; ΔE=L sin Az; back azimuth=(Az+180°) mod 360°"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Use cosine for northing and sine for easting"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "the direction is southeast."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "−40 m; +69.282 m"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — An 80 m line has azimuth 120°. Find ΔN and ΔE.",
+              "Choose the model — Azimuth is measured clockwise from north. Check quadrant signs before adding components.",
+              "Choose the relationship — ΔN=L cos Az; ΔE=L sin Az; back azimuth=(Az+180°) mod 360°",
+              "Calculate — Use cosine for northing and sine for easting",
+              "Calculate — the direction is southeast.",
+              "Report the result — −40 m; +69.282 m"
+            ],
+            "answer": "−40 m; +69.282 m"
+          },
+          {
+            "id": "ce03-03-q01",
+            "mode": "guided",
+            "prompt": "A 100 m line runs at 270°. Find both components.",
+            "hint": "ΔN=L cos Az; ΔE=L sin Az; back azimuth=(Az+180°) mod 360°",
+            "solutionSteps": [
+              "Due west has cos 270°=0 and sin 270°=−1."
+            ],
+            "answer": "ΔN=0 m; ΔE=−100 m",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A 100 m line runs at 270°. Find both components."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Due west has cos 270°=0 and sin 270°=−1."
+              },
+              {
+                "title": "Answer",
+                "explanation": "ΔN=0 m; ΔE=−100 m"
+              }
+            ]
+          },
+          {
+            "id": "ce03-03-q02",
+            "mode": "independent",
+            "prompt": "Find the back azimuth of 315°.",
+            "solutionSteps": [
+              "Add 180° and subtract 360° to return to the 0–360° range."
+            ],
+            "answer": "135°",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Find the back azimuth of 315°."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Add 180° and subtract 360° to return to the 0–360° range."
+              },
+              {
+                "title": "Answer",
+                "explanation": "135°"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce03-04",
+      "title": "Closed traverses and adjustment",
+      "whatItIs": "For a closed loop both raw component sums should be close to zero. Confirm the misclosure passes the applicable tolerance before adjusting.",
+      "whatItSolves": "Check and adjust computed coordinate closure.",
+      "formulas": [
+        {
+          "expression": "e=√((ΣΔN)²+(ΣΔE)²)"
+        },
+        {
+          "expression": "C_Ni=−ΣΔN(Lᵢ/ΣL)"
+        },
+        {
+          "expression": "same for E"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision.",
+        "steps": [
+          "Read the problem — A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision.",
+          "Choose the model — For a closed loop both raw component sums should be close to zero. Confirm the misclosure passes the applicable tolerance before adjusting.",
+          "Choose the relationship — e=√((ΣΔN)²+(ΣΔE)²); C_Ni=−ΣΔN(Lᵢ/ΣL); same for E",
+          "Calculate — Compute the 3-4-5 magnitude, then divide length by e.",
+          "Report the result — .05 m; 1:8000"
+        ],
+        "answer": ".05 m; 1:8000",
+        "image": {
+          "path": "images/ce03-04.png",
+          "alt": "A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "For a closed loop both raw component sums should be close to zero. Confirm the misclosure passes the applicable tolerance before adjusting."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "e=√((ΣΔN)²+(ΣΔE)²); C_Ni=−ΣΔN(Lᵢ/ΣL); same for E"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Compute the 3-4-5 magnitude, then divide length by e."
+          },
+          {
+            "title": "Report the result",
+            "explanation": ".05 m; 1:8000"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce03-04-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Closed traverses and adjustment” help with?",
+          "back": "Check and adjust computed coordinate closure."
+        },
+        {
+          "id": "ce03-04-c02",
+          "kind": "procedure",
+          "front": "A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision. Before calculating, recall the setup.",
+          "back": "Compute the 3-4-5 magnitude, then divide length by e."
+        },
+        {
+          "id": "ce03-04-c03",
+          "kind": "application",
+          "front": "A 600 m loop miscloses .12 m. Find relative precision.",
+          "back": "600/.12=5000. Answer: 1:5000"
+        }
+      ],
+      "practiceSet": {
+        "id": "ce03-04-set",
+        "title": "Closed traverses and adjustment Practice",
+        "questions": [
+          {
+            "id": "ce03-04-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce03-04.png",
+              "alt": "A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "For a closed loop both raw component sums should be close to zero. Confirm the misclosure passes the applicable tolerance before adjusting. e=√((ΣΔN)²+(ΣΔE)²); C_Ni=−ΣΔN(Lᵢ/ΣL); same for E"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "For a closed loop both raw component sums should be close to zero. Confirm the misclosure passes the applicable tolerance before adjusting.",
+              "e=√((ΣΔN)²+(ΣΔE)²); C_Ni=−ΣΔN(Lᵢ/ΣL); same for E"
+            ],
+            "answer": "For a closed loop both raw component sums should be close to zero. Confirm the misclosure passes the applicable tolerance before adjusting. e=√((ΣΔN)²+(ΣΔE)²); C_Ni=−ΣΔN(Lᵢ/ΣL); same for E"
+          },
+          {
+            "id": "ce03-04-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision.",
+            "image": {
+              "path": "images/ce03-04.png",
+              "alt": "A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "e=√((ΣΔN)²+(ΣΔE)²); C_Ni=−ΣΔN(Lᵢ/ΣL); same for E",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "For a closed loop both raw component sums should be close to zero. Confirm the misclosure passes the applicable tolerance before adjusting."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "e=√((ΣΔN)²+(ΣΔE)²); C_Ni=−ΣΔN(Lᵢ/ΣL); same for E"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Compute the 3-4-5 magnitude, then divide length by e."
+              },
+              {
+                "title": "Report the result",
+                "explanation": ".05 m; 1:8000"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A 400 m loop miscloses +.03 m north and −.04 m east. Find e and relative precision.",
+              "Choose the model — For a closed loop both raw component sums should be close to zero. Confirm the misclosure passes the applicable tolerance before adjusting.",
+              "Choose the relationship — e=√((ΣΔN)²+(ΣΔE)²); C_Ni=−ΣΔN(Lᵢ/ΣL); same for E",
+              "Calculate — Compute the 3-4-5 magnitude, then divide length by e.",
+              "Report the result — .05 m; 1:8000"
+            ],
+            "answer": ".05 m; 1:8000"
+          },
+          {
+            "id": "ce03-04-q01",
+            "mode": "guided",
+            "prompt": "With the same loop, find east correction for a 100 m leg.",
+            "hint": "e=√((ΣΔN)²+(ΣΔE)²); C_Ni=−ΣΔN(Lᵢ/ΣL); same for E",
+            "solutionSteps": [
+              "−(−.04)×100/400=+.010 m."
+            ],
+            "answer": "+.010 m",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "With the same loop, find east correction for a 100 m leg."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "−(−.04)×100/400=+.010 m."
+              },
+              {
+                "title": "Answer",
+                "explanation": "+.010 m"
+              }
+            ]
+          },
+          {
+            "id": "ce03-04-q02",
+            "mode": "independent",
+            "prompt": "A 600 m loop miscloses .12 m. Find relative precision.",
+            "solutionSteps": [
+              "600/.12=5000."
+            ],
+            "answer": "1:5000",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A 600 m loop miscloses .12 m. Find relative precision."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "600/.12=5000."
+              },
+              {
+                "title": "Answer",
+                "explanation": "1:5000"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce03-05",
+      "title": "Coordinates, area, and earthwork",
+      "whatItIs": "List polygon vertices in boundary order. For earthwork identify cut and fill and handle transitions separately.",
+      "whatItSolves": "Find parcel area and approximate volume from section data.",
+      "formulas": [
+        {
+          "expression": "A=½∣Σ(EᵢNᵢ₊₁−Eᵢ₊₁Nᵢ)∣"
+        },
+        {
+          "expression": "V≈L(A₁+A₂)/2"
+        }
+      ],
+      "workedExample": {
+        "prompt": "Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume.",
+        "steps": [
+          "Read the problem — Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume.",
+          "Choose the model — List polygon vertices in boundary order. For earthwork identify cut and fill and handle transitions separately.",
+          "Choose the relationship — A=½∣Σ(EᵢNᵢ₊₁−Eᵢ₊₁Nᵢ)∣; V≈L(A₁+A₂)/2",
+          "Calculate — Average the areas, then multiply by spacing.",
+          "Report the result — 360 m³"
+        ],
+        "answer": "360 m³",
+        "image": {
+          "path": "images/ce03-05.png",
+          "alt": "Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "List polygon vertices in boundary order. For earthwork identify cut and fill and handle transitions separately."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "A=½∣Σ(EᵢNᵢ₊₁−Eᵢ₊₁Nᵢ)∣; V≈L(A₁+A₂)/2"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Average the areas, then multiply by spacing."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "360 m³"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce03-05-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Coordinates, area, and earthwork” help with?",
+          "back": "Find parcel area and approximate volume from section data."
+        },
+        {
+          "id": "ce03-05-c02",
+          "kind": "procedure",
+          "front": "Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume. Before calculating, recall the setup.",
+          "back": "Average the areas, then multiply by spacing."
+        },
+        {
+          "id": "ce03-05-c03",
+          "kind": "application",
+          "front": "Sections of 8 and 14 m² are 30 m apart. Find average-end-area volume.",
+          "back": "Average section area=(8+14)/2=11 m²; multiply by 30 m. Answer: 330 m³"
+        }
+      ],
+      "practiceSet": {
+        "id": "ce03-05-set",
+        "title": "Coordinates, area, and earthwork Practice",
+        "questions": [
+          {
+            "id": "ce03-05-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce03-05.png",
+              "alt": "Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "List polygon vertices in boundary order. For earthwork identify cut and fill and handle transitions separately. A=½∣Σ(EᵢNᵢ₊₁−Eᵢ₊₁Nᵢ)∣; V≈L(A₁+A₂)/2"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "List polygon vertices in boundary order. For earthwork identify cut and fill and handle transitions separately.",
+              "A=½∣Σ(EᵢNᵢ₊₁−Eᵢ₊₁Nᵢ)∣; V≈L(A₁+A₂)/2"
+            ],
+            "answer": "List polygon vertices in boundary order. For earthwork identify cut and fill and handle transitions separately. A=½∣Σ(EᵢNᵢ₊₁−Eᵢ₊₁Nᵢ)∣; V≈L(A₁+A₂)/2"
+          },
+          {
+            "id": "ce03-05-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume.",
+            "image": {
+              "path": "images/ce03-05.png",
+              "alt": "Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "A=½∣Σ(EᵢNᵢ₊₁−Eᵢ₊₁Nᵢ)∣; V≈L(A₁+A₂)/2",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "List polygon vertices in boundary order. For earthwork identify cut and fill and handle transitions separately."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "A=½∣Σ(EᵢNᵢ₊₁−Eᵢ₊₁Nᵢ)∣; V≈L(A₁+A₂)/2"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Average the areas, then multiply by spacing."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "360 m³"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — Two cut cross sections 20 m apart measure 14 and 22 m². Estimate volume.",
+              "Choose the model — List polygon vertices in boundary order. For earthwork identify cut and fill and handle transitions separately.",
+              "Choose the relationship — A=½∣Σ(EᵢNᵢ₊₁−Eᵢ₊₁Nᵢ)∣; V≈L(A₁+A₂)/2",
+              "Calculate — Average the areas, then multiply by spacing.",
+              "Report the result — 360 m³"
+            ],
+            "answer": "360 m³"
+          },
+          {
+            "id": "ce03-05-q01",
+            "mode": "guided",
+            "prompt": "Find the area of vertices (0,0), (8,0), (8,5), (0,5) in metres.",
+            "hint": "A=½∣Σ(EᵢNᵢ₊₁−Eᵢ₊₁Nᵢ)∣; V≈L(A₁+A₂)/2",
+            "solutionSteps": [
+              "Use the rectangle dimensions or the polygon formula."
+            ],
+            "answer": "40 m²",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Find the area of vertices (0,0), (8,0), (8,5), (0,5) in metres."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Use the rectangle dimensions or the polygon formula."
+              },
+              {
+                "title": "Answer",
+                "explanation": "40 m²"
+              }
+            ]
+          },
+          {
+            "id": "ce03-05-q02",
+            "mode": "independent",
+            "prompt": "Sections of 8 and 14 m² are 30 m apart. Find average-end-area volume.",
+            "solutionSteps": [
+              "Average section area=(8+14)/2=11 m²; multiply by 30 m."
+            ],
+            "answer": "330 m³",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "Sections of 8 and 14 m² are 30 m apart. Find average-end-area volume."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "Average section area=(8+14)/2=11 m²; multiply by 30 m."
+              },
+              {
+                "title": "Answer",
+                "explanation": "330 m³"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    },
+    {
+      "id": "ce03-06",
+      "title": "Contouring and simple curves",
+      "whatItIs": "Assume linear grade between known points for basic interpolation. Convert central angle to radians for arc length.",
+      "whatItSolves": "Interpolate elevations and calculate layout quantities for simple circular curves.",
+      "formulas": [
+        {
+          "expression": "RL(x)=RL₀+(x/L)(RL₁−RL₀)"
+        },
+        {
+          "expression": "T=R tan(Δ/2)"
+        },
+        {
+          "expression": "L_arc=RΔ_rad"
+        }
+      ],
+      "workedExample": {
+        "prompt": "A simple curve has R=100 m and Δ=60°. Find tangent length and arc length.",
+        "steps": [
+          "Read the problem — A simple curve has R=100 m and Δ=60°. Find tangent length and arc length.",
+          "Choose the model — Assume linear grade between known points for basic interpolation. Convert central angle to radians for arc length.",
+          "Choose the relationship — RL(x)=RL₀+(x/L)(RL₁−RL₀); T=R tan(Δ/2); L_arc=RΔ_rad",
+          "Calculate — Use tan 30° for tangent and π/3 radians for arc.",
+          "Report the result — 57.735 m; 104.720 m"
+        ],
+        "answer": "57.735 m; 104.720 m",
+        "image": {
+          "path": "images/ce03-06.png",
+          "alt": "A simple curve has R=100 m and Δ=60°. Find tangent length and arc length.",
+          "caption": "Illustrative worked-example setup. Use the quantities in the question."
+        },
+        "solutionStages": [
+          {
+            "title": "Read the problem",
+            "explanation": "A simple curve has R=100 m and Δ=60°. Find tangent length and arc length."
+          },
+          {
+            "title": "Choose the model",
+            "explanation": "Assume linear grade between known points for basic interpolation. Convert central angle to radians for arc length."
+          },
+          {
+            "title": "Choose the relationship",
+            "explanation": "RL(x)=RL₀+(x/L)(RL₁−RL₀); T=R tan(Δ/2); L_arc=RΔ_rad"
+          },
+          {
+            "title": "Calculate",
+            "explanation": "Use tan 30° for tangent and π/3 radians for arc."
+          },
+          {
+            "title": "Report the result",
+            "explanation": "57.735 m; 104.720 m"
+          }
+        ]
+      },
+      "recallCards": [
+        {
+          "id": "ce03-06-c01",
+          "kind": "concept",
+          "front": "What engineering task does “Contouring and simple curves” help with?",
+          "back": "Interpolate elevations and calculate layout quantities for simple circular curves."
+        },
+        {
+          "id": "ce03-06-c02",
+          "kind": "procedure",
+          "front": "A simple curve has R=100 m and Δ=60°. Find tangent length and arc length. Before calculating, recall the setup.",
+          "back": "Use tan 30° for tangent and π/3 radians for arc."
+        },
+        {
+          "id": "ce03-06-c03",
+          "kind": "application",
+          "front": "At R=60 m and Δ=90°, find the curve’s tangent length.",
+          "back": "T=60 tan 45°. Answer: 60 m"
+        }
+      ],
+      "practiceSet": {
+        "id": "ce03-06-set",
+        "title": "Contouring and simple curves Practice",
+        "questions": [
+          {
+            "id": "ce03-06-q04",
+            "mode": "guided",
+            "responseType": "self-check",
+            "prompt": "A simple curve has R=100 m and Δ=60°. Find tangent length and arc length. Before calculating, describe the setup and choose a relationship.",
+            "image": {
+              "path": "images/ce03-06.png",
+              "alt": "A simple curve has R=100 m and Δ=60°. Find tangent length and arc length.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "checkpoints": [
+              {
+                "prompt": "What is given and what must be found?",
+                "answer": "A simple curve has R=100 m and Δ=60°. Find tangent length and arc length."
+              },
+              {
+                "prompt": "What model or relationship will you use?",
+                "answer": "Assume linear grade between known points for basic interpolation. Convert central angle to radians for arc length. RL(x)=RL₀+(x/L)(RL₁−RL₀); T=R tan(Δ/2); L_arc=RΔ_rad"
+              }
+            ],
+            "hint": "Connect the quantities in the diagram to the requested result.",
+            "solutionSteps": [
+              "Assume linear grade between known points for basic interpolation. Convert central angle to radians for arc length.",
+              "RL(x)=RL₀+(x/L)(RL₁−RL₀); T=R tan(Δ/2); L_arc=RΔ_rad"
+            ],
+            "answer": "Assume linear grade between known points for basic interpolation. Convert central angle to radians for arc length. RL(x)=RL₀+(x/L)(RL₁−RL₀); T=R tan(Δ/2); L_arc=RΔ_rad"
+          },
+          {
+            "id": "ce03-06-q05",
+            "mode": "hint-on-request",
+            "responseType": "self-check",
+            "prompt": "A simple curve has R=100 m and Δ=60°. Find tangent length and arc length.",
+            "image": {
+              "path": "images/ce03-06.png",
+              "alt": "A simple curve has R=100 m and Δ=60°. Find tangent length and arc length.",
+              "caption": "Illustrative worked-example setup. Use the quantities in the question."
+            },
+            "hint": "RL(x)=RL₀+(x/L)(RL₁−RL₀); T=R tan(Δ/2); L_arc=RΔ_rad",
+            "solutionStages": [
+              {
+                "title": "Read the problem",
+                "explanation": "A simple curve has R=100 m and Δ=60°. Find tangent length and arc length."
+              },
+              {
+                "title": "Choose the model",
+                "explanation": "Assume linear grade between known points for basic interpolation. Convert central angle to radians for arc length."
+              },
+              {
+                "title": "Choose the relationship",
+                "explanation": "RL(x)=RL₀+(x/L)(RL₁−RL₀); T=R tan(Δ/2); L_arc=RΔ_rad"
+              },
+              {
+                "title": "Calculate",
+                "explanation": "Use tan 30° for tangent and π/3 radians for arc."
+              },
+              {
+                "title": "Report the result",
+                "explanation": "57.735 m; 104.720 m"
+              }
+            ],
+            "solutionSteps": [
+              "Read the problem — A simple curve has R=100 m and Δ=60°. Find tangent length and arc length.",
+              "Choose the model — Assume linear grade between known points for basic interpolation. Convert central angle to radians for arc length.",
+              "Choose the relationship — RL(x)=RL₀+(x/L)(RL₁−RL₀); T=R tan(Δ/2); L_arc=RΔ_rad",
+              "Calculate — Use tan 30° for tangent and π/3 radians for arc.",
+              "Report the result — 57.735 m; 104.720 m"
+            ],
+            "answer": "57.735 m; 104.720 m"
+          },
+          {
+            "id": "ce03-06-q01",
+            "mode": "guided",
+            "prompt": "A line rises from 10 to 14 m over 80 m. Where is the 11 m contour?",
+            "hint": "RL(x)=RL₀+(x/L)(RL₁−RL₀); T=R tan(Δ/2); L_arc=RΔ_rad",
+            "solutionSteps": [
+              "The contour is one quarter of the elevation rise, so use one quarter of the distance."
+            ],
+            "answer": "20 m from the lower end.",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "A line rises from 10 to 14 m over 80 m. Where is the 11 m contour?"
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "The contour is one quarter of the elevation rise, so use one quarter of the distance."
+              },
+              {
+                "title": "Answer",
+                "explanation": "20 m from the lower end."
+              }
+            ]
+          },
+          {
+            "id": "ce03-06-q02",
+            "mode": "independent",
+            "prompt": "At R=60 m and Δ=90°, find the curve’s tangent length.",
+            "solutionSteps": [
+              "T=60 tan 45°."
+            ],
+            "answer": "60 m",
+            "responseType": "self-check",
+            "solutionStages": [
+              {
+                "title": "Identify the task",
+                "explanation": "At R=60 m and Δ=90°, find the curve’s tangent length."
+              },
+              {
+                "title": "Reasoning 1",
+                "explanation": "T=60 tan 45°."
+              },
+              {
+                "title": "Answer",
+                "explanation": "60 m"
+              }
+            ]
+          }
+        ],
+        "revealPolicy": "Show the prompt and image first. Reveal hints and individual solution stages after an attempt or on request."
+      }
+    }
+  ]
+}

@@ -3,3 +3,8 @@ export * from './courseService';
 export * from './practiceService';
 export * from './solveService';
 export * from './progressService';
+export * from './curriculumService';
+export * from './studySessionService';
+export * from './videoService';
+export * from './practiceTimerService';
+export * from './problemSetService';

@@ -9,9 +9,11 @@ import {
   Platform,
 } from 'react-native';
 import { WebView } from 'react-native-webview';
+import { FormulaText } from './FormulaText';
 import { colors, typography, radii, spacing } from '../theme';
 import { Formula } from '../types';
 import { CloseIcon, PinIcon } from './Icons';
+import { exportStudyHtml, exportStudyPdf } from '../utils/exportStudy';
 
 interface FormulaDetailModalProps {
   visible: boolean;
@@ -129,15 +131,19 @@ export const FormulaDetailModal: React.FC<FormulaDetailModalProps> = ({
             contentContainerStyle={styles.scrollContent}
             showsVerticalScrollIndicator={false}
           >
-            {/* KaTeX WebView Box */}
+            {/* KaTeX WebView Box (with readable web fallback) */}
             <View style={styles.webviewWrapper}>
-              <WebView
-                originWhitelist={['*']}
-                source={{ html: katexHtml }}
-                style={styles.webview}
-                scrollEnabled={false}
-                scalesPageToFit={false}
-              />
+              {Platform.OS === 'web' ? (
+                <FormulaText value={formula.latex || formula.plainText} />
+              ) : (
+                <WebView
+                  originWhitelist={['*']}
+                  source={{ html: katexHtml }}
+                  style={styles.webview}
+                  scrollEnabled={false}
+                  scalesPageToFit={false}
+                />
+              )}
               <View style={styles.plainTextRow}>
                 <Text style={styles.plainTextLabel}>Plaintext:</Text>
                 <Text style={styles.plainTextValue}>{formula.plainText}</Text>
@@ -181,6 +187,51 @@ export const FormulaDetailModal: React.FC<FormulaDetailModalProps> = ({
                   </View>
                 ))}
               </View>
+            </View>
+
+            <View style={styles.exportRow}>
+              <TouchableOpacity
+                style={styles.exportBtn}
+                onPress={() =>
+                  exportStudyPdf({
+                    title: formula.label,
+                    courseName: courseName || 'Formula Reference',
+                    equations: [formula.plainText],
+                    bodyText: [
+                      'Variables:',
+                      ...formula.variables.map(
+                        (v) => `- ${v.symbol}: ${v.meaning} (${v.unit})`
+                      ),
+                      '',
+                      'Derivation Steps:',
+                      ...formula.derivationSteps.map((s, i) => `${i + 1}. ${s}`),
+                    ].join('\n'),
+                  })
+                }
+              >
+                <Text style={styles.exportBtnText}>Export PDF</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.exportBtn}
+                onPress={() =>
+                  exportStudyHtml({
+                    title: formula.label,
+                    courseName: courseName || 'Formula Reference',
+                    equations: [formula.plainText],
+                    bodyText: [
+                      '## Variables',
+                      ...formula.variables.map(
+                        (v) => `- ${v.symbol}: ${v.meaning} (${v.unit})`
+                      ),
+                      '',
+                      '## Derivation Steps',
+                      ...formula.derivationSteps.map((s, i) => `${i + 1}. ${s}`),
+                    ].join('\n'),
+                  })
+                }
+              >
+                <Text style={styles.exportBtnText}>Export HTML</Text>
+              </TouchableOpacity>
             </View>
           </ScrollView>
         </View>
@@ -396,6 +447,24 @@ const styles = StyleSheet.create({
     color: colors.ink,
     flex: 1,
     lineHeight: 18,
+  },
+  exportRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  exportBtn: {
+    flex: 1,
+    backgroundColor: colors.pinkSoft,
+    borderWidth: 1,
+    borderColor: colors.pinkLine,
+    borderRadius: radii.chip,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  exportBtnText: {
+    fontSize: 13,
+    fontFamily: typography.fontFamily.bold,
+    color: colors.roseText,
   },
 });
 
